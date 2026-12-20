@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8" />
+  <title>Anthropic vs. Local Model Training — Social Preview Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;600&family=Poppins:wght@500;600;700&display=block" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0F1B2A;
+      --text: #2B3A4A;
+      --muted: #4A5868;
+      --line: #DCE3EA;
+      --tint: #F4F7FA;
+      --blue: #006FA8;
+      --cyan: #00B3FF;
+      --cyan-soft: #E6F4FB;
+      --night-line: #2E4A66;
+      --sky: #5CD0FF;
+      --coral: #F48363;
+      --display: 'Poppins', system-ui, -apple-system, sans-serif;
+      --body: 'Lexend Deca', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #FFFFFF;
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 640px 560px;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+    }
+
+    /* Left editorial white panel */
+    .left {
+      position: relative;
+      background: #FFFFFF;
+      border-top: 7px solid var(--cyan);
+      padding: 40px 44px 36px 52px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .left > *:not(.topo) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .brand-word {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand-word .slash {
+      color: var(--cyan);
+      margin: 0 1px;
+    }
+
+    .label-box {
+      border: 2px solid var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 6px 12px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .dot {
+      color: var(--cyan);
+    }
+
+    .subtitle {
+      margin: 22px 0 0;
+      max-width: 495px;
+      font-family: var(--body);
+      font-weight: 300;
+      font-size: 19.5px;
+      line-height: 1.46;
+      color: var(--text);
+    }
+
+    .subtitle strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .chip.accent {
+      background: var(--cyan-soft);
+      border-color: #B9E2F6;
+      color: var(--blue);
+    }
+
+    .foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--body);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .foot strong {
+      font-family: var(--display);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .foot strong span {
+      color: var(--cyan);
+    }
+
+    /* Right dark navy mini-timeline panel */
+    .right {
+      position: relative;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 40px 46px 38px 46px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-top: 7px solid var(--ink);
+    }
+
+    .night-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .right > *:not(.night-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .right-eyebrow {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .right-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .mini-tl {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .mini-spine {
+      position: absolute;
+      left: 11px;
+      top: 26px;
+      bottom: 62px;
+      width: 2px;
+      background: linear-gradient(180deg, #4B6580 0%, var(--cyan) 62%, #FFFFFF 100%);
+      border-radius: 2px;
+    }
+
+    .beat {
+      position: relative;
+      padding-left: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .beat-dot {
+      position: absolute;
+      left: 3px;
+      top: 18px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--ink);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+    }
+
+    .beat-dot.cyan {
+      background: var(--cyan);
+      box-shadow: 0 0 0 2px var(--cyan);
+    }
+
+    .beat-dot.coral {
+      background: var(--coral);
+      box-shadow: 0 0 0 2px var(--coral);
+    }
+
+    .beat-dot.peak {
+      width: 22px;
+      height: 22px;
+      left: 1px;
+      top: 16px;
+      background: #FFFFFF;
+      border: 4px solid var(--ink);
+      box-shadow: 0 0 0 2.5px var(--cyan), 0 0 0 6px rgba(0, 179, 255, 0.22);
+    }
+
+    .beat-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--night-line);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .beat-card.featured {
+      background: rgba(0, 179, 255, 0.11);
+      border-color: rgba(92, 208, 255, 0.55);
+    }
+
+    .beat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .beat-date {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+
+    .beat-tag {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #DCE6EF;
+    }
+
+    .beat-tag.coral {
+      background: rgba(244, 131, 99, 0.2);
+      color: #FFB49E;
+    }
+
+    .beat-tag.peak {
+      background: var(--cyan);
+      color: var(--ink);
+    }
+
+    .beat-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .beat-sub {
+      font-family: var(--body);
+      font-weight: 300;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: #C7D6E4;
+      margin-top: 2px;
+    }
+
+    .beat-sub strong {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .legend-row {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--night-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--body);
+      font-size: 11.5px;
+      color: #B4C6D6;
+    }
+
+    .leg {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .leg i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <section class="left">
+      <svg class="topo" viewBox="0 0 640 630" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="fadeL" x1="0" y1="0" x2="640" y2="630" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+          </linearGradient>
+          <mask id="mL">
+            <rect width="640" height="630" fill="url(#fadeL)" />
+          </mask>
+        </defs>
+        <g mask="url(#mL)" stroke="#DCE3EA" stroke-width="1">
+          <path d="M-20 420 C 120 390, 260 360, 410 310 C 510 278, 575 235, 660 210" />
+          <path d="M-20 445 C 120 415, 265 385, 415 335 C 515 303, 580 260, 660 235" />
+          <path d="M-20 470 C 125 440, 270 410, 420 360 C 520 328, 585 285, 660 260" />
+          <path d="M-20 495 C 130 465, 275 435, 425 385 C 525 353, 590 310, 660 285" />
+          <path d="M-20 520 C 135 490, 280 460, 430 410 C 530 378, 595 335, 660 310" />
+          <path d="M-20 545 C 140 515, 285 485, 435 435 C 535 403, 600 360, 660 335" />
+          <path d="M-20 570 C 145 540, 290 510, 440 460 C 540 428, 605 385, 660 360" />
+          <path d="M-20 595 C 150 565, 295 535, 445 485 C 545 453, 610 410, 660 385" />
+          <path d="M-20 508 C 132 478, 278 448, 428 398 C 528 366, 592 322, 660 298" stroke="#00B3FF" stroke-width="1.8" opacity="0.6" />
+        </g>
+      </svg>
+
+      <div class="top-row">
+        <div class="brand">
+          <img src="../../docs/claude-local-ai-timeline/img/icon.png" alt="BROADLEY/SPEAKING" />
+          <div class="brand-word">BROADLEY<span class="slash">/</span>SPEAKING</div>
+        </div>
+        <div class="label-box">2026 Timeline</div>
+      </div>
+
+      <h1>ANTHROPIC VS.<br />LOCAL MODEL<br />TRAINING<span class="dot">.</span></h1>
+      <p class="subtitle">
+        Official <strong>capability caps</strong>, independent tests &amp; developer sabotage claims &mdash; with clickable primary sources.
+      </p>
+
+      <div class="chips">
+        <span class="chip accent">9 Milestones</span>
+        <span class="chip">Confirmed vs. Mixed</span>
+        <span class="chip">19 Sources</span>
+      </div>
+
+      <div class="foot">
+        <strong>unashamed<span>/</span>ai</strong>
+        <span>unashamedai.broadley.org.nz</span>
+      </div>
+    </section>
+
+    <section class="right">
+      <svg class="night-art" viewBox="0 0 560 630" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <g stroke="#2E4A66" stroke-width="1" opacity="0.4">
+          <path d="M0 110 C 180 75, 340 130, 560 60" />
+          <path d="M0 140 C 180 105, 340 160, 560 90" />
+          <path d="M0 490 C 180 455, 340 510, 560 440" />
+          <path d="M0 520 C 180 485, 340 540, 560 470" />
+          <path d="M0 550 C 180 515, 340 570, 560 500" />
+        </g>
+      </svg>
+
+      <div class="right-eyebrow">Key Inflection Points</div>
+
+      <div class="mini-tl">
+        <div class="mini-spine"></div>
+
+        <div class="beat">
+          <span class="beat-dot"></span>
+          <div class="beat-card">
+            <div class="beat-top">
+              <span class="beat-date">Feb 2026</span>
+              <span class="beat-tag">Confirmed</span>
+            </div>
+            <div class="beat-title">Anti-distillation crackdown</div>
+            <div class="beat-sub">Anthropic accuses rival labs of &ldquo;industrial-scale distillation attacks.&rdquo;</div>
+          </div>
+        </div>
+
+        <div class="beat">
+          <span class="beat-dot"></span>
+          <div class="beat-card">
+            <div class="beat-top">
+              <span class="beat-date">Jun 2026</span>
+              <span class="beat-tag">Confirmed &middot; Disclosed Dec</span>
+            </div>
+            <div class="beat-title">Silent response weakening</div>
+            <div class="beat-sub">Safeguard lowered output quality invisibly before switching to visible fallback.</div>
+          </div>
+        </div>
+
+        <div class="beat">
+          <span class="beat-dot coral"></span>
+          <div class="beat-card">
+            <div class="beat-top">
+              <span class="beat-date">Nov 2026</span>
+              <span class="beat-tag coral">Caps + Tested</span>
+            </div>
+            <div class="beat-title">Fable 5.2 caps &amp; &minus;25% kernel test</div>
+            <div class="beat-sub">Public training caps land; 189-session test sees <strong>&minus;25% GPU kernel pass rate</strong>.</div>
+          </div>
+        </div>
+
+        <div class="beat">
+          <span class="beat-dot peak"></span>
+          <div class="beat-card featured">
+            <div class="beat-top">
+              <span class="beat-date">Dec 18&ndash;20, 2026</span>
+              <span class="beat-tag peak">Inflection</span>
+            </div>
+            <div class="beat-title">Pretraining blocks at all sizes</div>
+            <div class="beat-sub">Next Opus blocks LLM pretraining; Strata, Tintero &amp; MITNC backlash follow.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span class="leg"><i style="background:#FFFFFF;"></i>Confirmed</span>
+        <span class="leg"><i style="background:#00B3FF;"></i>Tests &amp; Policy</span>
+        <span class="leg"><i style="background:#F48363;"></i>Allegations &amp; Backlash</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

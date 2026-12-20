@@ -82,6 +82,12 @@ And one that watches a feed instead of pruning it:
 Static pages, published from [`docs/`](docs/) to
 [unashamedai.broadley.org.nz](https://unashamedai.broadley.org.nz):
 
+- **[Anthropic vs. Local Model Training (2026 Timeline)](docs/claude-local-ai-timeline/)** —
+  a 2026 timeline separating Anthropic’s confirmed capability caps, silent
+  weakening disclosure, and upcoming LLM pretraining blocks from independent
+  tests, CLI prompt notices, and developer sabotage claims, with 19 clickable
+  primary sources and a `1200x630` link-preview card. One static HTML file, no
+  JS, no build step, one outbound request (Google Fonts).
 - **[Electorate vs Party (2026 Election)](docs/nz-2026-electorate-guide/)** —
   interactive MMP split-vote and candidate guide across all 71 New Zealand
   electorates (481 candidates and 7 major parties). Fill in one sentence (*“I am
