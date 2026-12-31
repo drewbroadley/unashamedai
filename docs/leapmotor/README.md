@@ -15,7 +15,7 @@ Unofficial. Not affiliated with, made by, or checked by Leapmotor.
 | [`c10-soft-reset/`](c10-soft-reset/index.html) | Restarting the centre screen and driver's display from the steering wheel, in 5 steps. |
 | [`c10-qdlink-iphone/`](c10-qdlink-iphone/index.html) | Mirroring an iPhone through QDLink, including where the car's Wi-Fi password is hidden, in 7 steps. |
 | [`c10-warning-lights-after-12v/`](c10-warning-lights-after-12v/index.html) | Clearing the driver-assist warning lights that appear after the 12V battery has been disconnected, by recalibrating the steering sensor, in 5 steps. |
-| [`c10-driver-fuse-box/`](c10-driver-fuse-box/index.html) | Getting to the cabin fuse box at the driver's end of the dashboard by taking off two clipped trim panels, in 7 steps. |
+| [`c10-driver-fuse-box/`](c10-driver-fuse-box/index.html) | Getting to the cabin fuse box at the driver's end of the dashboard by taking off two clipped trim panels and three screws, in 8 steps. |
 
 ### Change the wallpaper (C10)
 
@@ -76,9 +76,10 @@ not photographed, and the icons are simplified.
 
 The C10's cabin fuse box is at the driver's end of the dashboard, behind two
 trim panels that are only visible with the door open. The end cover is held by
-four clips and comes off with a plastic trim tool. Below it, next to the
-footwell, a second panel is held by one screw and more clips; the fuse box is
-behind that.
+four clips and comes off with a plastic trim tool. Behind it, two screws in a
+bracket at the lower left of the opening come out. Then, in the footwell under
+the dashboard panel, a separate section of trim is held by one screw at its top
+right and more clips; the fuse box is behind that.
 
 The page opens with a warning to switch the car off and use a trim tool, since
 levering with a screwdriver or pulling by hand risks snapping clips and marking
@@ -150,7 +151,9 @@ No analytics, no tracking, no remote code, no embeds, no storage.
 - The fuse box steps come from the site author taking the panels off their own
   right-hand-drive C10 once. The page doesn't say which edge of the end cover to
   start from, because that wasn't recorded. Left-hand-drive cars haven't been
-  tried.
+  tried. The footwell section and its screw are drawn from the author's
+  description, not a photo, so the drawing shows roughly where to look rather
+  than exactly what it looks like.
 - The fuse box drawing is generic. It doesn't show the C10's real fuse layout,
   ratings or count, and the clip positions on the back of the end cover are
   approximate. The page says so on both drawings.
