@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leapmotor C10 Driver&rsquo;s Side Fuse Box</title>
+<meta name="description" content="How to get to the fuse box at the driver&rsquo;s end of a Leapmotor C10&rsquo;s dashboard: unclip the end cover with a trim tool, undo one screw, and pull off the footwell panel.">
+<meta name="author" content="Drew Broadley">
+<link rel="canonical" href="https://unashamedai.broadley.org.nz/leapmotor/c10-driver-fuse-box/">
+
+<!-- Open Graph: Facebook, LinkedIn, Slack, WhatsApp, Signal, Bluesky, Mastodon -->
+<meta property="og:site_name" content="unashamedly AI-generated">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://unashamedai.broadley.org.nz/leapmotor/c10-driver-fuse-box/">
+<meta property="og:title" content="Leapmotor C10: get to the driver&rsquo;s side fuse box">
+<meta property="og:description" content="The C10&rsquo;s cabin fuse box is behind two clipped trim panels at the driver&rsquo;s end of the dashboard. A trim tool, one screw, and it&rsquo;s out in the open.">
+<meta property="og:image" content="https://unashamedai.broadley.org.nz/leapmotor/c10-driver-fuse-box/img/og-image.png">
+<meta property="og:image:secure_url" content="https://unashamedai.broadley.org.nz/leapmotor/c10-driver-fuse-box/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leapmotor C10 how-to: get to the driver&rsquo;s side fuse box. A drawing of the end of the dashboard with the door open, the end cover highlighted and a trim tool in the gap.">
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leapmotor C10: get to the driver&rsquo;s side fuse box">
+<meta name="twitter:description" content="The C10&rsquo;s cabin fuse box is behind two clipped trim panels at the driver&rsquo;s end of the dashboard. A trim tool, one screw, and it&rsquo;s out in the open.">
+<meta name="twitter:image" content="https://unashamedai.broadley.org.nz/leapmotor/c10-driver-fuse-box/img/og-image.png">
+<meta name="twitter:image:alt" content="Leapmotor C10 how-to: get to the driver&rsquo;s side fuse box. A drawing of the end of the dashboard with the door open, the end cover highlighted and a trim tool in the gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Lexend+Deca:wght@300;400;500&display=swap">
+<style>
+  :root{--bg:#F4F6F7;--card:#FFFFFF;--ink:#1A2329;--ink-2:#55626A;--ink-3:#8A969C;--line:#E1E6E9;--blue:#0A93D1;--blue-soft:#E4F3FB;
+    --amber:#9A5B00;--amber-line:#F1C27A;--amber-soft:#FFF5E3;
+    --hl:#0A93D1;
+    --title:"Poppins","Helvetica Neue",Arial,sans-serif;--body:"Lexend Deca","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+  .wrap{width:min(100% - 32px,920px);margin:0 auto}
+  a{color:var(--blue)}
+  b,strong{font-weight:500}
+  header{padding:28px 0 0}
+  .brand{font:600 14px/1 var(--title);letter-spacing:.04em;text-decoration:none;color:var(--ink-2)}
+  .brand span{color:var(--blue)}
+  .crumb{font:400 14px/1 var(--body);color:var(--ink-3);margin-left:6px}
+  .crumb a{color:var(--ink-2);text-decoration:none}
+  .crumb a:hover{color:var(--blue)}
+
+  .hero{padding:clamp(40px,8vh,80px) 0 28px}
+  .eyebrow{display:inline-block;font:500 11.5px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:4px}
+  .hero h1{font:600 clamp(28px,4.6vw,44px)/1.15 var(--title);margin:14px 0 16px;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:0;font-size:17.5px;max-width:60ch;color:var(--ink-2)}
+  .hero p b{color:var(--ink)}
+
+  .warn{display:flex;gap:14px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:16px 18px;margin:8px 0 0;color:#5A3A08;font-size:15px;line-height:1.6}
+  .warn svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .warn b{color:#3E2700}
+
+  h2{font:600 13px/1.3 var(--title);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:56px 0 16px}
+  .need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+  .need li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .need li b{display:block;color:var(--ink);font:600 15.5px/1.35 var(--title);margin-bottom:4px}
+
+  .aside{font-size:14px;color:var(--ink-3);margin:12px 0 0;max-width:70ch}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .step{counter-increment:step;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 16px}
+  .step h3{font:600 19px/1.3 var(--title);margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+  .step h3::before{content:counter(step);flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:600 14px/1 var(--title);transform:translateY(-2px)}
+  .step p{margin:0 0 8px;color:var(--ink-2);font-size:15.5px}
+  .step p:last-child{margin-bottom:0}
+  .step .tip{font-size:14px;color:var(--ink-3)}
+  .plate{background:#E8ECEF;border:1px solid #DCE2E6;border-radius:14px;padding:6px;box-shadow:0 10px 26px rgba(26,35,41,.10)}
+  .plate svg{display:block;width:100%;height:auto}
+  figure{margin:0}
+  figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px;text-align:center}
+
+  /* drawing */
+  .lbl{fill:var(--ink);font:500 10px/1 var(--body)}
+  .lbl2{fill:var(--ink-2);font:400 8.5px/1 var(--body)}
+  .lead{stroke:var(--ink-2);stroke-width:1;fill:none}
+  .lblw{fill:#EEF2F4;font:500 10px/1 var(--body)}
+  .leadw{stroke:#AEB9BF;stroke-width:1;fill:none}
+  .hl{fill:none;stroke:var(--hl);stroke-width:2.2}
+  .arrow{fill:none;stroke:var(--hl);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .num{fill:var(--hl)}
+  .numt{fill:#fff;font:600 9px/1 var(--title)}
+  .pulse{fill:none;stroke:var(--hl);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5;transform:scale(1.8)}}
+
+  .notes{display:grid;gap:12px}
+  .notes details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .notes summary{cursor:pointer;font:600 15.5px/1.4 var(--title);color:var(--ink)}
+  .notes summary::marker{color:var(--blue)}
+  .notes details p{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+  .credit{color:var(--ink-2);font-size:15px;max-width:64ch}
+  .credit p{margin:0 0 12px}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 36px;font-size:13.5px;line-height:1.8;color:var(--ink-3)}
+  footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--blue);border-color:var(--blue)}
+
+  @media (max-width:720px){
+    .step{grid-template-columns:1fr;gap:18px;padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared drawing parts -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <!-- the driver's end of the dashboard, seen from outside the car with the door open (right-hand drive) -->
+  <symbol id="dashbase" viewBox="0 0 320 180">
+    <rect width="320" height="180" fill="#DCE2E6"/>
+    <path d="M0 0H150L138 32 0 40Z" fill="#C3D3DA"/>
+    <path d="M150 0H214V60H166L138 32Z" fill="#C9CDD0"/>
+    <path d="M0 40 138 32 166 60H214V180H0Z" fill="#434E55"/>
+    <path d="M0 40 138 32 146 44 0 56Z" fill="#56636B"/>
+    <path d="M0 96H84V118H0Z" fill="#39434A"/>
+    <rect x="214" y="0" width="16" height="180" fill="#1C2226"/>
+    <rect x="230" y="0" width="90" height="180" fill="#F7F9FA"/>
+    <path d="M300 0C286 40 286 120 300 180H320V0Z" fill="#E4E9EC"/>
+    <rect x="284" y="132" width="18" height="34" rx="4" fill="#2B3338"/>
+  </symbol>
+  <!-- the end cover, clipped on -->
+  <symbol id="p-cover" viewBox="0 0 320 180">
+    <path d="M96 128V112Q98 64 150 62H208V128Z" fill="#2B3338" stroke="#1C2226" stroke-width="1.2"/>
+    <path d="M160 62.5V128" fill="none" stroke="#3A444A" stroke-width="1.2"/>
+  </symbol>
+  <!-- what's behind the end cover -->
+  <symbol id="p-open" viewBox="0 0 320 180">
+    <path d="M96 128V112Q98 64 150 62H208V128Z" fill="#14191D" stroke="#1C2226" stroke-width="1.2"/>
+    <path d="M148 80 192 76 194 110 152 116Z" fill="#9AA4AA"/>
+    <circle cx="168" cy="90" r="6" fill="#14191D"/><circle cx="170" cy="105" r="4.6" fill="#14191D"/>
+    <rect x="186" y="64" width="7" height="64" fill="#2B3338"/>
+    <path d="M112 92 134 74 140 82 120 100Z" fill="#2B3338"/>
+    <g fill="#D6DDE1"><circle cx="120" cy="90" r="2.6"/><circle cx="136" cy="74" r="2.6"/><circle cx="158" cy="69" r="2.6"/><circle cx="110" cy="112" r="2.6"/></g>
+    <g fill="#B9C2C7"><circle cx="201" cy="74" r="3.4"/><circle cx="201" cy="114" r="3.4"/></g>
+    <path d="M203.5 70v8M203.5 110v8" stroke="#2DD4A7" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- the footwell panel, with its screw tab -->
+  <symbol id="p-lower" viewBox="0 0 320 180">
+    <path d="M84 180V146Q96 130 130 130H208V180Z" fill="#343D43" stroke="#1C2226" stroke-width="1.2"/>
+    <path d="M118 131V120a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v11Z" fill="#343D43" stroke="#1C2226" stroke-width="1.2"/>
+    <circle cx="127" cy="124" r="3.6" fill="#D6DDE1"/><path d="M125 124h4M127 122v4" stroke="#69747A" stroke-width="1"/>
+  </symbol>
+  <!-- the fuse box, behind the footwell panel -->
+  <symbol id="p-fuses" viewBox="0 0 320 180">
+    <path d="M84 180V146Q96 130 130 130H208V180Z" fill="#14191D" stroke="#1C2226" stroke-width="1.2"/>
+    <rect x="104" y="138" width="98" height="38" rx="3" fill="#2B3338" stroke="#69747A"/>
+    <g>
+      <rect x="110" y="143" width="7" height="8" rx="1" fill="#E5484D"/><rect x="120" y="143" width="7" height="8" rx="1" fill="#3B82F6"/><rect x="130" y="143" width="7" height="8" rx="1" fill="#F5C518"/><rect x="140" y="143" width="7" height="8" rx="1" fill="#E5484D"/><rect x="150" y="143" width="7" height="8" rx="1" fill="#C9D1D6"/><rect x="160" y="143" width="7" height="8" rx="1" fill="#2DB55D"/><rect x="170" y="143" width="7" height="8" rx="1" fill="#3B82F6"/><rect x="180" y="143" width="7" height="8" rx="1" fill="#F5C518"/><rect x="190" y="143" width="7" height="8" rx="1" fill="#B7791F"/>
+      <rect x="110" y="154" width="7" height="8" rx="1" fill="#3B82F6"/><rect x="120" y="154" width="7" height="8" rx="1" fill="#B7791F"/><rect x="130" y="154" width="7" height="8" rx="1" fill="#E5484D"/><rect x="140" y="154" width="7" height="8" rx="1" fill="#2DB55D"/><rect x="150" y="154" width="7" height="8" rx="1" fill="#F5C518"/><rect x="160" y="154" width="7" height="8" rx="1" fill="#3B82F6"/><rect x="170" y="154" width="7" height="8" rx="1" fill="#C9D1D6"/><rect x="180" y="154" width="7" height="8" rx="1" fill="#E5484D"/><rect x="190" y="154" width="7" height="8" rx="1" fill="#3B82F6"/>
+      <rect x="110" y="165" width="17" height="8" rx="1" fill="#4A555B"/><rect x="130" y="165" width="17" height="8" rx="1" fill="#4A555B"/><rect x="150" y="165" width="7" height="8" rx="1" fill="#F5C518"/><rect x="160" y="165" width="7" height="8" rx="1" fill="#E5484D"/><rect x="170" y="165" width="27" height="8" rx="1" fill="#4A555B"/>
+    </g>
+  </symbol>
+  <!-- a plastic trim tool -->
+  <symbol id="tool" viewBox="0 0 60 16">
+    <path d="M0 8 12 3H54a5 5 0 0 1 0 10H12Z" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+    <circle cx="52" cy="8" r="2" fill="#B45309"/>
+  </symbol>
+</svg>
+
+<header class="wrap">
+  <a class="brand" href="../../">unashamed<span>/</span>ai</a><span class="crumb">/ <a href="../">Leapmotor</a></span>
+</header>
+
+<section class="hero wrap">
+  <span class="eyebrow">Leapmotor C10 &middot; right-hand drive &middot; unofficial</span>
+  <h1>Get to the driver&rsquo;s side <em>fuse box</em></h1>
+  <p>The C10&rsquo;s cabin fuse box is at the driver&rsquo;s end of the dashboard, behind two trim panels you can only see with the door open. <b>Unclip the end cover with a trim tool, undo one screw, and pull off the panel by the footwell.</b> Nothing has to be cut or forced.</p>
+</section>
+
+<main class="wrap">
+  <div class="warn" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5M12 17.3v.2"/></svg>
+    <div><b>Switch the car off first, and use a plastic trim tool.</b> Both panels are held on by plastic clips. Levering with a screwdriver or pulling with bare fingers risks snapping a clip or marking the interior. Leapmotor&rsquo;s manual says the car should be powered off before fuses are checked or changed.</div>
+  </div>
+
+  <h2>Good to know</h2>
+  <ul class="need">
+    <li><b>What you need</b>A plastic trim tool (the wedge-shaped pry tool sold in car trim kits) and a cross-head screwdriver for one screw.</li>
+    <li><b>Which side</b>The driver&rsquo;s side. In a right-hand-drive C10, as sold in New Zealand, that&rsquo;s the right-hand end of the dashboard. The drawings show that side.</li>
+    <li><b>What&rsquo;s holding it on</b>The end cover has four clips and no screws. The footwell panel has one screw, then clips.</li>
+    <li><b>Which fuse is which</b>This page gets you to the fuse box. The list of what each fuse does is in the fuse section of <a href="https://www.leapmotor.net/docs/lpmiwebsiteenaulibraries/manuals/leapmotor-c10-hybrid-ev-my25-owners-manual.pdf">Leapmotor&rsquo;s owner&rsquo;s manual</a>.</li>
+  </ul>
+
+  <h2>Seven steps</h2>
+  <ol class="steps">
+
+    <li class="step">
+      <div class="txt">
+        <h3>Switch off and open the driver&rsquo;s door</h3>
+        <p>Park, switch the car off, and open the driver&rsquo;s door as wide as it goes. You&rsquo;ll be working on the end of the dashboard that the closed door normally hides.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="A right-hand-drive car seen from above with the driver's door open, and the end of the dashboard on that side highlighted">
+            <rect width="320" height="180" fill="#DCE2E6"/>
+            <rect x="110" y="14" width="84" height="152" rx="26" fill="#F7F9FA" stroke="#2B3338" stroke-width="2"/>
+            <path d="M120 52Q152 40 184 52L180 72H124Z" fill="#2B3338"/>
+            <rect x="124" y="132" width="56" height="14" rx="5" fill="#2B3338"/>
+            <rect x="122" y="74" width="60" height="6" rx="2" fill="#69747A"/>
+            <circle cx="168" cy="88" r="7" fill="none" stroke="#2B3338" stroke-width="2.5"/>
+            <path d="M194 70 244 96" fill="none" stroke="#2B3338" stroke-width="5" stroke-linecap="round"/>
+            <circle class="hl" cx="188" cy="77" r="11"/>
+            <circle class="pulse" cx="188" cy="77" r="4"/>
+            <path class="lead" d="M198 72 232 52"/>
+            <text class="lbl" x="236" y="46"><tspan x="236">End of the</tspan><tspan x="236" dy="12">dashboard</tspan></text>
+            <text class="lbl" x="250" y="118">Door open</text>
+            <text class="lbl2" x="100" y="94" text-anchor="end">Front &uarr;</text>
+          </svg>
+        </div>
+        <figcaption>From above, right-hand drive</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Find the end cover</h3>
+        <p>Standing outside the car, look at the end of the dashboard beside the door seal. The black textured panel with a curved inner edge is the end cover. It has no screws and no handle.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The end of the dashboard seen through the open door, with the end cover highlighted beside the door seal">
+            <use href="#dashbase" width="320" height="180"/>
+            <use href="#p-lower" width="320" height="180"/>
+            <use href="#p-cover" width="320" height="180"/>
+            <path class="hl" d="M93 131V112Q95 61 150 59H211V131Z"/>
+            <path class="leadw" d="M120 80 70 72"/>
+            <text class="lblw" x="6" y="74">End cover</text>
+            <path class="lead" d="M230 30H262"/>
+            <text class="lbl" x="266" y="26"><tspan x="266">Door</tspan><tspan x="266" dy="12">seal</tspan></text>
+          </svg>
+        </div>
+        <figcaption>Looking in through the open door</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Unclip the end cover with a trim tool</h3>
+        <p>Work the trim tool into the gap around the edge of the cover and ease it away from the dashboard. Move along the gap as each of the <b>four clips</b> lets go, then lift the cover off and put it somewhere it won&rsquo;t get stood on.</p>
+        <p class="tip">Pull straight out, towards you. Twisting the cover is what breaks clips.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="A trim tool pushed into the gap at the edge of the end cover, with an arrow showing the cover being pulled out towards the open door">
+            <use href="#dashbase" width="320" height="180"/>
+            <use href="#p-lower" width="320" height="180"/>
+            <use href="#p-open" width="320" height="180"/>
+            <g transform="translate(14 -6) rotate(-8 150 96)">
+              <path d="M96 128V112Q98 64 150 62H208V128Z" fill="#2B3338" stroke="#1C2226" stroke-width="1.2"/>
+              <path d="M160 62.5V128" fill="none" stroke="#3A444A" stroke-width="1.2"/>
+            </g>
+            <use href="#tool" x="40" y="84" width="60" height="16"/>
+            <path class="arrow" d="M236 96H276"/><path class="arrow" d="M266 87 277 96 266 105"/>
+            <text class="lblw" x="6" y="78">Trim tool</text>
+            <text class="lbl" x="256" y="80" text-anchor="middle">Pull out</text>
+          </svg>
+        </div>
+        <figcaption>Ease it off, don&rsquo;t lever it</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Undo the screw on the footwell panel</h3>
+        <p>With the end cover off you can see the dashboard&rsquo;s frame, brackets and bolts. Below that opening, next to the driver&rsquo;s footwell, is a second trim panel held by <b>one screw</b>. Undo it and keep it safe.</p>
+        <p class="tip">Leave everything else alone. The bolts with dabs of green paint are factory-tightened and don&rsquo;t need to come out.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The end of the dashboard with the end cover removed, showing the frame behind it, and the single screw on the footwell panel below highlighted">
+            <use href="#dashbase" width="320" height="180"/>
+            <use href="#p-open" width="320" height="180"/>
+            <use href="#p-lower" width="320" height="180"/>
+            <circle class="hl" cx="127" cy="124" r="9"/>
+            <circle class="pulse" cx="127" cy="124" r="4"/>
+            <path class="leadw" d="M119 121 50 88"/>
+            <text class="lblw" x="6" y="76"><tspan x="6">One</tspan><tspan x="6" dy="12">screw</tspan></text>
+            <path class="leadw" d="M96 160H62"/>
+            <text class="lblw" x="6" y="158"><tspan x="6">Footwell</tspan><tspan x="6" dy="12">panel</tspan></text>
+          </svg>
+        </div>
+        <figcaption>End cover off</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Pull the footwell panel off</h3>
+        <p>That panel is clipped on as well. Use the trim tool to start it, then pull it away. The fuse box is behind it.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The footwell panel being pulled away from the dashboard, uncovering the fuse box behind it">
+            <use href="#dashbase" width="320" height="180"/>
+            <use href="#p-open" width="320" height="180"/>
+            <use href="#p-fuses" width="320" height="180"/>
+            <g transform="translate(40 -4) rotate(6 150 156)" opacity=".96">
+              <path d="M84 180V146Q96 130 130 130H208V180Z" fill="#343D43" stroke="#1C2226" stroke-width="1.2"/>
+            </g>
+            <path class="arrow" d="M240 106H280"/><path class="arrow" d="M270 97 281 106 270 115"/>
+            <text class="lbl" x="260" y="90" text-anchor="middle">Pull out</text>
+            <path class="leadw" d="M104 156H62"/>
+            <text class="lblw" x="6" y="154"><tspan x="6">Fuse box</tspan><tspan x="6" dy="12">behind</tspan></text>
+          </svg>
+        </div>
+        <figcaption>Clips again, so go gently</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Check or change the fuse</h3>
+        <p>Find the fuse you&rsquo;re after using the fuse list in the owner&rsquo;s manual. Pull it straight out and look at the metal strip inside: if it&rsquo;s broken, the fuse has blown. Fit a new one with the <b>same amp rating</b>, which is the number printed on top.</p>
+        <p class="tip">Leapmotor&rsquo;s manual says the fuse clip (the little puller) lives in the fuse box under the bonnet.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="A close-up drawing of a fuse box with rows of coloured fuses, one being lifted out, next to a good fuse and a blown fuse for comparison">
+            <rect width="320" height="180" fill="#DCE2E6"/>
+            <rect x="16" y="34" width="176" height="128" rx="8" fill="#2B3338" stroke="#69747A" stroke-width="1.5"/>
+            <g>
+              <rect x="30" y="50" width="16" height="22" rx="2.5" fill="#E5484D"/><rect x="52" y="50" width="16" height="22" rx="2.5" fill="#3B82F6"/><rect x="74" y="50" width="16" height="22" rx="2.5" fill="#F5C518"/><rect x="118" y="50" width="16" height="22" rx="2.5" fill="#2DB55D"/><rect x="140" y="50" width="16" height="22" rx="2.5" fill="#C9D1D6"/><rect x="162" y="50" width="16" height="22" rx="2.5" fill="#B7791F"/>
+              <rect x="96" y="50" width="16" height="22" rx="2.5" fill="#14191D" stroke="#56636B"/>
+              <rect x="30" y="86" width="16" height="22" rx="2.5" fill="#3B82F6"/><rect x="52" y="86" width="16" height="22" rx="2.5" fill="#B7791F"/><rect x="74" y="86" width="16" height="22" rx="2.5" fill="#E5484D"/><rect x="96" y="86" width="16" height="22" rx="2.5" fill="#F5C518"/><rect x="118" y="86" width="16" height="22" rx="2.5" fill="#3B82F6"/><rect x="140" y="86" width="16" height="22" rx="2.5" fill="#E5484D"/><rect x="162" y="86" width="16" height="22" rx="2.5" fill="#2DB55D"/>
+              <rect x="30" y="122" width="38" height="26" rx="3" fill="#4A555B"/><rect x="74" y="122" width="38" height="26" rx="3" fill="#4A555B"/><rect x="118" y="122" width="16" height="22" rx="2.5" fill="#F5C518"/><rect x="140" y="122" width="38" height="26" rx="3" fill="#4A555B"/>
+            </g>
+            <rect x="96" y="12" width="16" height="22" rx="2.5" fill="#3B82F6"/>
+            <text x="104" y="27" text-anchor="middle" style="fill:#fff;font:600 8px var(--title)">15</text>
+            <path class="arrow" d="M104 46V40" style="stroke-width:2"/>
+            <circle class="hl" cx="104" cy="61" r="15"/>
+            <!-- good vs blown -->
+            <rect x="214" y="44" width="34" height="40" rx="5" fill="#3B82F6" opacity=".9"/>
+            <path d="M222 78V60Q231 50 240 60V78" fill="none" stroke="#fff" stroke-width="2.4"/>
+            <text class="lbl" x="231" y="98" text-anchor="middle">Good</text>
+            <rect x="266" y="44" width="34" height="40" rx="5" fill="#3B82F6" opacity=".9"/>
+            <path d="M274 78V60Q277 55 280 56M286 56Q289 55 292 60V78" fill="none" stroke="#fff" stroke-width="2.4"/>
+            <text class="lbl" x="283" y="98" text-anchor="middle">Blown</text>
+            <text class="lbl2" x="257" y="126" text-anchor="middle"><tspan x="257">Layout drawn for</tspan><tspan x="257" dy="11">illustration only</tspan></text>
+          </svg>
+        </div>
+        <figcaption>Same rating in, same rating out</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Put it back together</h3>
+        <p>Work backwards. Press the footwell panel on until its clips click, and refit its screw. Then line up the end cover&rsquo;s four clips with their slots and press it home with the flat of your hand.</p>
+        <p class="tip">Run a finger round the edge afterwards. An even gap all the way round means every clip has caught.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The back of the end cover with its four clips marked, and an arrow showing it being pressed back onto the dashboard">
+            <rect width="320" height="180" fill="#DCE2E6"/>
+            <g transform="translate(-46 -34) scale(1.5)">
+              <path d="M208 128V112Q206 64 154 62H96V128Z" fill="#39434A" stroke="#1C2226" stroke-width="1"/>
+              <path d="M144 62.5V128" fill="none" stroke="#2B3338" stroke-width="1"/>
+              <g fill="#14191D" stroke="#8C979D" stroke-width=".8">
+                <rect x="104" y="70" width="9" height="7" rx="1"/><rect x="104" y="114" width="9" height="7" rx="1"/><rect x="170" y="76" width="9" height="7" rx="1"/><rect x="186" y="114" width="9" height="7" rx="1"/>
+              </g>
+            </g>
+            <circle class="hl" cx="117" cy="76" r="11"/><circle class="hl" cx="117" cy="142" r="11"/><circle class="hl" cx="216" cy="85" r="11"/><circle class="hl" cx="240" cy="142" r="11"/>
+            <text class="lbl" x="184" y="24" text-anchor="middle">Back of the end cover: four clips</text>
+            <path class="arrow" d="M48 110H18"/><path class="arrow" d="M28 101 17 110 28 119"/>
+            <text class="lbl2" x="184" y="172" text-anchor="middle">Clip positions are approximate</text>
+          </svg>
+        </div>
+        <figcaption>Line up, then press</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2>If it doesn&rsquo;t go to plan</h2>
+  <div class="notes">
+    <details>
+      <summary>The end cover won&rsquo;t budge</summary>
+      <p>It&rsquo;s only clips, so it does come off without undoing anything. Move the trim tool to a different part of the gap and try again from there, pulling straight out. Don&rsquo;t reach for a metal screwdriver: it will mark the dashboard before it frees the clip.</p>
+    </details>
+    <details>
+      <summary>A clip snapped or stayed behind in the dashboard</summary>
+      <p>If a clip has pulled off the cover and stayed in its slot, ease it out with the trim tool and push it back onto the cover before refitting. If one has broken, the cover will usually still hold on the others, but a Leapmotor dealer&rsquo;s parts desk is the place to ask for a replacement.</p>
+    </details>
+    <details>
+      <summary>The new fuse blows again</summary>
+      <p>Then something on that circuit is drawing too much current, and a bigger fuse is not the fix. Fitting a higher-rated fuse can overheat the wiring. Take it to the dealer.</p>
+    </details>
+    <details>
+      <summary>I can&rsquo;t find the fuse I&rsquo;m looking for</summary>
+      <p>It may be in a different box. Leapmotor&rsquo;s manual lists more than one: this one in the dashboard, one in the front compartment under the bonnet, and others depending on the model. The manual&rsquo;s fuse section says which fuse is where.</p>
+    </details>
+    <details>
+      <summary>My car is left-hand drive</summary>
+      <p>Leapmotor&rsquo;s left-hand-drive manual puts the dashboard fuse box on the driver&rsquo;s side too, behind the left cover plate, so expect a mirror image of this page. That hasn&rsquo;t been tried here.</p>
+    </details>
+  </div>
+
+  <h2>Where this came from</h2>
+  <div class="credit">
+    <p>Worked out on the site author&rsquo;s own right-hand-drive C10 in December 2026, and drawn from their photos of the end cover on and off. The drawings are simplified, and the fuse box itself is drawn generically rather than copied from the car.</p>
+    <p><a href="https://www.leapmotor.net/docs/lpmiwebsiteenaulibraries/manuals/leapmotor-c10-hybrid-ev-my25-owners-manual.pdf">Leapmotor&rsquo;s owner&rsquo;s manual</a> gives the location in one line (the driver&rsquo;s side of the instrument panel, behind the right end cover) without showing how the panels come off. It also has the fuse list.</p>
+    <p>This guide is unofficial. Leapmotor doesn&rsquo;t make or support it. If your owner&rsquo;s manual says something different, follow the manual.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Source and README: <a href="https://github.com/drewbroadley/unashamedai/tree/main/docs/leapmotor">github.com/drewbroadley/unashamedai</a><br>
+    A <a href="https://wearebroadleyspeaking.com/">BROADLEY/SPEAKING</a> side project. Built by AI, described by a human. Not affiliated with Leapmotor.
+  </div>
+</footer>
+</body>
+</html>

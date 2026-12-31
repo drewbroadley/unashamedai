@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leapmotor C10 Warning Lights After a 12V Disconnect</title>
+<meta name="description" content="Driver-assist warning lights on a Leapmotor C10 after the 12V battery has been disconnected? The steering sensor has probably lost its centre point. How to recalibrate it yourself by turning the wheel lock to lock.">
+<meta name="author" content="Drew Broadley">
+<link rel="canonical" href="https://unashamedai.broadley.org.nz/leapmotor/c10-warning-lights-after-12v/">
+
+<!-- Open Graph: Facebook, LinkedIn, Slack, WhatsApp, Signal, Bluesky, Mastodon -->
+<meta property="og:site_name" content="unashamedly AI-generated">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://unashamedai.broadley.org.nz/leapmotor/c10-warning-lights-after-12v/">
+<meta property="og:title" content="Leapmotor C10: clear the warning lights after a 12V disconnect">
+<meta property="og:description" content="Five driver-assist warning lights after the 12V battery was off? Turn the steering wheel full left, full right and back to centre so the car relearns where straight ahead is.">
+<meta property="og:image" content="https://unashamedai.broadley.org.nz/leapmotor/c10-warning-lights-after-12v/img/og-image.png">
+<meta property="og:image:secure_url" content="https://unashamedai.broadley.org.nz/leapmotor/c10-warning-lights-after-12v/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leapmotor C10 how-to: clear the warning lights after a 12V disconnect. A drawing of the driver's display showing a red steering-wheel warning, an amber Error sign and three more amber driver-assist lights.">
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leapmotor C10: clear the warning lights after a 12V disconnect">
+<meta name="twitter:description" content="Five driver-assist warning lights after the 12V battery was off? Turn the steering wheel full left, full right and back to centre so the car relearns where straight ahead is.">
+<meta name="twitter:image" content="https://unashamedai.broadley.org.nz/leapmotor/c10-warning-lights-after-12v/img/og-image.png">
+<meta name="twitter:image:alt" content="Leapmotor C10 how-to: clear the warning lights after a 12V disconnect. A drawing of the driver's display showing a red steering-wheel warning, an amber Error sign and three more amber driver-assist lights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Lexend+Deca:wght@300;400;500&display=swap">
+<style>
+  :root{--bg:#F4F6F7;--card:#FFFFFF;--ink:#1A2329;--ink-2:#55626A;--ink-3:#8A969C;--line:#E1E6E9;--blue:#0A93D1;--blue-soft:#E4F3FB;
+    --amber:#9A5B00;--amber-line:#F1C27A;--amber-soft:#FFF5E3;
+    --hl:#0A93D1;
+    --title:"Poppins","Helvetica Neue",Arial,sans-serif;--body:"Lexend Deca","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+  .wrap{width:min(100% - 32px,920px);margin:0 auto}
+  a{color:var(--blue)}
+  b,strong{font-weight:500}
+  header{padding:28px 0 0}
+  .brand{font:600 14px/1 var(--title);letter-spacing:.04em;text-decoration:none;color:var(--ink-2)}
+  .brand span{color:var(--blue)}
+  .crumb{font:400 14px/1 var(--body);color:var(--ink-3);margin-left:6px}
+  .crumb a{color:var(--ink-2);text-decoration:none}
+  .crumb a:hover{color:var(--blue)}
+
+  .hero{padding:clamp(40px,8vh,80px) 0 28px}
+  .eyebrow{display:inline-block;font:500 11.5px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:4px}
+  .hero h1{font:600 clamp(28px,4.6vw,44px)/1.15 var(--title);margin:14px 0 16px;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:0;font-size:17.5px;max-width:60ch;color:var(--ink-2)}
+  .hero p b{color:var(--ink)}
+
+  .warn{display:flex;gap:14px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:16px 18px;margin:8px 0 0;color:#5A3A08;font-size:15px;line-height:1.6}
+  .warn svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .warn b{color:#3E2700}
+
+  h2{font:600 13px/1.3 var(--title);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:56px 0 16px}
+  .need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+  .need li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .need li b{display:block;color:var(--ink);font:600 15.5px/1.35 var(--title);margin-bottom:4px}
+
+  .lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+  .lights li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+  .lights .ico{flex:none;width:48px;height:48px;border-radius:10px;background:#0E1418;display:grid;place-items:center}
+  .lights .ico svg{width:34px;height:34px;display:block}
+  .lights b{display:block;color:var(--ink);font:600 15px/1.35 var(--title);margin-bottom:2px}
+  .aside{font-size:14px;color:var(--ink-3);margin:12px 0 0;max-width:70ch}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .step{counter-increment:step;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 16px}
+  .step h3{font:600 19px/1.3 var(--title);margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+  .step h3::before{content:counter(step);flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:600 14px/1 var(--title);transform:translateY(-2px)}
+  .step p{margin:0 0 8px;color:var(--ink-2);font-size:15.5px}
+  .step p:last-child{margin-bottom:0}
+  .step .tip{font-size:14px;color:var(--ink-3)}
+  .plate{background:#E8ECEF;border:1px solid #DCE2E6;border-radius:14px;padding:6px;box-shadow:0 10px 26px rgba(26,35,41,.10)}
+  .plate svg{display:block;width:100%;height:auto}
+  figure{margin:0}
+  figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px;text-align:center}
+
+  /* drawing */
+  .lbl{fill:var(--ink);font:500 10px/1 var(--body)}
+  .lbl2{fill:var(--ink-2);font:400 8.5px/1 var(--body)}
+  .lead{stroke:var(--ink-2);stroke-width:1;fill:none}
+  .hl{fill:none;stroke:var(--hl);stroke-width:2.2}
+  .arrow{fill:none;stroke:var(--hl);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .num{fill:var(--hl)}
+  .numt{fill:#fff;font:600 9px/1 var(--title)}
+  .pulse{fill:none;stroke:var(--hl);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+  .timer{fill:none;stroke:var(--hl);stroke-width:3;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;animation:fill 4s linear infinite}
+  @keyframes fill{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5;transform:scale(1.8)}.timer{animation:none;stroke-dashoffset:28}}
+
+  .notes{display:grid;gap:12px}
+  .notes details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .notes summary{cursor:pointer;font:600 15.5px/1.4 var(--title);color:var(--ink)}
+  .notes summary::marker{color:var(--blue)}
+  .notes details p{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+  .credit{color:var(--ink-2);font-size:15px;max-width:64ch}
+  .credit p{margin:0 0 12px}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 36px;font-size:13.5px;line-height:1.8;color:var(--ink-3)}
+  footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--blue);border-color:var(--blue)}
+
+  @media (max-width:720px){
+    .step{grid-template-columns:1fr;gap:18px;padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared drawing parts -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <!-- the five warning lights, each drawn on a 32x32 tile -->
+  <symbol id="ic-steer" viewBox="0 0 32 32">
+    <circle cx="14" cy="14" r="10" fill="none" stroke="#EF4444" stroke-width="2.4"/>
+    <circle cx="14" cy="14" r="2.6" fill="#EF4444"/>
+    <path d="M4.5 13h19M14 16.5v7" fill="none" stroke="#EF4444" stroke-width="2.2"/>
+    <path d="M23 16.5 30.5 29.5h-15Z" fill="#EF4444" stroke="#0E1418" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M23 21.5v4M23 27.4v.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-err" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="12.5" fill="#F3F4F6" stroke="#F59E0B" stroke-width="3.5"/>
+    <text x="16" y="18.8" text-anchor="middle" fill="#F59E0B" font-size="7.4" font-weight="600" font-family="Lexend Deca, Arial, sans-serif">Error</text>
+  </symbol>
+  <symbol id="ic-fcw" viewBox="0 0 32 32">
+    <path d="M7 3.5l1.3 3.1 3.1-1.3-1.3 3.1 3.1 1.3-3.1 1.3 1.3 3.1-3.1-1.3L7 15.9l-1.3-3.1-3.1 1.3 1.3-3.1L.8 9.7l3.1-1.3-1.3-3.1 3.1 1.3Z" fill="#F59E0B"/>
+    <path d="M14 17h16v-3.2l-2.6-.8-1.8-2.8h-7L16.4 13 14 13.8Z" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="16" y="29" text-anchor="middle" fill="#F59E0B" font-size="8.5" font-weight="600" font-family="Lexend Deca, Arial, sans-serif">OFF</text>
+  </symbol>
+  <symbol id="ic-lane" viewBox="0 0 32 32">
+    <path d="M6 1.5v19M26 1.5v19" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3.4 2.2"/>
+    <g transform="rotate(22 16 11)">
+      <rect x="11.5" y="3" width="9" height="16" rx="3.2" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+      <path d="M13.2 8.2h5.6M13.2 14.5h5.6" fill="none" stroke="#F59E0B" stroke-width="1.1"/>
+    </g>
+    <text x="16" y="30" text-anchor="middle" fill="#F59E0B" font-size="8.5" font-weight="600" font-family="Lexend Deca, Arial, sans-serif">OFF</text>
+  </symbol>
+  <symbol id="ic-speed" viewBox="0 0 32 32">
+    <path d="M9 12.5a7 7 0 0 1 14 0" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M16 12.5l4-4.2" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M4.5 25.5h23v-4l-3.6-1-2.6-3.6H11L8 20.5l-3.5 1Z" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="10.5" cy="25.5" r="2.2" fill="#0E1418" stroke="#F59E0B" stroke-width="1.3"/>
+    <circle cx="21.5" cy="25.5" r="2.2" fill="#0E1418" stroke="#F59E0B" stroke-width="1.3"/>
+  </symbol>
+  <!-- the driver's display with all five lights on -->
+  <symbol id="cluster" viewBox="0 0 320 180">
+    <rect width="320" height="180" fill="#DCE2E6"/>
+    <rect x="10" y="12" width="300" height="156" rx="10" fill="#0E1418" stroke="#8C979D" stroke-width="2"/>
+    <use href="#ic-speed" x="34" y="22" width="30" height="30"/>
+    <use href="#ic-steer" x="34" y="72" width="28" height="28"/>
+    <use href="#ic-fcw" x="34" y="102" width="28" height="28"/>
+    <use href="#ic-lane" x="34" y="134" width="28" height="28"/>
+    <use href="#ic-err" x="142" y="52" width="36" height="36"/>
+    <text x="160" y="144" text-anchor="middle" fill="#F7F9FA" font-size="52" font-weight="500" font-family="Lexend Deca, Arial, sans-serif">0</text>
+    <text x="160" y="160" text-anchor="middle" fill="#8A969C" font-size="9" font-family="Lexend Deca, Arial, sans-serif">km/h</text>
+    <circle cx="238" cy="96" r="30" fill="none" stroke="#2A343B" stroke-width="7"/>
+  </symbol>
+  <!-- steering wheel seen from the driver's seat, with the driver's display above it -->
+  <symbol id="wheel" viewBox="0 0 320 180">
+    <rect x="98" y="6" width="124" height="34" rx="5" fill="#F7F9FA" stroke="#BFC8CD"/>
+    <text x="118" y="28" fill="#56636B" font-size="12" font-family="Lexend Deca, Arial, sans-serif">0</text>
+    <rect x="168" y="16" width="38" height="14" rx="5" fill="#C9D1D6"/>
+    <rect x="34" y="50" width="252" height="220" rx="98" fill="none" stroke="#2B3338" stroke-width="15"/>
+    <rect x="42" y="92" width="82" height="44" rx="14" fill="#343D43" stroke="#B9C2C7" stroke-width="2"/>
+    <rect x="196" y="92" width="82" height="44" rx="14" fill="#343D43" stroke="#B9C2C7" stroke-width="2"/>
+    <rect x="116" y="76" width="88" height="104" rx="30" fill="#2B3338"/>
+    <rect x="126" y="86" width="68" height="84" rx="24" fill="none" stroke="#3A444A"/>
+    <!-- left pad: lock, scroll wheel with < >, loop -->
+    <rect x="52.5" y="99" width="6" height="5" rx="1" fill="none" stroke="#C9D3D8" stroke-width="1"/><path d="M53.8 99v-1.6a1.7 1.7 0 0 1 3.4 0V99" fill="none" stroke="#C9D3D8" stroke-width="1"/>
+    <path d="M52.5 127.5a3 3 0 1 0 1-2.2M53.6 123.6v1.9h1.9" fill="none" stroke="#C9D3D8" stroke-width="1"/>
+    <path d="M71 110.5l-3 3.5 3 3.5M103 110.5l3 3.5-3 3.5" fill="none" stroke="#C9D3D8" stroke-width="1.2"/>
+    <circle cx="87" cy="114" r="9.5" fill="#1C2226" stroke="#69747A" stroke-width="1.2"/>
+    <path d="M82 109.5v9M84.5 107.5v13M87 107v14M89.5 107.5v13M92 109.5v9" stroke="#4A555B" stroke-width=".9"/>
+    <!-- right pad: scroll wheel with < >, voice button, view button -->
+    <path d="M217 110.5l-3 3.5 3 3.5M249 110.5l3 3.5-3 3.5" fill="none" stroke="#C9D3D8" stroke-width="1.2"/>
+    <circle cx="233" cy="114" r="9.5" fill="#1C2226" stroke="#69747A" stroke-width="1.2"/>
+    <path d="M228 109.5v9M230.5 107.5v13M233 107v14M235.5 107.5v13M238 109.5v9" stroke="#4A555B" stroke-width=".9"/>
+    <path d="M264 99a3 3 0 0 1 0 4.4M266.4 97a6 6 0 0 1 0 8.4M261.6 101.2h.1" fill="none" stroke="#C9D3D8" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="262" y="124.5" width="5.5" height="4.5" rx=".8" fill="none" stroke="#C9D3D8" stroke-width="1"/><rect x="264.5" y="122" width="5.5" height="4.5" rx=".8" fill="none" stroke="#C9D3D8" stroke-width="1"/>
+  </symbol>
+  <!-- a 12V battery with a clamp on each post -->
+  <symbol id="batt" viewBox="0 0 320 180">
+    <rect width="320" height="180" fill="#DCE2E6"/>
+    <path d="M120 62 C90 40 60 44 20 30" fill="none" stroke="#2B3338" stroke-width="7" stroke-linecap="round"/>
+    <path d="M200 62 C230 40 262 44 300 30" fill="none" stroke="#B4372A" stroke-width="7" stroke-linecap="round"/>
+    <rect x="86" y="78" width="148" height="84" rx="7" fill="#2B3338"/>
+    <rect x="86" y="78" width="148" height="16" rx="7" fill="#3A444A"/>
+    <rect x="113" y="64" width="14" height="16" rx="2" fill="#B9C2C7"/>
+    <rect x="193" y="64" width="14" height="16" rx="2" fill="#B9C2C7"/>
+    <rect x="105" y="57" width="30" height="12" rx="4" fill="#69747A" stroke="#2B3338"/>
+    <rect x="185" y="57" width="30" height="12" rx="4" fill="#C2473A" stroke="#7F2A21"/>
+    <circle cx="120" cy="63" r="2.2" fill="#E8ECEF"/><circle cx="200" cy="63" r="2.2" fill="#E8ECEF"/>
+    <text x="120" y="126" text-anchor="middle" fill="#C9D3D8" font-size="20" font-family="Lexend Deca, Arial, sans-serif">&minus;</text>
+    <text x="200" y="126" text-anchor="middle" fill="#C9D3D8" font-size="20" font-family="Lexend Deca, Arial, sans-serif">+</text>
+    <text x="160" y="150" text-anchor="middle" fill="#8A969C" font-size="10" font-family="Lexend Deca, Arial, sans-serif">12V</text>
+  </symbol>
+  <!-- a straight road from above (New Zealand: driving on the left) -->
+  <symbol id="road" viewBox="0 0 320 180">
+    <rect width="320" height="180" fill="#DCE2E6"/>
+    <rect x="96" y="0" width="128" height="180" fill="#5C676E"/>
+    <path d="M104 0v180M216 0v180" fill="none" stroke="#F7F9FA" stroke-width="2.2"/>
+    <path d="M160 0v180" fill="none" stroke="#F7F9FA" stroke-width="2.2" stroke-dasharray="16 12"/>
+    <path d="M132 112 L112 34 H152 Z" fill="rgba(56,189,248,.30)"/>
+    <rect x="116" y="106" width="32" height="60" rx="10" fill="#F7F9FA" stroke="#2B3338" stroke-width="1.6"/>
+    <rect x="120" y="118" width="24" height="12" rx="3" fill="#2B3338"/>
+    <rect x="121" y="148" width="22" height="8" rx="2.5" fill="#2B3338"/>
+  </symbol>
+</svg>
+
+<header class="wrap">
+  <a class="brand" href="../../">unashamed<span>/</span>ai</a><span class="crumb">/ <a href="../">Leapmotor</a></span>
+</header>
+
+<section class="hero wrap">
+  <span class="eyebrow">Leapmotor C10 &middot; after a 12V disconnect &middot; unofficial</span>
+  <h1>Clear the warning lights after a <em>12V disconnect</em></h1>
+  <p>If the 12V battery has been disconnected, the C10 can start up with a row of driver-assist warning lights that weren&rsquo;t there before. Nothing is broken. The steering sensor has lost track of where straight ahead is, and the driver-assist features switch themselves off until it knows again. <b>Turning the steering wheel full left, full right and back to centre, then driving forward,</b> teaches it.</p>
+</section>
+
+<main class="wrap">
+  <div class="warn" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5M12 17.3v.2"/></svg>
+    <div><b>Do this before you head out onto the road.</b> While the lights are on, automatic emergency braking probably isn&rsquo;t working. Power-steering help and regenerative braking can be missing too, so the wheel may feel heavy and the car won&rsquo;t slow as much when you lift off. If the steering is still heavy after these steps, don&rsquo;t drive it: call Leapmotor roadside assistance.</div>
+  </div>
+
+  <h2>The lights you&rsquo;ll see</h2>
+  <ul class="lights">
+    <li><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-steer"/></svg></span><div><b>Red steering wheel with a triangle</b>Steering assist or lane centring has a fault.</div></li>
+    <li><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-err"/></svg></span><div><b>Amber &ldquo;Error&rdquo; circle</b>Where the speed-limit sign normally shows. Speed sign recognition isn&rsquo;t working.</div></li>
+    <li><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-fcw"/></svg></span><div><b>Car with a star, &ldquo;OFF&rdquo;</b>Forward collision warning is off.</div></li>
+    <li><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-lane"/></svg></span><div><b>Car between lines, &ldquo;OFF&rdquo;</b>Lane departure warning is off.</div></li>
+    <li><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-speed"/></svg></span><div><b>Amber car with a gauge</b>Speed assist or cruise control has a fault.</div></li>
+  </ul>
+  <p class="aside">These meanings were read from the icons themselves, not checked against Leapmotor&rsquo;s manual. The icons here are simplified drawings, so yours will look a little different.</p>
+
+  <h2>What else stops working</h2>
+  <ul class="need">
+    <li><b>Regenerative braking</b>The car doesn&rsquo;t slow down the way it normally does when you lift off the accelerator.</li>
+    <li><b>Power steering</b>The wheel is heavier to turn than usual.</li>
+    <li><b>Self-cancelling indicators</b>The indicator keeps flashing after a turn when the wheel comes back to centre.</li>
+  </ul>
+  <p class="aside">All three were missing on the car this was worked out on, and all three came back when the lights cleared.</p>
+
+  <h2>Good to know</h2>
+  <ul class="need">
+    <li><b>When this applies</b>The lights appeared on the first start after the 12V battery was disconnected or replaced, and the car was fine before. On the car this was worked out on, the battery had been off for about ten minutes.</li>
+    <li><b>Why it happens</b>The car measures how far the steering wheel is turned, and the lane and collision features depend on that reading. Cutting 12V power can wipe the stored centre point.</li>
+    <li><b>What you need</b>No tools and no scan tool. Somewhere with room to swing the front wheels all the way each side, and then to drive forward in a straight line.</li>
+    <li><b>What it won&rsquo;t fix</b>Lights that came on by themselves, with no 12V work. That&rsquo;s more likely a blocked or faulty camera. See the notes at the bottom.</li>
+  </ul>
+
+  <h2>Five steps</h2>
+  <ol class="steps">
+
+    <li class="step">
+      <div class="txt">
+        <h3>Check the 12V clamps are tight</h3>
+        <p>Go back to wherever the battery was disconnected and check both clamps are pushed fully down on their posts and done up firmly. You shouldn&rsquo;t be able to twist either one by hand.</p>
+        <p class="tip">A loose clamp causes the same kind of lights, and no amount of recalibrating will fix it.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="A 12V battery with the clamp on each post highlighted">
+            <use href="#batt" width="320" height="180"/>
+            <circle class="hl" cx="120" cy="63" r="19"/>
+            <circle class="hl" cx="200" cy="63" r="19"/>
+            <circle class="pulse" cx="120" cy="63" r="6"/>
+            <circle class="pulse" cx="200" cy="63" r="6"/>
+            <text class="lbl" x="160" y="26" text-anchor="middle">Both clamps tight</text>
+          </svg>
+        </div>
+        <figcaption>The 12V battery</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Start the car and stay parked</h3>
+        <p>Get in, start the car so it&rsquo;s ready to drive, and leave it in <b>P</b>. Pick a spot with room for the front wheels to swing all the way each side. The warning lights will still be on.</p>
+        <p class="tip">The car has to be on for the next step. Without power-steering help the wheel will be heavy, so take it slowly.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The driver's display showing the five warning lights still on: a red steering wheel, an amber Error sign, and amber collision, lane and speed lights">
+            <use href="#cluster" width="320" height="180"/>
+            <rect class="hl" x="26" y="18" width="46" height="148" rx="8" style="stroke:#38BDF8"/>
+            <circle class="hl" cx="160" cy="70" r="24" style="stroke:#38BDF8"/>
+          </svg>
+        </div>
+        <figcaption>Lights still on: that&rsquo;s expected</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Turn the wheel full left, full right, then centre</h3>
+        <p>Slowly turn the steering wheel all the way <b>left</b> until it stops. Then all the way <b>right</b> until it stops. Then bring it back to the <b>middle</b> so the wheels point straight ahead.</p>
+        <p class="tip">Go gently and don&rsquo;t lean on the wheel once it reaches the stop. One pass each way is enough.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The steering wheel with three numbered arrows: one, turn full left; two, turn full right; three, back to centre">
+            <use href="#wheel" width="320" height="180"/>
+            <path class="arrow" d="M92 60 C62 64 40 84 30 112"/><path class="arrow" d="M24 100 L30 113 L41 104"/>
+            <path class="arrow" d="M228 60 C258 64 280 84 290 112"/><path class="arrow" d="M296 100 L290 113 L279 104"/>
+            <circle class="num" cx="18" cy="66" r="9"/><text class="numt" x="18" y="69.2" text-anchor="middle">1</text>
+            <text class="lbl" x="6" y="48">Full left</text>
+            <circle class="num" cx="302" cy="66" r="9"/><text class="numt" x="302" y="69.2" text-anchor="middle">2</text>
+            <text class="lbl" x="314" y="48" text-anchor="end">Full right</text>
+            <circle cx="160" cy="126" r="24" fill="#F7F9FA"/>
+            <circle class="num" cx="160" cy="118" r="9"/><text class="numt" x="160" y="121.2" text-anchor="middle">3</text>
+            <text x="160" y="140" text-anchor="middle" style="fill:#1A2329;font:500 8.5px var(--body)">Centre</text>
+          </svg>
+        </div>
+        <figcaption>Left, right, back to the middle</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Drive forward</h3>
+        <p>With the wheel back in the middle, drive forward in a straight line. On the car this was worked out on, the lights went out and everything came back while driving forward after the turn.</p>
+        <p class="tip">How far it took wasn&rsquo;t recorded. If nothing changes straight away, give it a few minutes on a straight road with clear lane lines before deciding it hasn&rsquo;t worked.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="A car seen from above driving in the left lane of a straight road with clear lane lines, with the front camera's view shown ahead of it">
+            <use href="#road" width="320" height="180"/>
+            <path class="lead" d="M218 60 H252"/>
+            <text class="lbl" x="256" y="56"><tspan x="256">Clear</tspan><tspan x="256" dy="12">lane lines</tspan></text>
+            <text class="lbl" x="84" y="130" text-anchor="end"><tspan x="84">Straight</tspan><tspan x="84" dy="12">ahead</tspan></text>
+          </svg>
+        </div>
+        <figcaption>Straight and steady</figcaption>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="txt">
+        <h3>Check the lights have gone</h3>
+        <p>The red steering wheel and the amber lights should be gone, and the speed-limit sign should show a number again in place of <b>Error</b>. Check the rest is back too: the steering feels light again, the car slows when you lift off, and the indicator cancels itself after a turn.</p>
+        <p class="tip">The speed-limit sign can take a few kilometres to come back after everything else has cleared.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 320 180" role="img" aria-label="The driver's display with no warning lights, showing a 50 speed-limit sign above the speed">
+            <rect width="320" height="180" fill="#DCE2E6"/>
+            <rect x="10" y="12" width="300" height="156" rx="10" fill="#0E1418" stroke="#8C979D" stroke-width="2"/>
+            <circle cx="160" cy="70" r="15.5" fill="#F3F4F6" stroke="#EF4444" stroke-width="4"/>
+            <text x="160" y="74.5" text-anchor="middle" style="fill:#1A2329;font:600 12px var(--title)">50</text>
+            <text x="160" y="144" text-anchor="middle" style="fill:#F7F9FA;font:500 52px var(--body)">0</text>
+            <text x="160" y="160" text-anchor="middle" style="fill:#8A969C;font:400 9px var(--body)">km/h</text>
+            <circle cx="238" cy="96" r="30" fill="none" stroke="#2A343B" stroke-width="7"/>
+            <text x="48" y="96" text-anchor="middle" style="fill:#56646C;font:400 8.5px var(--body)"><tspan x="48">No warning</tspan><tspan x="48" dy="11">lights</tspan></text>
+          </svg>
+        </div>
+        <figcaption>All clear</figcaption>
+      </figure>
+    </li>
+  </ol>
+
+  <h2>If it doesn&rsquo;t work</h2>
+  <div class="notes">
+    <details>
+      <summary>The lights are still on after the drive</summary>
+      <p>Try once more from a fresh start: turn the car off, lock it and leave it for 10 to 15 minutes so its computers shut down fully, then repeat steps 2 to 4. If that doesn&rsquo;t do it, it needs a scan tool. The dealer, or an independent workshop whose scan tool covers Leapmotor, can read the stored fault codes and reset the steering angle sensor from the diagnostic menu. Ask them to read the codes first, so you know which part of the car is complaining. Tell them the lights started after a 12V disconnect.</p>
+    </details>
+    <details>
+      <summary>The lights came on without any 12V work</summary>
+      <p>Then this probably isn&rsquo;t the cause. Start with the front camera behind the rear-view mirror: clean the windscreen in front of it inside and out, and check nothing is blocking it (condensation, a sticker, a dash cam, a phone mount). A <a href="../c10-soft-reset/">soft reset of the screens</a> is harmless and worth a try. If the lights come back on every start, it&rsquo;s one for the dealer under warranty.</p>
+    </details>
+    <details>
+      <summary>The steering is still heavy</summary>
+      <p>Heavy steering before the steps is part of this problem and should come back with the lights. If it&rsquo;s still heavy after them, the power steering may have a fault of its own. Don&rsquo;t drive it, and call Leapmotor roadside assistance.</p>
+    </details>
+    <details>
+      <summary>Will it happen every time the 12V is disconnected?</summary>
+      <p>Expect it to. If you disconnect the 12V battery again, do the lock-to-lock turn in step 3 before you drive off.</p>
+    </details>
+  </div>
+
+  <h2>Where this came from</h2>
+  <div class="credit">
+    <p>Worked out on the site author&rsquo;s own C10 in December 2026, after the 12V battery had been disconnected for about ten minutes, by talking the problem through with Claude. Turning the wheel lock to lock and then driving forward cleared the lights and brought back regenerative braking, power steering and the self-cancelling indicators.</p>
+    <p>The routine is the general steering-angle relearn that works on many cars. It isn&rsquo;t a published Leapmotor procedure, and no public C10 service manual was found that describes one. <a href="https://www.leapmotor.net/docs/lpmiwebsiteenaulibraries/manuals/leapmotor-c10-hybrid-ev-my25-owners-manual.pdf">Leapmotor&rsquo;s owner&rsquo;s manual</a> says to contact an authorised dealer when a driver-assist fault light stays on.</p>
+    <p>This guide is unofficial. Leapmotor doesn&rsquo;t make or support it. If your owner&rsquo;s manual says something different, follow the manual.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Source and README: <a href="https://github.com/drewbroadley/unashamedai/tree/main/docs/leapmotor">github.com/drewbroadley/unashamedai</a><br>
+    A <a href="https://wearebroadleyspeaking.com/">BROADLEY/SPEAKING</a> side project. Built by AI, described by a human. Not affiliated with Leapmotor.
+  </div>
+</footer>
+</body>
+</html>

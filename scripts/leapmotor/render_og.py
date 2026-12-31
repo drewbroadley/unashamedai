@@ -15,7 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DOCS = os.path.join(ROOT, "docs", "leapmotor")
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-CARDS = {"wallpaper": "c10-change-wallpaper", "soft-reset": "c10-soft-reset", "qdlink": "c10-qdlink-iphone"}
+CARDS = {"wallpaper": "c10-change-wallpaper", "soft-reset": "c10-soft-reset", "qdlink": "c10-qdlink-iphone",
+         "warning-lights": "c10-warning-lights-after-12v", "fuse-box": "c10-driver-fuse-box"}
 
 sprites = []
 for page in CARDS.values():

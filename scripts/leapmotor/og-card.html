@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Leapmotor notes, link-preview cards</title>
 <!-- Template for render_og.py: it pastes in the drawing sprites from the guide pages and
-     screenshots this at 1200x630, once per card (?card=wallpaper, ?card=soft-reset). -->
+     screenshots this at 1200x630, once per card (?card=wallpaper, ?card=soft-reset, ?card=qdlink, ?card=warning-lights, ?card=fuse-box). -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Lexend+Deca:wght@300;400;500&display=block">
 <style>
 :root{--ink:#1A2329;--ink-2:#55626A;--ink-3:#8A969C;--line:#E1E6E9;--blue:#0A93D1;--blue-soft:#E4F3FB;--hl:#38BDF8;
@@ -125,6 +125,46 @@ p{font:400 23px/1.45 var(--body);color:var(--ink-2);margin:0;max-width:440px}
         <rect class="hl" x="52" y="78" width="216" height="46" rx="6"/>
         <g fill="#56646C"><circle cx="148" cy="148" r="3"/><circle cx="160" cy="148" r="3"/><circle cx="172" cy="148" r="3" fill="#D8E0E4"/></g>
         <use href="#dock" x="0" y="162" width="320" height="18"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="warning-lights">
+  <div class="txt">
+    <span class="eyebrow">Leapmotor C10 &middot; how-to</span>
+    <h1>Clear the lights after a <em>12V disconnect</em></h1>
+    <p>Warning lights after the 12V battery was off? Turn the wheel full left, full right, then centre, and drive forward.</p>
+    <div class="chips"><span>5 steps</span><span>No tools</span><span>Steering sensor</span></div>
+    <div class="url"><b>unashamed<span>/</span>ai</b> &nbsp;&middot;&nbsp; Leapmotor notes</div>
+  </div>
+  <div class="art">
+    <div class="bezel">
+      <svg viewBox="14 16 292 148">
+        <use href="#cluster" width="320" height="180"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="fuse-box">
+  <div class="txt">
+    <span class="eyebrow">Leapmotor C10 &middot; how-to</span>
+    <h1>Get to the driver&rsquo;s side <em>fuse box</em></h1>
+    <p>It&rsquo;s behind two clipped panels at the end of the dashboard. A trim tool and one screw.</p>
+    <div class="chips"><span>7 steps</span><span>Trim tool</span><span>One screw</span></div>
+    <div class="url"><b>unashamed<span>/</span>ai</b> &nbsp;&middot;&nbsp; Leapmotor notes</div>
+  </div>
+  <div class="art">
+    <div class="plate">
+      <svg viewBox="0 0 320 180" style="border-radius:14px">
+        <use href="#dashbase" width="320" height="180"/>
+        <use href="#p-lower" width="320" height="180"/>
+        <use href="#p-cover" width="320" height="180"/>
+        <path class="hl" d="M93 131V112Q95 61 150 59H211V131Z" style="stroke:#0A93D1;stroke-width:2.4"/>
+        <use href="#tool" x="40" y="84" width="60" height="16"/>
+        <text class="lbl" x="6" y="78" style="fill:#EEF2F4">Trim tool</text>
+        <text class="lbl" x="152" y="100" text-anchor="middle" style="fill:#E8ECEF">End cover</text>
       </svg>
     </div>
   </div>
