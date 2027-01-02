@@ -1,0 +1,1759 @@
+{
+ "triggers": [
+  {
+   "id": "gluten",
+   "icon": "🍞",
+   "label": "Gluten",
+   "alias": "Gluten Tag",
+   "words": [
+    "wheat",
+    "bread",
+    "toast",
+    "toasted bread",
+    "bagel",
+    "crumpet",
+    "pasta",
+    "noodle",
+    "spaghetti",
+    "macaroni",
+    "lasagne",
+    "lasagna",
+    "ravioli",
+    "barley",
+    "rye",
+    "pie",
+    "pastry",
+    "cake",
+    "biscuit",
+    "cookie",
+    "muffin",
+    "scone",
+    "cracker",
+    "pizza",
+    "burger",
+    "bun",
+    "wrap",
+    "sandwich",
+    "battered",
+    "crumbed",
+    "couscous",
+    "bulgur",
+    "semolina",
+    "sausage roll",
+    "beer",
+    "lager",
+    "ale",
+    "weet bix",
+    "weetbix",
+    "marmite",
+    "vegemite",
+    "croissant",
+    "donut",
+    "doughnut",
+    "pancake",
+    "pikelet",
+    "flour",
+    "oat",
+    "muesli",
+    "granola",
+    "stuffing",
+    "lamington",
+    "naan",
+    "roti",
+    "pita",
+    "tortilla",
+    "dumpling",
+    "kebab",
+    "rewena",
+    "malt",
+    "bran",
+    "spelt",
+    "vogels",
+    "cereal",
+    "crispbread"
+   ],
+   "ignore": [
+    "rice cracker",
+    "cracker rice",
+    "cracker corn",
+    "corn cracker",
+    "rice noodle",
+    "noodle rice",
+    "rice paper",
+    "rice flour",
+    "flour rice",
+    "corn flour",
+    "flour corn",
+    "cornflour",
+    "corn tortilla",
+    "ginger beer",
+    "ginger ale",
+    "potato flour",
+    "coconut flour",
+    "flour coconut",
+    "almond flour",
+    "tapioca flour",
+    "rice bran",
+    "fish cake",
+    "rice cake",
+    "cake rice",
+    "corn cake",
+    "root beer"
+   ],
+   "negate": [
+    "gluten free"
+   ],
+   "minFatG": null,
+   "note": "Ask your GP about a coeliac blood test before you cut gluten out. The test only works while you're still eating it."
+  },
+  {
+   "id": "dairy",
+   "icon": "🥛",
+   "label": "Dairy",
+   "alias": "The Milkman",
+   "words": [
+    "milk",
+    "cheese",
+    "butter",
+    "cream",
+    "yoghurt",
+    "yogurt",
+    "ice cream",
+    "custard",
+    "flat white",
+    "latte",
+    "cappuccino",
+    "mocha",
+    "whey",
+    "casein",
+    "cheddar",
+    "edam",
+    "feta",
+    "parmesan",
+    "mozzarella",
+    "brie",
+    "camembert",
+    "halloumi",
+    "ricotta",
+    "mascarpone",
+    "milkshake",
+    "pizza",
+    "lasagne",
+    "lasagna",
+    "quiche",
+    "cheesecake",
+    "cheeseburger",
+    "kefir",
+    "ghee",
+    "dairy",
+    "milo",
+    "tim tam"
+   ],
+   "ignore": [
+    "peanut butter",
+    "butter peanut",
+    "yoghurt soy",
+    "soy yoghurt",
+    "nut butter",
+    "almond butter",
+    "butter almond",
+    "cashew butter",
+    "coconut milk",
+    "milk coconut",
+    "coconut cream",
+    "cream coconut",
+    "oat milk",
+    "milk oat",
+    "almond milk",
+    "milk almond",
+    "soy milk",
+    "milk soy",
+    "soya milk",
+    "rice milk",
+    "milk rice",
+    "cocoa butter",
+    "butter bean",
+    "bean butter",
+    "butter lettuce",
+    "cream cracker",
+    "cracker cream",
+    "cream of tartar",
+    "coconut yoghurt",
+    "plant based milk",
+    "cream style",
+    "without milk",
+    "human milk",
+    "milk human",
+    "corn cream"
+   ],
+   "negate": [
+    "dairy free",
+    "oat milk",
+    "soy milk",
+    "almond milk",
+    "coconut milk"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "egg",
+   "icon": "🥚",
+   "label": "Egg",
+   "alias": "Humpty",
+   "words": [
+    "egg",
+    "omelette",
+    "omelet",
+    "quiche",
+    "mayonnaise",
+    "mayo",
+    "aioli",
+    "pavlova",
+    "meringue",
+    "custard",
+    "frittata",
+    "pancake",
+    "pikelet",
+    "cake",
+    "sponge",
+    "hollandaise",
+    "lamington",
+    "muffin",
+    "french toast"
+   ],
+   "ignore": [
+    "easter egg",
+    "egg replacer",
+    "fish cake",
+    "rice cake",
+    "cake rice",
+    "corn cake",
+    "english muffin",
+    "muffin english"
+   ],
+   "negate": [
+    "egg free",
+    "vegan"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "soy",
+   "icon": "🫛",
+   "label": "Soy",
+   "alias": "Soy Story",
+   "words": [
+    "soy",
+    "soya",
+    "tofu",
+    "tempeh",
+    "miso",
+    "edamame",
+    "soybean",
+    "teriyaki",
+    "tamari"
+   ],
+   "ignore": [],
+   "negate": [
+    "soy free"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "peanut",
+   "icon": "🥜",
+   "label": "Peanut",
+   "alias": "Peanut the Menace",
+   "words": [
+    "peanut",
+    "satay",
+    "pad thai"
+   ],
+   "ignore": [],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "nuts",
+   "icon": "🌰",
+   "label": "Tree nuts",
+   "alias": "The Nutter",
+   "words": [
+    "almond",
+    "cashew",
+    "walnut",
+    "hazelnut",
+    "pecan",
+    "pistachio",
+    "macadamia",
+    "nut",
+    "nutella",
+    "praline",
+    "marzipan",
+    "pesto",
+    "frangipane",
+    "baklava"
+   ],
+   "ignore": [
+    "ginger nut",
+    "biscuit ginger nut",
+    "nut brown"
+   ],
+   "negate": [
+    "nut free"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "fish",
+   "icon": "🐟",
+   "label": "Fish",
+   "alias": "Something Fishy",
+   "words": [
+    "fish",
+    "salmon",
+    "tuna",
+    "hoki",
+    "snapper",
+    "cod",
+    "sardine",
+    "anchovy",
+    "anchovies",
+    "tarakihi",
+    "gurnard",
+    "kahawai",
+    "mackerel",
+    "eel",
+    "whitebait",
+    "trevally",
+    "trout",
+    "flounder",
+    "sole",
+    "shark",
+    "lemonfish",
+    "dory",
+    "warehou",
+    "roughy",
+    "kingfish",
+    "herring",
+    "hapuku",
+    "groper",
+    "ling",
+    "monkfish",
+    "worcestershire",
+    "caviar",
+    "roe"
+   ],
+   "ignore": [
+    "starfish"
+   ],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "shellfish",
+   "icon": "🦐",
+   "label": "Shellfish",
+   "alias": "Clawdia",
+   "words": [
+    "prawn",
+    "shrimp",
+    "crab",
+    "mussel",
+    "oyster",
+    "scallop",
+    "paua",
+    "pipi",
+    "squid",
+    "calamari",
+    "octopus",
+    "lobster",
+    "crayfish",
+    "clam",
+    "cockle",
+    "tuatua",
+    "kina",
+    "shellfish",
+    "marinara",
+    "chowder"
+   ],
+   "ignore": [
+    "oyster mushroom",
+    "mushroom oyster",
+    "oyster blade",
+    "crab apple"
+   ],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "sesame",
+   "icon": "🫓",
+   "label": "Sesame",
+   "alias": "Open Sesame",
+   "words": [
+    "sesame",
+    "tahini",
+    "hummus",
+    "houmous",
+    "halva",
+    "dukkah"
+   ],
+   "ignore": [],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "onion",
+   "icon": "🧄",
+   "label": "Onion & garlic",
+   "alias": "The Stinky Twins",
+   "words": [
+    "onion",
+    "garlic",
+    "leek",
+    "shallot",
+    "hummus",
+    "houmous",
+    "aioli",
+    "pesto",
+    "curry",
+    "salsa",
+    "butter chicken",
+    "kebab",
+    "falafel"
+   ],
+   "ignore": [],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "beans",
+   "icon": "🫘",
+   "label": "Beans & lentils",
+   "alias": "The Trumpet Section",
+   "words": [
+    "bean",
+    "lentil",
+    "chickpea",
+    "hummus",
+    "houmous",
+    "dhal",
+    "dal",
+    "daal",
+    "falafel",
+    "split pea",
+    "nachos",
+    "chilli con carne"
+   ],
+   "ignore": [
+    "green bean",
+    "bean green",
+    "coffee bean",
+    "vanilla bean",
+    "runner bean",
+    "bean runner",
+    "french bean",
+    "bean french",
+    "cocoa bean",
+    "jelly bean",
+    "bean sprout",
+    "sprout bean",
+    "bean sauce"
+   ],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "fruit",
+   "icon": "🍎",
+   "label": "Fruity sugars",
+   "alias": "Sneaky Fructose",
+   "words": [
+    "apple",
+    "pear",
+    "mango",
+    "honey",
+    "watermelon",
+    "cherry",
+    "cherries",
+    "plum",
+    "peach",
+    "nectarine",
+    "apricot",
+    "date",
+    "raisin",
+    "sultana",
+    "prune",
+    "fruit juice",
+    "agave",
+    "smoothie",
+    "feijoa"
+   ],
+   "ignore": [
+    "cherry tomato",
+    "tomato cherry",
+    "plum tomato",
+    "apple cucumber",
+    "pear avocado",
+    "pear prickly",
+    "apple cider vinegar",
+    "honey mustard"
+   ],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "acid",
+   "icon": "🍅",
+   "label": "Tomato & citrus",
+   "alias": "Sour Puss",
+   "words": [
+    "tomato",
+    "tomatoes",
+    "orange",
+    "lemon",
+    "lime",
+    "grapefruit",
+    "mandarin",
+    "pasta sauce",
+    "pizza",
+    "ketchup",
+    "bolognese",
+    "salsa",
+    "lasagne",
+    "lasagna"
+   ],
+   "ignore": [
+    "orange roughy",
+    "roughy orange",
+    "lemon fish",
+    "kumara orange",
+    "orange kumara",
+    "lemon grass",
+    "sweet potato orange",
+    "orange flesh"
+   ],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "caffeine",
+   "icon": "☕",
+   "label": "Caffeine",
+   "alias": "Jitters McGee",
+   "words": [
+    "coffee",
+    "espresso",
+    "flat white",
+    "latte",
+    "cappuccino",
+    "mocha",
+    "long black",
+    "short black",
+    "americano",
+    "macchiato",
+    "cola",
+    "coke",
+    "pepsi",
+    "energy drink",
+    "red bull",
+    "tea",
+    "matcha",
+    "cold brew",
+    "chai"
+   ],
+   "ignore": [
+    "herbal tea",
+    "tea herbal",
+    "peppermint tea",
+    "tea peppermint",
+    "chamomile tea",
+    "tea chamomile",
+    "rooibos",
+    "coffee cake",
+    "cake coffee"
+   ],
+   "negate": [
+    "decaf",
+    "decaffeinated",
+    "caffeine free"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "alcohol",
+   "icon": "🍺",
+   "label": "Booze",
+   "alias": "Tipsy Tim",
+   "words": [
+    "beer",
+    "wine",
+    "cider",
+    "vodka",
+    "gin",
+    "rum",
+    "whisky",
+    "whiskey",
+    "champagne",
+    "prosecco",
+    "liqueur",
+    "lager",
+    "ale",
+    "stout",
+    "brandy",
+    "sherry",
+    "cocktail",
+    "sauvignon",
+    "pinot",
+    "chardonnay",
+    "merlot",
+    "shiraz"
+   ],
+   "ignore": [
+    "ginger beer",
+    "beer ginger",
+    "ginger ale",
+    "root beer",
+    "wine vinegar",
+    "cider vinegar",
+    "vinegar wine",
+    "vinegar cider",
+    "vinegar apple cider",
+    "wine biscuit",
+    "biscuit wine",
+    "beer battered",
+    "battered beer",
+    "wine gum",
+    "rum raisin",
+    "tomato red small cocktail",
+    "cocktail sausage",
+    "fruit cocktail"
+   ],
+   "negate": [
+    "alcohol free",
+    "non alcoholic"
+   ],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "spicy",
+   "icon": "🌶️",
+   "label": "Spicy",
+   "alias": "Hot Stuff",
+   "words": [
+    "chilli",
+    "chili",
+    "chillies",
+    "curry",
+    "jalapeno",
+    "cayenne",
+    "sriracha",
+    "vindaloo",
+    "kimchi",
+    "hot sauce",
+    "tabasco",
+    "wasabi",
+    "horseradish",
+    "spicy",
+    "laksa",
+    "tom yum",
+    "peri peri",
+    "salsa"
+   ],
+   "ignore": [],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  },
+  {
+   "id": "greasy",
+   "icon": "🍟",
+   "label": "Greasy stuff",
+   "alias": "Greasy Gary",
+   "words": [
+    "fried",
+    "chips",
+    "battered",
+    "pie",
+    "sausage roll",
+    "burger",
+    "cheeseburger",
+    "pizza",
+    "bacon",
+    "takeaway",
+    "doughnut",
+    "donut",
+    "croissant",
+    "nugget",
+    "crisps",
+    "schnitzel",
+    "kebab",
+    "fish and chips"
+   ],
+   "ignore": [
+    "stir fried",
+    "pan fried",
+    "chocolate chip",
+    "choc chip",
+    "chip chocolate",
+    "takeaway cup"
+   ],
+   "negate": [],
+   "minFatG": 25,
+   "note": ""
+  },
+  {
+   "id": "sweetener",
+   "icon": "🍬",
+   "label": "Fake sugar",
+   "alias": "Sweet Liar",
+   "words": [
+    "sugar free",
+    "diet",
+    "zero sugar",
+    "sorbitol",
+    "xylitol",
+    "erythritol",
+    "mannitol",
+    "chewing gum",
+    "artificially sweetened",
+    "sweetener"
+   ],
+   "ignore": [],
+   "negate": [],
+   "minFatG": null,
+   "note": ""
+  }
+ ],
+ "moods": [
+  {
+   "level": 0,
+   "name": "Happy chappy",
+   "blurb": "All quiet down there",
+   "body": "#FF9DB0",
+   "colour": "#7ED9B5",
+   "lines": [
+    "All quiet on the gut front.",
+    "Smooth sailing. Send snacks.",
+    "Nothing to report. I'm as shocked as you are.",
+    "I'm a happy little sack of acid."
+   ],
+   "art": [
+    {
+     "k": "path",
+     "d": "M 74 110 C 52 104 46 88 50 74",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 166 104 C 186 96 190 80 186 66",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 92 158 L 90 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 132 156 L 136 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      84,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      143,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 78 8 L 78 40 C 78 50 82 54 90 48 C 104 34 134 30 154 50 C 180 76 176 124 146 146 C 118 166 76 166 52 154 C 38 147 30 150 24 160 L 8 146 C 16 128 32 120 48 124 C 66 128 74 116 70 98 C 66 80 54 66 54 40 L 54 8 Z",
+     "fill": "$body",
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 54 8 L 78 8",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 160 L 8 146",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 146 58 C 158 68 162 82 160 96",
+     "fill": null,
+     "w": 6,
+     "stroke": "$shine"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      104,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      136,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      106,
+      84,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      134,
+      84,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "path",
+     "d": "M 100 108 C 108 126 132 126 140 108 Z",
+     "fill": "#7A1F3D",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      92,
+      104,
+      7,
+      4
+     ],
+     "fill": "#FF6F8D",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      150,
+      104,
+      7,
+      4
+     ],
+     "fill": "#FF6F8D",
+     "w": 0,
+     "stroke": null
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "name": "Bit grumbly",
+   "blurb": "Odd noises, no drama",
+   "body": "#FFBE8A",
+   "colour": "#FFD95A",
+   "lines": [
+    "Did you hear that? That was me.",
+    "Something's afoot. Possibly a foot.",
+    "Brrrlglglgl. Sorry. Carry on.",
+    "I'm not angry. I'm just gurgling."
+   ],
+   "art": [
+    {
+     "k": "path",
+     "d": "M 72 112 C 58 122 62 136 78 136",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 168 108 C 182 118 178 134 162 134",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 92 158 L 90 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 132 156 L 136 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      84,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      143,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 78 8 L 78 40 C 78 50 82 54 90 48 C 104 34 134 30 154 50 C 180 76 176 124 146 146 C 118 166 76 166 52 154 C 38 147 30 150 24 160 L 8 146 C 16 128 32 120 48 124 C 66 128 74 116 70 98 C 66 80 54 66 54 40 L 54 8 Z",
+     "fill": "$body",
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 54 8 L 78 8",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 160 L 8 146",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 146 58 C 158 68 162 82 160 96",
+     "fill": null,
+     "w": 6,
+     "stroke": "$shine"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      104,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      136,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      103,
+      87,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      131,
+      87,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "path",
+     "d": "M 102 114 C 108 106 114 120 120 113 C 126 106 132 120 138 112",
+     "fill": null,
+     "w": 5,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "name": "Properly grumpy",
+   "blurb": "Sore, bloated or off",
+   "body": "#B9D56B",
+   "colour": "#FF9F5A",
+   "lines": [
+    "Right. Who sent THAT down here?",
+    "I'd like to speak to the mouth's manager.",
+    "Loosen the belt. No questions.",
+    "This is a formal complaint."
+   ],
+   "art": [
+    {
+     "k": "path",
+     "d": "M 72 112 C 60 126 74 138 92 132",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 168 108 C 178 126 164 138 148 132",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 92 158 L 90 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 132 156 L 136 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      84,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      143,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 78 8 L 78 40 C 78 50 82 54 90 48 C 104 34 134 30 154 50 C 180 76 176 124 146 146 C 118 166 76 166 52 154 C 38 147 30 150 24 160 L 8 146 C 16 128 32 120 48 124 C 66 128 74 116 70 98 C 66 80 54 66 54 40 L 54 8 Z",
+     "fill": "$body",
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 54 8 L 78 8",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 160 L 8 146",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 146 58 C 158 68 162 82 160 96",
+     "fill": null,
+     "w": 6,
+     "stroke": "$shine"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      104,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      136,
+      82,
+      13,
+      15
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      106,
+      88,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      134,
+      88,
+      5,
+      5
+     ],
+     "fill": "$ink",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "path",
+     "d": "M 90 64 L 112 72",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 150 64 L 128 72",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 104 120 C 110 108 130 108 136 120",
+     "fill": null,
+     "w": 5,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "name": "Volcanic",
+   "blurb": "Cancel my meetings",
+   "body": "#FF6B57",
+   "colour": "#FF7A6B",
+   "lines": [
+    "EVERYBODY OUT.",
+    "Houston, we have a problem. It's lunch.",
+    "Tell my family I loved cheese.",
+    "Find a loo. Now. Run."
+   ],
+   "art": [
+    {
+     "k": "path",
+     "d": "M 74 110 C 54 100 46 80 44 62",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 166 104 C 184 92 190 74 192 56",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 62 2 C 52 -6 66 -12 58 -20",
+     "fill": null,
+     "w": 5,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 74 2 C 64 -6 80 -14 72 -24",
+     "fill": null,
+     "w": 5,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 92 158 L 90 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 132 156 L 136 180",
+     "fill": null,
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      84,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      143,
+      183,
+      13,
+      7
+     ],
+     "fill": "$accent",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 78 8 L 78 40 C 78 50 82 54 90 48 C 104 34 134 30 154 50 C 180 76 176 124 146 146 C 118 166 76 166 52 154 C 38 147 30 150 24 160 L 8 146 C 16 128 32 120 48 124 C 66 128 74 116 70 98 C 66 80 54 66 54 40 L 54 8 Z",
+     "fill": "$body",
+     "w": 6,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 54 8 L 78 8",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 160 L 8 146",
+     "fill": null,
+     "w": 9,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 146 58 C 158 68 162 82 160 96",
+     "fill": null,
+     "w": 6,
+     "stroke": "$shine"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      104,
+      82,
+      14,
+      16
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      136,
+      82,
+      14,
+      16
+     ],
+     "fill": "#FFFFFF",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 98 76 L 110 90 M 110 76 L 98 90",
+     "fill": null,
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 130 76 L 142 90 M 142 76 L 130 90",
+     "fill": null,
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      120,
+      118,
+      15,
+      13
+     ],
+     "fill": "#7A1F3D",
+     "w": 4,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      120,
+      125,
+      8,
+      5
+     ],
+     "fill": "#FF8FA3",
+     "w": 0,
+     "stroke": null
+    },
+    {
+     "k": "path",
+     "d": "M 166 54 C 160 64 172 64 166 54 Z",
+     "fill": "#8FD8FF",
+     "w": 3,
+     "stroke": "$ink"
+    }
+   ]
+  }
+ ],
+ "poops": [
+  {
+   "type": 1,
+   "name": "Rabbit pebbles",
+   "blurb": "Hard little lumps",
+   "kind": "slow",
+   "art": [
+    {
+     "k": "ellipse",
+     "d": [
+      18,
+      34,
+      9,
+      8
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      38,
+      38,
+      8,
+      7
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      57,
+      33,
+      9,
+      8
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      30,
+      20,
+      8,
+      7
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      50,
+      17,
+      7,
+      7
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "ellipse",
+     "d": [
+      70,
+      20,
+      6,
+      6
+     ],
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 2,
+   "name": "Lumpy log",
+   "blurb": "Sausage-shaped but knobbly",
+   "kind": "slow",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 10 30 C 8 16 22 14 27 20 C 30 10 44 12 46 19 C 52 10 66 14 66 22 C 78 20 80 36 68 39 C 62 46 50 44 47 39 C 42 47 30 45 27 39 C 20 44 11 40 10 30 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 27 20 C 29 24 28 26 25 28 M 46 19 C 48 23 47 26 44 28 M 47 39 C 46 36 48 34 51 34",
+     "fill": null,
+     "w": 2.5,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 3,
+   "name": "Crackling sausage",
+   "blurb": "Log with a few cracks",
+   "kind": "ok",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 16 18 L 64 18 C 78 18 78 40 64 40 L 16 40 C 2 40 2 18 16 18 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 22 18 L 26 25 L 23 30 M 42 18 L 39 26 L 43 31 M 58 18 L 61 24 M 32 40 L 34 34 M 52 40 L 50 34",
+     "fill": null,
+     "w": 2.5,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 4,
+   "name": "Smooth operator",
+   "blurb": "The gold standard",
+   "kind": "ok",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 8 38 C 20 46 30 40 34 30 C 38 18 50 12 60 18 C 66 22 70 20 74 14 C 80 24 72 34 60 32 C 52 30 50 34 46 42 C 40 52 18 52 8 38 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 22 39 C 32 38 36 32 39 27",
+     "fill": null,
+     "w": 2.5,
+     "stroke": "#C98F68"
+    },
+    {
+     "k": "path",
+     "d": "M 60 2 L 62 7 L 67 9 L 62 11 L 60 16 L 58 11 L 53 9 L 58 7 Z",
+     "fill": "#FFD23F",
+     "w": 2,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 5,
+   "name": "Soft nuggets",
+   "blurb": "Soft blobs, clean edges",
+   "kind": "ok",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 8 34 C 6 22 26 20 28 32 C 30 44 10 46 8 34 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 30 22 C 28 10 50 8 51 20 C 52 30 32 33 30 22 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 50 36 C 48 24 72 23 73 35 C 74 47 52 48 50 36 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 6,
+   "name": "Fluffy disaster",
+   "blurb": "Mushy with ragged edges",
+   "kind": "fast",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 6 40 C 2 32 12 30 14 31 C 12 22 24 20 27 24 C 28 12 44 12 46 20 C 54 14 64 22 60 28 C 72 26 78 36 72 41 C 66 48 56 42 52 45 C 44 50 36 43 30 46 C 20 50 10 47 6 40 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 34 C 28 30 32 36 36 32 M 46 34 C 50 30 54 36 58 33",
+     "fill": null,
+     "w": 2.5,
+     "stroke": "$ink"
+    }
+   ]
+  },
+  {
+   "type": 7,
+   "name": "Code brown",
+   "blurb": "Liquid. No solid bits",
+   "kind": "fast",
+   "art": [
+    {
+     "k": "path",
+     "d": "M 4 40 C 4 32 22 34 28 31 C 36 27 50 29 56 32 C 64 35 78 33 77 41 C 76 49 58 46 48 49 C 36 52 26 47 18 48 C 10 49 4 46 4 40 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 24 8 C 16 20 32 20 24 8 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 46 4 C 36 20 56 20 46 4 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    },
+    {
+     "k": "path",
+     "d": "M 64 12 C 58 22 70 22 64 12 Z",
+     "fill": "#9A6240",
+     "w": 3,
+     "stroke": "$ink"
+    }
+   ]
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "bloated",
+   "icon": "🎈",
+   "label": "Bloated",
+   "urgent": null
+  },
+  {
+   "id": "cramps",
+   "icon": "🌀",
+   "label": "Cramps",
+   "urgent": null
+  },
+  {
+   "id": "gas",
+   "icon": "💨",
+   "label": "Gassy",
+   "urgent": null
+  },
+  {
+   "id": "heartburn",
+   "icon": "🔥",
+   "label": "Heartburn",
+   "urgent": null
+  },
+  {
+   "id": "nausea",
+   "icon": "🤢",
+   "label": "Queasy",
+   "urgent": null
+  },
+  {
+   "id": "vomit",
+   "icon": "🤮",
+   "label": "Threw up",
+   "urgent": null
+  },
+  {
+   "id": "headache",
+   "icon": "🤕",
+   "label": "Headache",
+   "urgent": null
+  },
+  {
+   "id": "tired",
+   "icon": "🥱",
+   "label": "Wiped out",
+   "urgent": null
+  },
+  {
+   "id": "itchy",
+   "icon": "🐜",
+   "label": "Itchy or hives",
+   "urgent": null
+  },
+  {
+   "id": "swelling",
+   "icon": "👄",
+   "label": "Swollen lips, face or tongue",
+   "urgent": "allergy"
+  },
+  {
+   "id": "breathing",
+   "icon": "😮‍💨",
+   "label": "Hard to breathe",
+   "urgent": "allergy"
+  }
+ ],
+ "alerts": {
+  "allergy": {
+   "title": "No jokes: this could be a serious allergic reaction",
+   "body": "Swelling or trouble breathing after food can get worse fast. If you have an adrenaline injector (like an EpiPen), use it now. Call 111 for an ambulance. Lie down, or sit up if that makes it easier to breathe. Don't walk around."
+  },
+  "blood": {
+   "title": "No jokes: get this one checked",
+   "body": "Blood in your poop is often something minor, but a GP should look at it. If there's a lot, it's black and sticky, or you feel faint, call 111. For advice any time, Healthline is free on 0800 611 116."
+  }
+ },
+ "advice": [
+  "This spots patterns in what you log. It can't diagnose an allergy or intolerance.",
+  "See your GP before cutting out a whole food group, especially for kids.",
+  "See your GP sooner if you have blood in your poop, weight loss you can't explain, or trouble that lasts more than a couple of weeks.",
+  "Never test a food at home that has given you swelling, hives or trouble breathing."
+ ],
+ "verdicts": {
+  "prime": {
+   "label": "Prime suspect",
+   "icon": "🚨"
+  },
+  "maybe": {
+   "label": "Looking shifty",
+   "icon": "👀"
+  },
+  "unclear": {
+   "label": "No solid proof",
+   "icon": "🤷"
+  },
+  "thin": {
+   "label": "Need more clues",
+   "icon": "🔍"
+  },
+  "innocent": {
+   "label": "Looks innocent",
+   "icon": "😇"
+  }
+ }
+}
