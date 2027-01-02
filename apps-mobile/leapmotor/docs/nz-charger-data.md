@@ -156,3 +156,10 @@ Which of the two "driver_door" fields is which front door needs checking on the 
 - App: Settings -> server `http://<Mac LAN IP>:8787` + the same token. `ios-config/Info.plist` allows plain http to
   local-network addresses only (NSAllowsLocalNetworking) and carries the local-network permission text.
 - Live mode needs `server/.env` (copy `.env.example`): secondary Leapmotor account, PIN, VIN. Not created yet.
+
+## Charger screen: whole country, checked every minute (2 Jan 2027)
+
+- The app downloads all 640 sites in one request (about 50 KB compressed) instead of a box around the car, then filters on the phone. The layer allows 30 seconds of caching, so the app checks every 60 seconds while the screen is open.
+- The layer's `Last-Modified` header is when NZTA last changed the list. On 2 Jan 2027 that was 1 Jan, 10:30 pm NZDT. How often it changes hasn't been measured.
+- Connector status is `Operative`, `Inoperative` or `Unknown`. There is no in-use status.
+- Live in-use status: EECA says EVRoam can take it, but an undated EECA reply to an information request says no operators supplied it. EVRoam's own API needs an account, and its status values aren't documented publicly. ChargeNet and bp show availability in their own apps; no public API was found. TomTom sells an availability API; NZ coverage not checked.

@@ -138,8 +138,8 @@ Then in the app's **Settings → Use the Python server**, enter your [c10 server
 - **Stored on the phone**: the server address and accent colour in app preferences (`UserDefaults`); the sign-in token (or API key) and the car's PIN in the **iOS Keychain** (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, this device only, never backed up to another device).
 - **Network requests**:
   1. **Your c10 server**, at the address you enter. Plain `http` is allowed **only** to local-network addresses (`NSAllowsLocalNetworking`); anything on the internet must be `https`.
-  2. **EVRoam open data** (NZTA's public ArcGIS layer at `services.arcgis.com`) for nearby CCS2 / Type 2 chargers. The request contains a box of about ±10 km around **the car's last reported position**, so Esri/NZTA can see roughly where your car is when you open the charger screen. No account or key is sent.
-  3. **Apple Maps** tiles for the charger map, and Apple Maps itself when you tap a charger for directions.
+  2. **EVRoam open data** (NZTA's public ArcGIS layer at `services.arcgis.com`) for CCS2 and Type 2 chargers. The app downloads the whole country's list (about 50 KB) when it opens, then checks it every minute while the charger screen is open. The request doesn't include where you or the car are. No account or key is sent.
+  3. **Apple Maps** for the charger map, for what you type when you search for a place, and for directions when you tap a charger. Apple can see which areas you look at and what you search for.
 - **What it does NOT do**: no analytics, no crash reporting, no ads, no third-party SDKs, no remote code. Your Leapmotor password is sent once to your Worker when you sign in and isn't saved. The password and PIN are only sent over `https`. The app never holds your VIN or mTLS certificate.
 
 ### Honest caveats
@@ -147,4 +147,4 @@ Then in the app's **Settings → Use the Python server**, enter your [c10 server
 - Locking, closing the boot, charging and climate don't ask for Face ID; only unlocking and opening the boot do.
 - Per-door and per-window state is not wired through yet (the server only reports "a door is open").
 - The fast cool/heat button asks the car for 21° in quick mode; whether the car honours 21° rather than its own quick-mode preset is **not yet tested on a real C10**.
-- Charger data has connector, power and an out-of-order flag, but **no live bay availability and no prices**.
+- Charger data shows connector, power and what's out of order, but **not whether a charger is in use, and no prices**. NZTA updates the public list on its own schedule, so a charger can break or be fixed before the app shows it. The screen says when the list was last updated.

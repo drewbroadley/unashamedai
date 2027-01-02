@@ -1,175 +1,27 @@
-// Nearby public chargers from the EVRoam open layer (NZTA ArcGIS). No key needed.
-// The layer has connector type, kW, count and operative status; it has no live bay availability or price.
+// Find a charger: search or move the map anywhere in New Zealand and the list follows.
 
 import SwiftUI
 import MapKit
 
-enum ConnectorKind: String {
-    case ccs2 = "CCS2"
-    case type2 = "Type 2"
-    case other = "Other"
-}
-
-struct Connector: Identifiable {
-    let id = UUID()
-    let kind: ConnectorKind
-    let label: String
-    let isDC: Bool
-    let kw: Double
-    let count: Int
-    let operative: Bool
-}
-
-struct Charger: Identifiable {
-    let id = UUID()
-    let name: String
-    let owner: String
-    let address: String
-    let latitude: Double
-    let longitude: Double
-    let open24h: Bool
-    let connectors: [Connector]
-    let distanceKm: Double
-
-    /// C10 limits: 85 kW DC, 11 kW AC.
-    static func usableKw(_ c: Connector) -> Double { min(c.kw, c.isDC ? 85 : 11) }
-
-    var working: [Connector] { connectors.filter { $0.operative && $0.kind != .other } }
-    var hasCCS2: Bool { working.contains { $0.kind == .ccs2 } }
-    var hasType2: Bool { working.contains { $0.kind == .type2 } }
-    var best: Connector? { working.max { Charger.usableKw($0) < Charger.usableKw($1) } }
-    var bestKw: Double { best?.kw ?? 0 }
-    var distanceText: String { String(format: "%.1f km", distanceKm) }
-    var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
-
-    var summary: String {
-        guard let best else { return "No working CCS2 or Type 2 connector" }
-        var parts = ["\(best.kind.rawValue) × \(best.count)", "\(Int(best.kw)) kW"]
-        if open24h { parts.append("24 h") }
-        if connectors.contains(where: { !$0.operative }) { parts.append("some units out of order") }
-        return parts.joined(separator: " · ")
-    }
-
-    func minutesText(fromSoc soc: Double, toLimit limit: Double) -> String? {
-        guard let best, limit > soc else { return nil }
-        let kwh = 69.9 * (limit - soc) / 100
-        let minutes = kwh / Charger.usableKw(best) * 60 * 1.25
-        return "About \(max(1, Int(minutes.rounded()))) min to \(Int(limit))% at \(Int(Charger.usableKw(best))) kW"
-    }
-}
-
-enum EVRoam {
-    private struct Flexible: Decodable {
-        let double: Double?
-        let string: String?
-
-        init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            if let d = try? container.decode(Double.self) {
-                double = d
-                string = String(d)
-            } else if let s = try? container.decode(String.self) {
-                string = s
-                double = Double(s)
-            } else if let b = try? container.decode(Bool.self) {
-                string = b ? "True" : "False"
-                double = nil
-            } else {
-                double = nil
-                string = nil
-            }
-        }
-    }
-
-    private struct Attributes: Decodable {
-        let name: Flexible?
-        let owner: Flexible?
-        let address: Flexible?
-        let latitude: Flexible?
-        let longitude: Flexible?
-        let is24Hours: Flexible?
-        let connectorsList: Flexible?
-    }
-
-    private struct Feature: Decodable {
-        let attributes: Attributes
-    }
-
-    private struct Response: Decodable {
-        let features: [Feature]
-    }
-
-    static func parseConnectors(_ raw: String) -> [Connector] {
-        raw.components(separatedBy: "},").compactMap { chunk -> Connector? in
-            let cleaned = chunk.replacingOccurrences(of: "{", with: "").replacingOccurrences(of: "}", with: "")
-            let fields = cleaned.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-            guard fields.count >= 3 else { return nil }
-            let kwText = fields[1].lowercased().replacingOccurrences(of: "kw", with: "").trimmingCharacters(in: .whitespaces)
-            guard let kw = Double(kwText) else { return nil }
-            let label = fields[2]
-            let lower = cleaned.lowercased()
-            let kind: ConnectorKind = label.contains("CCS") ? .ccs2 : (label.contains("Type 2") ? .type2 : .other)
-            var count = 1
-            if let range = lower.range(of: "count:") {
-                let digits = lower[range.upperBound...].trimmingCharacters(in: .whitespaces).prefix(while: { $0.isNumber })
-                count = Int(digits) ?? 1
-            }
-            // Type 2 sockets are AC even where the layer tags them DC; trust kW and connector, not the tag.
-            let isDC = kind == .ccs2 || (kind == .other && fields[0].uppercased() == "DC")
-            return Connector(kind: kind, label: label, isDC: isDC, kw: kw, count: count, operative: !lower.contains("inoperative"))
-        }
-    }
-
-    static func distanceKm(_ lat1: Double, _ lon1: Double, _ lat2: Double, _ lon2: Double) -> Double {
-        CLLocation(latitude: lat1, longitude: lon1).distance(from: CLLocation(latitude: lat2, longitude: lon2)) / 1000
-    }
-
-    static func fetch(lat: Double, lon: Double, spanDegrees: Double = 0.09) async throws -> [Charger] {
-        var components = URLComponents(string: "https://services.arcgis.com/CXBb7LAjgIIdcsPt/ArcGIS/rest/services/EV_Roam_charging_stations/FeatureServer/0/query")!
-        let clause = "latitude > \(lat - spanDegrees) AND latitude < \(lat + spanDegrees) AND longitude > \(lon - spanDegrees * 1.3) AND longitude < \(lon + spanDegrees * 1.3)"
-        components.queryItems = [
-            URLQueryItem(name: "where", value: clause),
-            URLQueryItem(name: "outFields", value: "name,owner,address,latitude,longitude,is24Hours,connectorsList"),
-            URLQueryItem(name: "returnGeometry", value: "false"),
-            URLQueryItem(name: "f", value: "json"),
-        ]
-        guard let url = components.url else { throw URLError(.badURL) }
-        let (data, _) = try await URLSession.shared.data(from: url)
-        let decoded = try JSONDecoder().decode(Response.self, from: data)
-        return decoded.features.compactMap { feature -> Charger? in
-            let a = feature.attributes
-            guard let la = a.latitude?.double, let lo = a.longitude?.double else { return nil }
-            return Charger(
-                name: (a.name?.string ?? "Charger").capitalizedIfShouting,
-                owner: a.owner?.string ?? "",
-                address: a.address?.string ?? "",
-                latitude: la,
-                longitude: lo,
-                open24h: (a.is24Hours?.string ?? "").lowercased() == "true",
-                connectors: parseConnectors(a.connectorsList?.string ?? ""),
-                distanceKm: distanceKm(lat, lon, la, lo)
-            )
-        }
-        .filter { $0.hasCCS2 || $0.hasType2 }
-        .sorted { $0.distanceKm < $1.distanceKm }
-    }
-}
-
-private extension String {
-    var capitalizedIfShouting: String { self == uppercased() ? capitalized : self }
-}
-
 struct ChargersView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showCCS2 = true
     @State private var showType2 = true
     @State private var fastOnly = false
     @State private var camera: MapCameraPosition = .automatic
+    @State private var region: MKCoordinateRegion?
+    @State private var followsCar = true
+    @State private var query = ""
+    @State private var searchNote: String?
+    @State private var searching = false
+    @FocusState private var searchFocused: Bool
 
     private var filtered: [Charger] {
         model.chargers.filter { charger in
-            let kindOK = (showCCS2 && charger.hasCCS2) || (showType2 && charger.hasType2)
-            return kindOK && (!fastOnly || charger.bestKw >= 50)
+            charger.fitting.contains { connector in
+                ((showCCS2 && connector.kind == .ccs2) || (showType2 && connector.kind == .type2)) && (!fastOnly || connector.kw >= 50)
+            }
         }
     }
 
@@ -177,63 +29,244 @@ struct ChargersView: View {
         CLLocationCoordinate2D(latitude: model.carCoordinate.lat, longitude: model.carCoordinate.lon)
     }
 
+    private var carRegion: MKCoordinateRegion {
+        MKCoordinateRegion(center: carCoordinate, span: MKCoordinateSpan(latitudeDelta: 0.12, longitudeDelta: 0.12))
+    }
+
+    /// Nearest to the middle of the map first, with broken ones last.
+    private func inView(_ chargers: [Charger], _ area: MKCoordinateRegion) -> [Charger] {
+        chargers.filter { area.contains($0.coordinate) }
+            .map { ($0, EVRoam.distanceKm(area.center.latitude, area.center.longitude, $0.latitude, $0.longitude)) }
+            .sorted { ($0.0.isOutOfOrder ? 1 : 0, $0.1) < ($1.0.isOutOfOrder ? 1 : 0, $1.1) }
+            .map(\.0)
+    }
+
+    private var suggestions: [Charger] {
+        let text = query.trimmingCharacters(in: .whitespaces)
+        guard searchFocused, text.count >= 2 else { return [] }
+        return Array(model.chargers.filter { "\($0.name) \($0.address)".localizedCaseInsensitiveContains(text) }.prefix(5))
+    }
+
     var body: some View {
+        let area = region ?? carRegion
+        let matching = filtered
+        let visible = inView(matching, area)
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(subtitle).font(.footnote).foregroundStyle(Palette.muted)
                     Text("Find a charger").font(.title2.weight(.semibold))
                 }
+                searchBox
                 HStack(spacing: 6) {
                     chip("CCS2 · DC", isOn: $showCCS2)
                     chip("Type 2 · AC", isOn: $showType2)
                     chip("50 kW+", isOn: $fastOnly)
                 }
-                Map(position: $camera) {
-                    Annotation("C10", coordinate: carCoordinate) {
-                        Circle().fill(Palette.ink).frame(width: 14, height: 14).overlay(Circle().stroke(Color.white, lineWidth: 3))
-                    }
-                    ForEach(filtered.prefix(25)) { charger in
-                        Annotation(charger.name, coordinate: charger.coordinate) {
-                            Label("\(Int(charger.bestKw))", systemImage: "bolt.fill")
-                                .font(.system(size: 12, weight: .semibold))
-                                .padding(.horizontal, 9)
-                                .frame(height: 26)
-                                .foregroundStyle(Palette.ink)
-                                .background(Color.white, in: Capsule())
-                                .overlay(Capsule().stroke(Palette.track, lineWidth: 1))
-                        }
-                        .annotationTitles(.hidden)
-                    }
-                }
-                .mapStyle(.standard(pointsOfInterest: .excludingAll))
-                .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                map(ChargerPin.group(matching.filter { nearby(area).contains($0.coordinate) }, in: area))
 
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Nearest to your C10").font(.system(size: 15, weight: .semibold))
+                    Text("On this map").font(.system(size: 15, weight: .semibold))
                     Spacer()
-                    Text("\(filtered.count) nearby").font(.caption).foregroundStyle(Palette.muted)
+                    Text(visible.count == 1 ? "1 charger" : "\(visible.count) chargers").font(.caption).foregroundStyle(Palette.muted)
                 }
                 .padding(.top, 4)
 
                 if let error = model.chargersError {
                     Card { Text(error).font(.footnote) }
-                } else if model.chargers.isEmpty {
-                    Card { Text("Loading EVRoam chargers…").font(.footnote) }
                 }
-                ForEach(filtered.prefix(20)) { charger in
-                    row(charger)
+                if model.chargers.isEmpty {
+                    if model.chargersError == nil { Card { Text("Loading chargers…").font(.footnote) } }
+                } else if visible.isEmpty {
+                    Card { Text("No matching chargers here. Move the map or zoom out.").font(.footnote) }
                 }
-                Text("Source: EVRoam (NZTA open data). No live bay availability or pricing in this data.")
-                    .font(.caption2).foregroundStyle(Palette.muted)
+                LazyVStack(spacing: 12) {
+                    ForEach(visible.prefix(30)) { charger in
+                        row(charger)
+                    }
+                }
+                if visible.count > 30 {
+                    Text("Showing the 30 closest to the middle of the map. Zoom in for the rest.")
+                        .font(.caption2).foregroundStyle(Palette.muted)
+                }
+                Text(sourceText).font(.caption2).foregroundStyle(Palette.muted)
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
             .padding(.bottom, 96)
         }
-        .task { await model.loadChargers() }
+        .scrollDismissesKeyboard(.immediately)
+        .onAppear { if followsCar { camera = .region(carRegion) } }
+        .onChange(of: "\(carCoordinate.latitude),\(carCoordinate.longitude)") {
+            if followsCar { camera = .region(carRegion) }
+        }
+        // Keeps checking while this screen is open, and straight away when the app comes back.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                await model.loadChargers()
+                try? await Task.sleep(for: .seconds(60))
+            }
+        }
         .refreshable { await model.loadChargers() }
+    }
+
+    /// A little past the edges, so pins are already there when the map is dragged.
+    private func nearby(_ area: MKCoordinateRegion) -> MKCoordinateRegion {
+        MKCoordinateRegion(center: area.center, span: MKCoordinateSpan(
+            latitudeDelta: min(area.span.latitudeDelta * 2, 180), longitudeDelta: min(area.span.longitudeDelta * 2, 360)))
+    }
+
+    private var sourceText: String {
+        var text = "Source: EVRoam (NZTA open data)."
+        if let updated = model.chargersUpdatedAt {
+            text += " NZTA last updated it \(updated.formatted(.relative(presentation: .named)))."
+        }
+        if let checked = model.chargersCheckedAt {
+            text += " Checked at \(checked.formatted(date: .omitted, time: .shortened))."
+        }
+        return text + " It shows what's out of order, but not what's in use or the price."
+    }
+
+    // MARK: Search
+
+    private var searchBox: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(Palette.muted)
+                TextField("Town, address or charger", text: $query)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .autocorrectionDisabled()
+                    .onSubmit { Task { await search() } }
+                    .onChange(of: query) { searchNote = nil }
+                if searching {
+                    ProgressView()
+                } else if !query.isEmpty {
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.mid).frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Clear search")
+                }
+            }
+            .padding(.leading, 14)
+            .padding(.trailing, query.isEmpty || searching ? 14 : 0)
+            .frame(height: 48)
+            ForEach(suggestions) { charger in
+                Divider().padding(.leading, 14)
+                Button { show(charger) } label: {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(charger.name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                        Text(charger.address).font(.system(size: 12)).foregroundStyle(Palette.muted).lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.horizontal, 14)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            if let searchNote {
+                Text(searchNote).font(.footnote).foregroundStyle(Palette.muted).padding(.horizontal, 14).padding(.bottom, 12)
+            }
+        }
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private func show(_ charger: Charger) {
+        searchFocused = false
+        query = charger.name
+        move(to: MKCoordinateRegion(center: charger.coordinate, span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)))
+    }
+
+    private func move(to target: MKCoordinateRegion) {
+        followsCar = false
+        withAnimation { camera = .region(target) }
+    }
+
+    private func search() async {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        searching = true
+        defer { searching = false }
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = text
+        request.region = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: -41, longitude: 173.5), span: MKCoordinateSpan(latitudeDelta: 14, longitudeDelta: 13))
+        let places = try? await MKLocalSearch(request: request).start()
+        if let place = places?.mapItems.first(where: { $0.placemark.isoCountryCode == "NZ" }) {
+            // At least a few kilometres across, so a street address still shows what's around it.
+            let found = place.placemark.region as? CLCircularRegion
+            let span = min(max((found?.radius ?? 0) * 2 / 111_000, 0.06), 0.5)
+            move(to: MKCoordinateRegion(center: place.placemark.coordinate, span: MKCoordinateSpan(latitudeDelta: span, longitudeDelta: span)))
+        } else if let charger = model.chargers.first(where: { "\($0.name) \($0.address)".localizedCaseInsensitiveContains(text) }) {
+            show(charger)
+        } else {
+            searchNote = places == nil ? "Couldn't search just now. Check your connection, or move the map instead." : "Nothing found in New Zealand for that."
+        }
+    }
+
+    // MARK: Map
+
+    private func map(_ pins: [ChargerPin]) -> some View {
+        Map(position: $camera) {
+            Annotation("C10", coordinate: carCoordinate) {
+                Circle().fill(Palette.ink).frame(width: 14, height: 14).overlay(Circle().stroke(Color.white, lineWidth: 3))
+            }
+            ForEach(pins) { pin in
+                Annotation(pin.chargers[0].name, coordinate: pin.coordinate) {
+                    Button { move(to: pin.region) } label: { pinLabel(pin) }.buttonStyle(.plain)
+                }
+                .annotationTitles(.hidden)
+            }
+        }
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onMapCameraChange(frequency: .onEnd) { context in
+            region = context.region
+            if camera.positionedByUser { followsCar = false }
+        }
+        .frame(height: 320)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(alignment: .bottomTrailing) {
+            if !followsCar {
+                Button {
+                    followsCar = true
+                    withAnimation { camera = .region(carRegion) }
+                } label: {
+                    Image(systemName: "car.fill")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(Color.white)
+                        .frame(width: 44, height: 44)
+                        .background(Palette.ink, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .padding(10)
+                .accessibilityLabel("Back to the car")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func pinLabel(_ pin: ChargerPin) -> some View {
+        if pin.chargers.count > 1 {
+            Text("\(pin.chargers.count)")
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Color.white)
+                .frame(minWidth: 32, minHeight: 32)
+                .background(Palette.ink, in: Circle())
+                .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                .accessibilityLabel("\(pin.chargers.count) chargers, zoom in")
+        } else {
+            let charger = pin.chargers[0]
+            Label(charger.isOutOfOrder ? "Out" : "\(Int(charger.bestKw))", systemImage: charger.isOutOfOrder ? "bolt.slash.fill" : "bolt.fill")
+                .font(.system(size: 12, weight: .semibold))
+                .padding(.horizontal, 9)
+                .frame(height: 26)
+                .foregroundStyle(charger.isOutOfOrder ? Palette.muted : Palette.ink)
+                .background(charger.isOutOfOrder ? Palette.track : Color.white, in: Capsule())
+                .overlay(Capsule().stroke(Palette.track, lineWidth: 1))
+                .accessibilityLabel("\(charger.name), \(charger.summary)")
+        }
     }
 
     private var subtitle: String {
@@ -269,7 +302,7 @@ struct ChargersView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(charger.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    Text("\(charger.address) · \(charger.distanceText)").font(.system(size: 12)).foregroundStyle(Palette.muted).lineLimit(1)
+                    Text("\(charger.distanceText) from car · \(charger.address)").font(.system(size: 12)).foregroundStyle(Palette.muted).lineLimit(1)
                     Text(charger.summary).font(.system(size: 12)).foregroundStyle(Palette.muted).lineLimit(1)
                     if let eta = charger.minutesText(fromSoc: soc, toLimit: limit) {
                         Text(eta).font(.system(size: 12, weight: .semibold))
