@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leapmotor-c10",
+  // The account comes from CLOUDFLARE_ACCOUNT_ID in .env, which isn't committed.
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  // Only the custom domain serves this Worker.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "leapmotor.api.broadley.nz", "custom_domain": true }],
+  "durable_objects": { "bindings": [{ "name": "CAR", "class_name": "C10Car" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["C10Car"] }],
+  // Error messages only; no record of each request.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "dev": { "port": 8788 }
+}

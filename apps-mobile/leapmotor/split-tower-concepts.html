@@ -1,0 +1,2968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="C10 Design Treatments" />
+  <title>Leapmotor C10 — 5 Dribbble Design Treatments × 5 Stack Concepts</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 18px 16px 64px;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 0%, #141922 0%, #07090d 100%);
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Outer Studio Chrome */
+    .studio-header {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .studio-header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .studio-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .studio-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* Switcher Bars */
+    .switcher-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      background: rgba(14, 18, 25, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 6px;
+      border-radius: 18px;
+      margin-bottom: 8px;
+      backdrop-filter: blur(14px);
+    }
+    .bar-caption {
+      width: 100%;
+      max-width: 1280px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 4px 0 5px 4px;
+    }
+    @media (max-width: 980px) { .switcher-bar { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .switcher-bar { grid-template-columns: repeat(2, 1fr); } }
+
+    .ctab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: #94a3b8;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .ctab:hover { background: rgba(255, 255, 255, 0.05); color: #e2e8f0; }
+    .ctab.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #fff;
+    }
+    .ctab.t-active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .ctab-k { font-size: 12px; font-weight: 800; color: #6ee7b7; }
+    .ctab.t-tab .ctab-k { color: #7dd3fc; }
+    .ctab-n { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+    .ctab-i { font-size: 12px; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Simulator Strip */
+    .sim-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: rgba(14, 18, 25, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 7px 10px;
+      margin-bottom: 18px;
+    }
+    .sim-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin: 0 2px 0 4px;
+    }
+    .sim-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .sim-pill:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+    .sim-pill.active { background: #10b981; border-color: #34d399; color: #032218; }
+    .sim-pill.warn.active { background: #f59e0b; border-color: #fcd34d; color: #1c1000; }
+    .sim-pill.cyan.active { background: #38bdf8; border-color: #7dd3fc; color: #041e30; }
+    .sim-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.12); margin: 0 2px; }
+
+    /* Workspace */
+    .workspace {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .workspace.grid-mode { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; justify-items: center; }
+    }
+    .all-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(386px, 1fr));
+      gap: 26px 20px;
+      justify-items: center;
+    }
+    .grid-banner {
+      width: 100%;
+      background: rgba(15, 20, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid-banner strong { font-size: 14.5px; }
+    .grid-banner span { font-size: 13px; color: #94a3b8; }
+    .phone-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      max-width: 394px;
+    }
+    .phone-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+      padding: 0 4px;
+    }
+    .phone-card-head .t-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .phone-card-head strong { font-size: 13.5px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phone-card-head small { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Hardware iPhone Frame */
+    .iphone-shell {
+      width: 392px;
+      max-width: 100%;
+      border-radius: 54px;
+      padding: 11px;
+      background: linear-gradient(145deg, #3c4350 0%, #0f1216 48%, #232830 100%);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+    }
+    .iphone-screen {
+      width: 100%;
+      height: 786px;
+      border-radius: 44px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       TREATMENT 1: Liquid Cryo Glass (Purrweb UI/UX Agency inspired)
+       Light crisp architectural cyclorama, 3D liquid glass chamber, glossy black lock capsule
+       ========================================================================= */
+    .t-cryo {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eaf0f6;
+      --track: #dce5ef;
+      --line: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --muted: #5a6a7e;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --dc: #0369a1;
+      --dc-ink: #ffffff;
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --warn-ink: #78350f;
+      --stage-bg: radial-gradient(circle at 50% 42%, #ffffff 0%, #edf2f8 72%, #e0e9f2 100%);
+      --pill-bg: rgba(255, 255, 255, 0.84);
+      --pill-line: rgba(15, 23, 42, 0.09);
+      --car-blend: multiply;
+      --card-radius: 22px;
+      --card-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --deck-shadow: 0 -14px 32px rgba(15, 23, 42, 0.09);
+      --num-weight: 700;
+      --num-track: -0.04em;
+      --label-font: var(--font-sans);
+    }
+    .t-cryo .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+    }
+    .t-cryo .pill {
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .t-cryo .lock-card {
+      background: linear-gradient(180deg, #1b2230 0%, #0b0e14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 24px rgba(11, 14, 20, 0.26);
+      color: #f8fafc;
+    }
+    .t-cryo .lock-card.is-unlocked {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18);
+    }
+    .t-cryo .boot-card {
+      background: linear-gradient(180deg, #f3f7fc 0%, #e4edf6 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+    }
+    .t-cryo .boot-card.is-open {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .t-cryo .cap-btn {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+    }
+    .t-cryo .cap-btn.active-90 {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.34);
+    }
+    .t-cryo .cap-btn.active-100 {
+      background: #0d1117;
+      border-color: #0d1117;
+      color: #7dd3fc;
+    }
+    .t-cryo .bottom-nav {
+      background: #0d1117;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(13, 17, 23, 0.3);
+      padding: 5px;
+    }
+    .t-cryo .nav-btn { color: #94a3b8; border-radius: 999px; }
+    .t-cryo .nav-btn.active {
+      background: #38bdf8;
+      color: #041c2c;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    }
+    .t-cryo .ctx-chip {
+      background: rgba(234, 240, 246, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+    .t-cryo .ctx-chip.accent { border-color: #0284c7; color: #0284c7; background: rgba(2, 132, 199, 0.08); }
+    .t-cryo .ctx-chip.dc { border-color: #0369a1; color: #0369a1; background: rgba(3, 105, 161, 0.09); }
+    .t-cryo .car-img { }
+
+    /* =========================================================================
+       TREATMENT 2: Obsidian Instrument (Kris Anfalova inspired)
+       True OLED black, ultra-lightweight 200 numerals, hairline vernier & dial, pastel orbs
+       ========================================================================= */
+    .t-obsidian {
+      --bg: #060709;
+      --surface: #121417;
+      --surface-2: #191c21;
+      --track: #0b0d10;
+      --line: rgba(255, 255, 255, 0.07);
+      --text: #f5f7f6;
+      --muted: #7c848d;
+      --accent: #c5f58e;
+      --accent-ink: #0a1404;
+      --dc: #a3e635;
+      --dc-ink: #0c1402;
+      --warn: #f28b82;
+      --warn-bg: rgba(242, 139, 130, 0.12);
+      --warn-ink: #2b0c09;
+      --stage-bg: #060709;
+      --pill-bg: rgba(18, 20, 23, 0.85);
+      --pill-line: rgba(255, 255, 255, 0.1);
+      --car-blend: normal;
+      --card-radius: 24px;
+      --card-shadow: none;
+      --deck-shadow: 0 -18px 40px rgba(0, 0, 0, 0.85);
+      --num-weight: 200;
+      --num-track: -0.05em;
+      --label-font: var(--font-sans);
+    }
+    .t-obsidian .card {
+      background: #121417;
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      border-radius: 24px;
+      box-shadow: none;
+    }
+    .t-obsidian .lock-card {
+      background: #121417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f5f7f6;
+    }
+    .t-obsidian .lock-card.is-unlocked {
+      background: #181111;
+      border-color: rgba(242, 139, 130, 0.45);
+      color: #fde8e6;
+    }
+    .t-obsidian .boot-card {
+      background: #121417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f5f7f6;
+    }
+    .t-obsidian .boot-card.is-open {
+      background: rgba(242, 139, 130, 0.12);
+      border-color: rgba(242, 139, 130, 0.5);
+    }
+    .t-obsidian .cap-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #b4bcc4;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .t-obsidian .cap-btn.active-90 {
+      background: #c5f58e;
+      border-color: #c5f58e;
+      color: #081202;
+    }
+    .t-obsidian .cap-btn.active-100 {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #060709;
+    }
+    .t-obsidian .bottom-nav {
+      background: #191b1f;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      padding: 5px;
+    }
+    .t-obsidian .nav-btn { color: #7c848d; border-radius: 999px; font-weight: 500; }
+    .t-obsidian .nav-btn.active {
+      background: #ffffff;
+      color: #060709;
+      font-weight: 700;
+    }
+    .t-obsidian .ctx-chip {
+      background: #16181c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e9ed;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .t-obsidian .ctx-chip.accent { border-color: rgba(197, 245, 142, 0.5); color: #c5f58e; }
+    .t-obsidian .ctx-chip.dc { border-color: rgba(163, 230, 53, 0.55); color: #a3e635; }
+    .t-obsidian .car-img { filter: brightness(1.06) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.9)); }
+    .obsidian-spot {
+      position: absolute;
+      inset: 0;
+      background:
+        conic-gradient(from 180deg at 50% -18%, transparent 142deg, rgba(197, 245, 142, 0.10) 168deg, rgba(255, 255, 255, 0.16) 180deg, rgba(197, 245, 142, 0.08) 192deg, transparent 218deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .glide-chev {
+      display: inline-flex;
+      gap: 2px;
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* =========================================================================
+       TREATMENT 3: Dot-Matrix Hardware (Emote Agency Voltway + Jegors 20-cell pack)
+       Machined anodized grid, SVG dot-matrix numerals, 20-cell LFP tray, hardware switches
+       ========================================================================= */
+    .t-voltway {
+      --bg: #090b0d;
+      --surface: #121519;
+      --surface-2: #171b20;
+      --track: #07090b;
+      --line: rgba(255, 255, 255, 0.13);
+      --text: #eef2f5;
+      --muted: #84909d;
+      --accent: #d4ff3f;
+      --accent-ink: #0e1400;
+      --dc: #38bdf8;
+      --dc-ink: #031926;
+      --warn: #ff9d2e;
+      --warn-bg: rgba(255, 157, 46, 0.13);
+      --warn-ink: #1e0e00;
+      --stage-bg:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) 0 0 / 12px 12px,
+        #090b0d;
+      --pill-bg: #101317;
+      --pill-line: rgba(255, 255, 255, 0.18);
+      --car-blend: normal;
+      --card-radius: 12px;
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --deck-shadow: 0 -10px 28px rgba(0, 0, 0, 0.8);
+      --num-weight: 700;
+      --num-track: -0.02em;
+      --label-font: var(--font-mono);
+    }
+    .t-voltway {
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 10px 10px,
+        #090b0d;
+    }
+    .t-voltway .card {
+      background: linear-gradient(180deg, #15191e 0%, #101317 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .t-voltway .pill {
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .t-voltway .lock-card,
+    .t-voltway .boot-card {
+      background: linear-gradient(180deg, #171b21 0%, #0e1115 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px !important;
+      color: #eef2f5;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .t-voltway .lock-card::before,
+    .t-voltway .boot-card::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: #d4ff3f;
+      box-shadow: 0 0 8px #d4ff3f;
+    }
+    .t-voltway .boot-card::before {
+      background: #3a424c;
+      box-shadow: none;
+    }
+    .t-voltway .lock-card.is-unlocked {
+      border-color: #ff9d2e;
+      background: linear-gradient(180deg, #24190d 0%, #140f08 100%);
+    }
+    .t-voltway .lock-card.is-unlocked::before {
+      background: #ff9d2e;
+      box-shadow: 0 0 8px #ff9d2e;
+    }
+    .t-voltway .boot-card.is-open {
+      border-color: #ff9d2e;
+    }
+    .t-voltway .boot-card.is-open::before {
+      background: #ff9d2e;
+      box-shadow: 0 0 8px #ff9d2e;
+    }
+    .t-voltway .icon-well {
+      box-shadow: 0 0 0 3px #090b0d, 0 0 0 4px rgba(255, 255, 255, 0.22);
+    }
+    .t-voltway .cap-btn {
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      background: #0d1014;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #b0bac4;
+      text-transform: uppercase;
+    }
+    .t-voltway .cap-btn.active-90 {
+      background: #d4ff3f;
+      border-color: #d4ff3f;
+      color: #0e1400;
+    }
+    .t-voltway .cap-btn.active-100 {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #031926;
+    }
+    .t-voltway .bottom-nav {
+      background: #0e1115;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .t-voltway .nav-btn {
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: #84909d;
+      position: relative;
+    }
+    .t-voltway .nav-btn.active {
+      background: #1a2027;
+      color: #d4ff3f;
+    }
+    .t-voltway .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      border-radius: 2px;
+      background: #d4ff3f;
+      box-shadow: 0 0 6px #d4ff3f;
+    }
+    .t-voltway .ctx-chip {
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      background: #11151a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #dce2e8;
+    }
+    .t-voltway .ctx-chip.accent { border-color: #d4ff3f; color: #d4ff3f; }
+    .t-voltway .ctx-chip.dc { border-color: #38bdf8; color: #38bdf8; }
+    .t-voltway .car-img { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.8)); }
+    .t-voltway .mono-lbl {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .volt-reticle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      max-height: 122%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       TREATMENT 4: Ceramic Volt Capsule (SM Rubel Blackstar + Design Monks Aevon)
+       Warm ceramic white, electric-volt #EDF738 capsule bar + black knob, jet-black dock
+       ========================================================================= */
+    .t-ceramic {
+      --bg: #f1f2ec;
+      --surface: #ffffff;
+      --surface-2: #e7e9e1;
+      --track: #e4e6de;
+      --line: rgba(17, 19, 21, 0.07);
+      --text: #111315;
+      --muted: #60655f;
+      --accent: #edf738;
+      --accent-ink: #111315;
+      --dc: #141517;
+      --dc-ink: #edf738;
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-ink: #78350f;
+      --stage-bg: radial-gradient(circle at 50% 48%, #ffffff 0%, #edefe8 74%, #e3e5dc 100%);
+      --pill-bg: #141517;
+      --pill-line: #141517;
+      --car-blend: multiply;
+      --card-radius: 26px;
+      --card-shadow: 0 10px 26px rgba(17, 19, 21, 0.055), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      --deck-shadow: 0 -14px 32px rgba(17, 19, 21, 0.08);
+      --num-weight: 800;
+      --num-track: -0.045em;
+      --label-font: var(--font-sans);
+    }
+    .t-ceramic .card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 21, 0.055);
+      border-radius: 26px;
+      box-shadow: var(--card-shadow);
+    }
+    .t-ceramic .pill {
+      color: #ffffff;
+      background: #141517;
+      border-color: #141517;
+    }
+    .t-ceramic .pill.warn {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .t-ceramic .swatches {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(17, 19, 21, 0.12);
+    }
+    .t-ceramic .lock-card {
+      background: #141517;
+      border: 1.5px solid #141517;
+      color: #ffffff;
+    }
+    .t-ceramic .lock-card.is-unlocked {
+      background: #edf738;
+      border-color: #141517;
+      color: #111315;
+    }
+    .t-ceramic .boot-card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 21, 0.1);
+      color: #111315;
+      box-shadow: 0 6px 16px rgba(17, 19, 21, 0.06);
+    }
+    .t-ceramic .boot-card.is-open {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .t-ceramic .cap-btn {
+      background: #e6e8e0;
+      border: 1px solid transparent;
+      color: #111315;
+      border-radius: 999px;
+    }
+    .t-ceramic .cap-btn.active-90 {
+      background: #141517;
+      color: #edf738;
+    }
+    .t-ceramic .cap-btn.active-100 {
+      background: #edf738;
+      border-color: #141517;
+      color: #111315;
+    }
+    .t-ceramic .bottom-nav {
+      background: #141517;
+      border: none;
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: 0 12px 26px rgba(17, 19, 21, 0.22);
+    }
+    .t-ceramic .nav-btn { color: #b6bab4; border-radius: 999px; }
+    .t-ceramic .nav-btn.active {
+      background: #edf738;
+      color: #111315;
+    }
+    .t-ceramic .ctx-chip {
+      background: #e8eae2;
+      border: 1px solid rgba(17, 19, 21, 0.08);
+      color: #111315;
+      border-radius: 999px;
+    }
+    .t-ceramic .ctx-chip.accent { background: #141517; border-color: #141517; color: #edf738; }
+    .t-ceramic .ctx-chip.dc { background: #edf738; border-color: #141517; color: #111315; }
+    .t-ceramic .car-img { }
+
+    /* =========================================================================
+       TREATMENT 5: Ember Smoked Glass (Arounda / Pixavix Copper Glass inspired)
+       Obsidian-espresso + terracotta glow, smoked frosted glass cards, glowing amber cylinder
+       ========================================================================= */
+    .t-ember {
+      --bg: #110b08;
+      --surface: rgba(36, 22, 14, 0.56);
+      --surface-2: rgba(58, 34, 20, 0.48);
+      --track: rgba(14, 9, 6, 0.78);
+      --line: rgba(255, 218, 185, 0.22);
+      --text: #fff7f0;
+      --muted: #c9b19e;
+      --accent: #f97316;
+      --accent-ink: #1e0900;
+      --dc: #fbbf24;
+      --dc-ink: #241200;
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.16);
+      --warn-ink: #2b1500;
+      --stage-bg: radial-gradient(ellipse at 50% 34%, rgba(217, 107, 39, 0.36) 0%, rgba(44, 22, 12, 0.72) 48%, rgba(17, 11, 8, 0.96) 86%);
+      --pill-bg: rgba(34, 20, 13, 0.68);
+      --pill-line: rgba(255, 218, 185, 0.25);
+      --car-blend: normal;
+      --card-radius: 24px;
+      --card-shadow: inset 0 1px 0 rgba(255, 235, 214, 0.24), 0 14px 30px rgba(0, 0, 0, 0.42);
+      --deck-shadow: 0 -16px 38px rgba(0, 0, 0, 0.68);
+      --num-weight: 500;
+      --num-track: -0.035em;
+      --label-font: var(--font-sans);
+    }
+    .t-ember {
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(217, 107, 39, 0.38) 0%, rgba(17, 11, 8, 0) 62%),
+        radial-gradient(ellipse at 20% 82%, rgba(154, 52, 18, 0.28) 0%, rgba(17, 11, 8, 0) 58%),
+        #110b08;
+    }
+    .t-ember .card {
+      background: linear-gradient(155deg, rgba(255, 214, 180, 0.13) 0%, rgba(30, 19, 13, 0.60) 55%, rgba(18, 12, 9, 0.74) 100%);
+      border: 1px solid rgba(255, 218, 185, 0.22);
+      border-radius: 24px;
+      backdrop-filter: blur(22px);
+      box-shadow: var(--card-shadow);
+    }
+    .t-ember .pill {
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 235, 214, 0.2);
+    }
+    .t-ember .lock-card {
+      background: linear-gradient(155deg, rgba(249, 115, 22, 0.24) 0%, rgba(44, 22, 12, 0.68) 65%, rgba(20, 12, 8, 0.78) 100%);
+      border: 1px solid rgba(255, 198, 148, 0.36);
+      backdrop-filter: blur(20px);
+      color: #fff7f0;
+      box-shadow: inset 0 1px 0 rgba(255, 235, 214, 0.26), 0 10px 24px rgba(154, 52, 18, 0.26);
+    }
+    .t-ember .lock-card.is-unlocked {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.28) 0%, rgba(74, 38, 10, 0.72) 100%);
+      border-color: rgba(251, 191, 36, 0.7);
+      color: #fff7f0;
+    }
+    .t-ember .boot-card {
+      background: linear-gradient(155deg, rgba(255, 214, 180, 0.11) 0%, rgba(28, 18, 12, 0.62) 100%);
+      border: 1px solid rgba(255, 218, 185, 0.2);
+      backdrop-filter: blur(18px);
+      color: #fff7f0;
+    }
+    .t-ember .boot-card.is-open {
+      border-color: rgba(251, 191, 36, 0.68);
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.22) 0%, rgba(46, 24, 10, 0.72) 100%);
+    }
+    .t-ember .cap-btn {
+      background: rgba(24, 14, 9, 0.72);
+      border: 1px solid rgba(255, 218, 185, 0.24);
+      color: #f3dfd0;
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+    }
+    .t-ember .cap-btn.active-90 {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border-color: #fdba74;
+      color: #1f0a00;
+      box-shadow: 0 0 14px rgba(234, 88, 12, 0.45);
+    }
+    .t-ember .cap-btn.active-100 {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      border-color: #fef3c7;
+      color: #241000;
+    }
+    .t-ember .bottom-nav {
+      background: rgba(34, 21, 14, 0.78);
+      border: 1px solid rgba(255, 218, 185, 0.22);
+      border-radius: 999px;
+      backdrop-filter: blur(20px);
+      padding: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 235, 214, 0.22);
+    }
+    .t-ember .nav-btn { color: #c9b19e; border-radius: 999px; }
+    .t-ember .nav-btn.active {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #1c0900;
+      box-shadow: 0 0 16px rgba(234, 88, 12, 0.45);
+    }
+    .t-ember .ctx-chip {
+      background: rgba(36, 22, 14, 0.7);
+      border: 1px solid rgba(255, 218, 185, 0.22);
+      color: #fff3e8;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+    .t-ember .ctx-chip.accent { border-color: #fb923c; color: #fdba74; }
+    .t-ember .ctx-chip.dc { border-color: #fbbf24; color: #fde68a; }
+    .t-ember .car-img { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75)); }
+
+    /* Shared Inner Frame */
+    .ios-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+      z-index: 25;
+    }
+    .dynamic-island {
+      width: 122px;
+      height: 28px;
+      background: #000;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .di-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Shared Dynamic C10 Stage */
+    .car-stage {
+      position: relative;
+      isolation: isolate;
+      background: var(--stage-bg);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .stage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 12;
+      flex-wrap: nowrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .pill.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+    .pill.click { cursor: pointer; font-family: inherit; }
+
+    .car-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .stage-aura {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86%;
+      height: 22%;
+      border-radius: 50%;
+      filter: blur(16px);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .stage-ring {
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: 18%;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .car-box {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      aspect-ratio: 400 / 219;
+    }
+    .car-img {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: var(--car-blend);
+      user-select: none;
+    }
+    .car-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    @keyframes dashFlow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    @keyframes pulseRing { 0%, 100% { opacity: 0.92; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.24); } }
+    @keyframes waveShift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes airMove { 0% { transform: translateX(-14px); opacity: 0; } 40% { opacity: 0.9; } 100% { transform: translateX(18px); opacity: 0; } }
+    @keyframes corePulse { 0%, 100% { opacity: 0.92; } 50% { opacity: 1; } }
+    .flow-ac { stroke-dasharray: 8 7; animation: dashFlow 0.95s linear infinite; }
+    .flow-dc { stroke-dasharray: 10 6; animation: dashFlow 0.36s linear infinite; }
+    .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.6s ease-in-out infinite; }
+    .air-line { animation: airMove 2s ease-in-out infinite; }
+    .wave-anim { animation: waveShift 2.8s linear infinite; }
+    .ember-pulse { animation: corePulse 1.8s ease-in-out infinite; }
+
+    .swatches {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-line);
+    }
+    .sw {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128, 128, 128, 0.45);
+      padding: 0;
+      cursor: pointer;
+    }
+    .sw.active { border-color: var(--accent); transform: scale(1.22); }
+
+    /* Shared Buttons & Typography Helpers */
+    .btn {
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-stale { opacity: 0.72; }
+
+    .soc-num {
+      font-weight: var(--num-weight);
+      letter-spacing: var(--num-track);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .k-lbl {
+      font-family: var(--label-font);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .icon-well {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cap-btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .ctx-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .bottom-nav {
+      margin: 0 12px 13px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+      z-index: 16;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 4px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Subpages */
+    .subpage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sub-row {
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    /* Inspector Panel */
+    .info-panel { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+    .panel-card {
+      background: rgba(15, 20, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .panel-card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-card p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #cbd5e1; }
+    .spec-grid { display: grid; gap: 8px; }
+    .spec-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .spec-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .spec-tag.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .spec-tag.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .api-console {
+      background: #080b0f;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #6ee7b7;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    /* Bespoke Battery Gauge Helpers */
+    .cryo-glass {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 92px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #e1eaf3 0%, #eef4fa 40%, #dbe6f2 100%);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+    .cryo-specular {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10%;
+      width: 14%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .ember-cyl {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 92px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(16, 9, 6, 0.85) 0%, rgba(38, 22, 14, 0.72) 50%, rgba(12, 7, 5, 0.9) 100%);
+      border: 1px solid rgba(255, 218, 185, 0.28);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 235, 214, 0.25);
+      overflow: hidden;
+    }
+    .ember-gloss-l {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 9%;
+      width: 12%;
+      background: linear-gradient(90deg, rgba(255, 238, 220, 0.28) 0%, rgba(255, 238, 220, 0) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .ember-gloss-r {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 11%;
+      width: 6%;
+      background: linear-gradient(90deg, rgba(255, 218, 185, 0) 0%, rgba(255, 218, 185, 0.16) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header">
+    <div>
+      <h1>
+        Leapmotor C10 · 5 Dribbble Visual Design Treatments
+        <span class="studio-badge">5 × 5 Matrix</span>
+      </h1>
+      <p class="studio-sub">Every Stack layout rebuilt with five genuinely different visual element systems — gauges, numerals, hardware switches, lighting, and docks inspired by live Dribbble EV shots.</p>
+    </div>
+    <a href="./index.html" class="sim-pill">← Original 5 Concepts</a>
+  </header>
+
+  <div class="bar-caption">1 · Pick a Stack Layout Concept (applies all 5 visual treatments to that layout)</div>
+  <nav class="switcher-bar" aria-label="Stack Layout Concept Selector">
+    <button class="ctab" id="ctab-1" onclick="selectStack(1)">
+      <span class="ctab-k">Stack 01</span>
+      <span class="ctab-n">Hero + Split Silo</span>
+      <span class="ctab-i">Car top · 50/50 split below</span>
+    </button>
+    <button class="ctab" id="ctab-2" onclick="selectStack(2)">
+      <span class="ctab-k">Stack 02</span>
+      <span class="ctab-n">Full-Height Spine</span>
+      <span class="ctab-i">35% left spine · 3-tier right</span>
+    </button>
+    <button class="ctab" id="ctab-3" onclick="selectStack(3)">
+      <span class="ctab-k">Stack 03</span>
+      <span class="ctab-n">Right-Thumb Tower</span>
+      <span class="ctab-i">Mid lock bar · tower right</span>
+    </button>
+    <button class="ctab" id="ctab-4" onclick="selectStack(4)">
+      <span class="ctab-k">Stack 04</span>
+      <span class="ctab-n">Top Strip + Towers</span>
+      <span class="ctab-i">Biggest car · no tab bar</span>
+    </button>
+    <button class="ctab" id="ctab-5" onclick="selectStack(5)">
+      <span class="ctab-k">Stack 05</span>
+      <span class="ctab-n">Layered Deck Sheet</span>
+      <span class="ctab-i">50% car · overlapping deck</span>
+    </button>
+    <button class="ctab" id="ctab-layouts" onclick="setViewMode('compare-layouts')">
+      <span class="ctab-k">Layouts</span>
+      <span class="ctab-n">Compare 5 Stacks</span>
+      <span class="ctab-i">Active treatment on all 5</span>
+    </button>
+  </nav>
+
+  <div class="bar-caption">2 · Pick a Visual Design Treatment (real UI element changes, not colour swaps)</div>
+  <nav class="switcher-bar" aria-label="Visual Design Treatment Selector">
+    <button class="ctab t-tab" id="ttab-cryo" onclick="selectTreatment('cryo')">
+      <span class="ctab-k">T1 · Purrweb</span>
+      <span class="ctab-n">Liquid Cryo Glass</span>
+      <span class="ctab-i">Wave meniscus · glossy lock</span>
+    </button>
+    <button class="ctab t-tab" id="ttab-obsidian" onclick="selectTreatment('obsidian')">
+      <span class="ctab-k">T2 · Kris Anfalova</span>
+      <span class="ctab-n">Obsidian Instrument</span>
+      <span class="ctab-i">Weight-200 · ticks · orbs</span>
+    </button>
+    <button class="ctab t-tab" id="ttab-voltway" onclick="selectTreatment('voltway')">
+      <span class="ctab-k">T3 · Voltway + Jegors</span>
+      <span class="ctab-n">Dot-Matrix Hardware</span>
+      <span class="ctab-i">LED matrix · 20-cell tray</span>
+    </button>
+    <button class="ctab t-tab" id="ttab-ceramic" onclick="selectTreatment('ceramic')">
+      <span class="ctab-k">T4 · SM Rubel</span>
+      <span class="ctab-n">Ceramic Volt Capsule</span>
+      <span class="ctab-i">Volt slider knob · black dock</span>
+    </button>
+    <button class="ctab t-tab" id="ttab-ember" onclick="selectTreatment('ember')">
+      <span class="ctab-k">T5 · Arounda / Pixavix</span>
+      <span class="ctab-n">Ember Smoked Glass</span>
+      <span class="ctab-i">Amber cylinder · smoked glass</span>
+    </button>
+    <button class="ctab t-tab" id="ttab-all" onclick="setViewMode('compare-treatments')">
+      <span class="ctab-k">Compare</span>
+      <span class="ctab-n">All 5 Treatments</span>
+      <span class="ctab-i">Side-by-side on active Stack</span>
+    </button>
+  </nav>
+
+  <div class="sim-bar" role="group" aria-label="Vehicle State Simulator">
+    <span class="sim-label">Charger</span>
+    <button class="sim-pill" id="sim-unplugged" onclick="setCharger('unplugged')">Unplugged</button>
+    <button class="sim-pill cyan" id="sim-plugged" onclick="setCharger('plugged')">Plugged In</button>
+    <button class="sim-pill" id="sim-ac" onclick="setCharger('ac')">AC 11 kW</button>
+    <button class="sim-pill cyan" id="sim-dc" onclick="setCharger('dc')">DC 85 kW</button>
+    <span class="sim-sep"></span>
+    <span class="sim-label">Car</span>
+    <button class="sim-pill warn" id="sim-lock" onclick="toggleLock()">Unlocked</button>
+    <button class="sim-pill warn" id="sim-boot" onclick="toggleBoot()">Boot Open</button>
+    <button class="sim-pill cyan" id="sim-climate" onclick="toggleClimate()">Climate</button>
+    <button class="sim-pill warn" id="sim-stale" onclick="toggleStale()">T-Box Stale (Dec 5)</button>
+    <button class="sim-pill warn" id="sim-ruc" onclick="toggleRucSim()">RUC Low (388 km)</button>
+  </div>
+
+  <main id="workspace" class="workspace"></main>
+
+  <script src="./c10-images.js"></script>
+  <script>
+    const STORAGE_KEY = 'leapmotor-c10:stack-treatments-v2';
+
+    const PAINT_META = {
+      jadeGreen: { label: 'Jade Green', swatch: '#3d5a52' },
+      canopyGrey: { label: 'Canopy Grey', swatch: '#525860' },
+      pearlWhite: { label: 'Pearl White', swatch: '#e8eaed' },
+      tundraGrey: { label: 'Tundra Grey', swatch: '#8b939c' },
+      metallicBlack: { label: 'Metallic Black', swatch: '#1c1f24' }
+    };
+
+    const CHARGER_META = {
+      unplugged: { label: 'Unplugged', kw: 0, short: 'Parked', remain: '' },
+      plugged: { label: 'Plugged In', kw: 0, short: 'Plugged', remain: 'Ready' },
+      ac: { label: '11 kW AC', kw: 11.0, short: '11.0 kW AC', remain: '1h 05m' },
+      dc: { label: '85 kW DC', kw: 84.5, short: '84.5 kW DC', remain: '18m' }
+    };
+
+    const TREATMENT_ORDER = ['cryo', 'obsidian', 'voltway', 'ceramic', 'ember'];
+
+    const TREATMENTS = {
+      cryo: {
+        id: 'cryo',
+        code: 'T1',
+        name: 'Liquid Cryo Glass',
+        short: 'Cryo Glass',
+        reference: 'Purrweb UI/UX Agency · EV Charging App iOS',
+        isLight: true,
+        tag: 'Light Studio · 3D Liquid Glass',
+        summary: 'Transforms the stack into a bright architectural cyclorama featuring a translucent 3D liquid glass battery chamber with specular reflection, animated SVG wave meniscus, and a glossy jet-black lock capsule.',
+        elements: [
+          ['Gauge Craft', 'Frosted glass chamber with left-edge white specular streak, animated sine-wave meniscus at exact SoC%, and etched horizontal 20/40/60/80 ruler marks.'],
+          ['Controls', 'Glossy obsidian Lock capsule with inner top-edge glass sheen and glowing LED dot, paired with a recessed frosted-ceramic Tailgate pad.'],
+          ['Stage & Nav', 'White studio backdrop using multiply blending on the C10 render, cool frosted telemetry pills, and a jet-black capsule dock with icy-blue active pill.']
+        ],
+        elevation: 'Replaces flat solid battery bars with physical liquid depth and clear specular layering while keeping the C10 hero crisp in bright daylight.'
+      },
+      obsidian: {
+        id: 'obsidian',
+        code: 'T2',
+        name: 'Obsidian Instrument',
+        short: 'Obsidian',
+        reference: 'Kris Anfalova · Premium EV Charging App UI',
+        isLight: false,
+        tag: 'OLED Black · Ultra-Thin Instrument',
+        summary: 'Strips away heavy fills and thick borders in favor of OLED pitch black, ultra-lightweight weight-200 numerals, hairline vernier ticks, a semi-circular instrument dial, and circular pastel control orbs.',
+        elements: [
+          ['Typography', 'Signature featherweight font-weight: 200 display numerals (-0.05em tracking) for effortless high-contrast luxury legibility at a glance.'],
+          ['Gauge Craft', '26-tick hairline SVG vernier scale (vertical silos) and a 28-tick semi-circular radial gauge (Stack 03) glowing pastel-lime (#C5F58E).'],
+          ['Controls & Dock', 'Matte #121417 pads with circular pastel orbs (lime locked / coral unlocked) and subtle glide chevrons; dark capsule dock with an oversized pure-white active knob.']
+        ],
+        elevation: 'Pairs Kris Anfalova’s overhead architectural spotlight cone with fine 2.2px lime charging telemetry so the C10 emerges smoothly from OLED black.'
+      },
+      voltway: {
+        id: 'voltway',
+        code: 'T3',
+        name: 'Dot-Matrix Hardware',
+        short: 'Voltway HW',
+        reference: 'Emote Agency (Voltway) + Jegors (Battery Scan)',
+        isLight: false,
+        tag: 'Dark Machined · LED Matrix & 20-Cell',
+        summary: 'Rebuilds the interface as a physical diagnostic instrument: custom SVG 5×7 dot-matrix LED numerals, a Jegors-style 20-module LFP battery cell-pack tray, and milled metallic hardware push-switches.',
+        elements: [
+          ['LED Numerals', 'Custom inline SVG 5×7 dot-matrix LED renderer draws 78% / 57% out of discrete illuminated circular diodes scaled cleanly to any column width.'],
+          ['20-Cell Tray', 'Discrete 20-module LFP cell pack inside a recessed dark tray with live lit count (16/20 CELLS) and a crisp white mechanical cap bracket at 90% vs 100%.'],
+          ['HW Switches', 'Machined 12px-radius metal modules with concentric double-ring icon bezels, top-edge hardware slit LEDs, monospace labels (CMD::UNLOCK), and a 60-tick stage reticle.']
+        ],
+        elevation: 'Matches the C10’s real LFP cell architecture with unmistakable industrial hardware tactility and zero decorative fluff.'
+      },
+      ceramic: {
+        id: 'ceramic',
+        code: 'T4',
+        name: 'Ceramic Volt Capsule',
+        short: 'Ceramic Volt',
+        reference: 'SM Rubel (Blackstar) + Design Monks (Aevon)',
+        isLight: true,
+        tag: 'Warm Ceramic · Electric Volt Capsule',
+        summary: 'Warm alabaster ceramic surfaces paired with SM Rubel’s unmistakable bold electric-yellow (#EDF738) capsule slider carrying a chunky jet-black knob printing the active limit (90 / 100) right inside.',
+        elements: [
+          ['Capsule Gauge', 'Thick rounded electric-volt fill inside a warm stone track, topped by a solid jet-black circular knob displaying "90" or "100" directly at the charge limit.'],
+          ['Key Fob Contrast', 'High-contrast jet-black primary Lock card with electric-volt circular icon badge (reversing to volt when unlocked), opposite a soft white ceramic Boot squircle.'],
+          ['Stage & Dock', 'Warm stone studio cyclorama with jet-black status pills and SM Rubel’s signature floating black capsule dock with a solid electric-yellow active pill.']
+        ],
+        elevation: 'Delivers maximum glanceability in bright outdoor NZ sunlight while keeping primary actions thumb-friendly and unmistakably separated.'
+      },
+      ember: {
+        id: 'ember',
+        code: 'T5',
+        name: 'Ember Smoked Glass',
+        short: 'Ember Glass',
+        reference: 'Arounda / Pixavix · Live Charging Copper Glass',
+        isLight: false,
+        tag: 'Warm Dark · Smoked Copper Glass',
+        summary: 'Surrounds the C10 in a warm obsidian-espresso gallery with terracotta ambient light, multi-layered smoked frosted-glass cards with specular rim borders, and a glowing copper-amber energy cylinder.',
+        elements: [
+          ['Material Craft', 'Deep warm smoked-glass panels (22px blur, diagonal peach-copper specular sheen, luminous top-edge rim highlights) hovering over an espresso-terracotta glow.'],
+          ['Energy Core', 'Sculpted 3D frosted glass cylinder housing an incandescent amber-to-gold gradient core with soft bloom, luminous meniscus rim, and dual glass highlight streaks.'],
+          ['Medallions & Dock', 'Smoked-glass Lock/Boot tiles featuring an ember-lit circular lock medallion, warm copper floor halo under the tyres, and a frosted glass capsule dock.']
+        ],
+        elevation: 'Brings rich automotive showroom warmth and physical glass layering without sacrificing clear Lock/Boot hierarchy or legible telemetry.'
+      }
+    };
+
+    const STACK_SPECS = {
+      1: {
+        name: 'Stack 01 · Hero Stage + Split Silo & Fob',
+        tag: 'Balanced 35 / 56 Split',
+        summary: 'Full-width C10 stage at top, balanced 2-column vertical split underneath: vertical Battery Silo on the left (45%) and joined Key-Fob rockers on the right (55%). Classic 3-tab bottom bar.',
+        anatomy: [
+          ['Top 35%', 'Wide dynamic C10 render with rear-left charge cable, boot-open arc, Lock & 4G freshness pills, and 5 paint swatches.'],
+          ['Bottom Left (45%)', 'Vertical Battery Silo with precise_soc (78.4%), tap-for-Charge-Log header, and 100%/90% detent buttons directly on the gauge.'],
+          ['Bottom Right (55%)', 'Joined Lock/Unlock + Boot sub-rocker, contextual Stop/Start + Unplug chips when plugged, and 3-stat strip.']
+        ]
+      },
+      2: {
+        name: 'Stack 02 · Full-Height Left Spine Silo',
+        tag: 'Asymmetric 35 / 65',
+        summary: 'No full-width top header or bottom tab bar. A single full-height Battery Spine owns the entire left edge (35%), while the car, security controls, and last trip stack vertically on the right (65%).',
+        anatomy: [
+          ['Left Spine (35%)', 'Full-height battery column from top to bottom: 78.4% (tap → Charge Log), tall gauge housing with 100%/90% stops, and live kW/pack readout.'],
+          ['Right Tier 1', 'Compact column-fitted C10 stage with live cable, boot arc, lock & T-Box status pills.'],
+          ['Right Tiers 2–3', 'Wide Lock/Unlock + adjacent Boot button (plus Stop/Unplug when plugged), above an inline Last Trip card with quick links.']
+        ]
+      },
+      3: {
+        name: 'Stack 03 · Right-Thumb Tower + Mid Fob',
+        tag: 'Right-Hand Ergonomics',
+        summary: 'Moves Lock & Boot into a full-width middle bar right below the car stage, and flips the Battery Tower to the BOTTOM-RIGHT where a right-handed thumb naturally rests.',
+        anatomy: [
+          ['Top 38%', 'Wide dynamic C10 stage with an integrated horizontal SoC progress bar anchored cleanly along the bottom floor rim.'],
+          ['Middle 14%', 'Full-width Split Security Capsule: 66% Lock/Unlock bar + 34% Boot sub-button right at natural center reach.'],
+          ['Bottom 38%', 'Flipped split — Left: Last Trip + Cabin/Tyres/Charger card (with Stop/Unplug); Right: Signature compact gauge/dial + chunky 100%/90% rockers.']
+        ]
+      },
+      4: {
+        name: 'Stack 04 · Top Charge Strip + Twin Action Towers',
+        tag: 'Biggest Car Stage · No Tabs',
+        summary: 'Inverts the vertical stack so Battery % and the [90% | 100%] switch sit at the very top, giving the C10 render maximum uninterrupted center stage above twin bottom action towers (zero bottom tab bar).',
+        anatomy: [
+          ['Top 17%', 'Compact Battery Header Strip: 78.4% · 329 km (tap → Charge Log), inline [90% | 100%] switch, and treatment-native horizontal charge bar.'],
+          ['Center 40%', 'Largest, cleanest dynamic C10 showcase with room for charging cable, boot liftgate arc, climate airflow, and paint swatches.'],
+          ['Bottom 43%', 'Twin vertical towers — Left (56%): Key-Fob Lock + Boot (+ Stop/Unplug); Right (44%): Trips sparkline card stacked over Charge Log card.']
+        ]
+      },
+      5: {
+        name: 'Stack 05 · Layered Deck Over Full-Bleed C10',
+        tag: '50% Stage / 50% Sheet',
+        summary: 'A dramatic top-half C10 showcase with floating Battery % and T-Box pills, paired with an elevated 3-layer bottom control deck overlapping the studio floor edge.',
+        anatomy: [
+          ['Top 50%', 'Full-bleed dynamic C10 stage with floating tappable 78.4% · 329 km pill (top-left → Charge Log) and 4G Live / T-Box Stale pill (top-right).'],
+          ['Deck Layers 1–2', 'Layer 1: [90% | 100%] segmented toggle + live Charger action. Layer 2: Wide Lock/Unlock bar + vertical Boot button.'],
+          ['Deck Layer 3', 'Always-visible Trips Peek Drawer (Lower Hutt → CBD · 18.4 km ↑) — zero wasted chrome, zero tab bar.']
+        ]
+      }
+    };
+
+    const TRIPS_DATA = [
+      { route: 'Lower Hutt → Wellington CBD', date: 'Today · 08:14 am (24m)', distanceKm: 18.4, socDelta: '83% → 78%', eff: 14.7, used: 2.7, source: 'Local Poller' },
+      { route: 'Wellington CBD → Petone', date: 'Yesterday · 05:32 pm (19m)', distanceKm: 14.2, socDelta: '87% → 83%', eff: 14.1, used: 2.0, source: 'Local Poller' },
+      { route: 'Daily Aggregate (2026-12-04)', date: 'Cloud summary', distanceKm: 64.8, socDelta: '98% → 79%', eff: 17.6, used: 11.4, source: 'Cloud API' },
+      { route: 'Daily Aggregate (2026-12-03)', date: 'Cloud summary', distanceKm: 27.5, socDelta: '71% → 64%', eff: 13.8, used: 3.8, source: 'Cloud API' }
+    ];
+
+    const CHARGES_DATA = [
+      { location: 'Home Wallbox · 11 kW AC', date: 'Last Night · 11:00 pm (NZDT)', socSpan: '24% → 90%', cap: '90% Daily', kwh: 46.1, peakKw: 11.0, cost: '$6.92 est.' },
+      { location: 'ChargeNet Kaiwharawhara DC', date: 'Fri · 06:10 pm (NZDT)', socSpan: '18% → 85%', cap: '90% Daily', kwh: 46.8, peakKw: 84.5, cost: '$35.10 est.' },
+      { location: 'Home Wallbox · 11 kW AC', date: 'Tue · 09:30 pm (NZDT)', socSpan: '31% → 100%', cap: '100% Trip', kwh: 48.2, peakKw: 11.0, cost: '$7.23 est.' },
+      { location: 'Home Wallbox · 11 kW AC', date: 'Sat · 11:00 pm (NZDT)', socSpan: '52% → 90%', cap: '90% Daily', kwh: 26.5, peakKw: 10.9, cost: '$3.98 est.' }
+    ];
+
+    const ICONS = {
+      lock: (sz = 19) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg>`,
+      unlock: (sz = 19) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.7-1.4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg>`,
+      boot: (sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h13l2-5-4-4H8L5 11H3z"/><path d="M16 11l3.5-4.5"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="15" cy="16.5" r="2"/></svg>`,
+      bolt: (sz = 13) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>`,
+      plug: (sz = 13) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8z"/></svg>`,
+      fan: (sz = 13) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 10c0-3.5 1.8-6 4.2-5.5 2.4.5 2.2 4.3-1.7 5.5"/><path d="M14 12c3.5 0 6 1.8 5.5 4.2-.5 2.4-4.3 2.2-5.5-1.7"/><path d="M12 14c0 3.5-1.8 6-4.2 5.5-2.4-.5-2.2-4.3 1.7-5.5"/><path d="M10 12c-3.5 0-6-1.8-5.5-4.2.5-2.4 4.3-2.2 5.5 1.7"/></svg>`,
+      signal: (sz = 13) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18v-2"/><path d="M9 18v-5"/><path d="M14 18v-8"/><path d="M19 18V6"/></svg>`,
+      alert: (sz = 13) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>`,
+      home: (sz = 14) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>`,
+      route: (sz = 14) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>`,
+      arrowUpRight: (sz = 12) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>`,
+      chevUp: (sz = 14) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`,
+      close: (sz = 14) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>`,
+      stop: (sz = 11) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>`,
+      play: (sz = 11) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg>`
+    };
+
+    /* 5×7 Dot-Matrix LED Font for Voltway Hardware Treatment */
+    const DOT_GLYPHS = {
+      '0': ['01110','10001','10011','10101','11001','10001','01110'],
+      '1': ['00100','01100','00100','00100','00100','00100','01110'],
+      '2': ['01110','10001','00001','00110','01000','10000','11111'],
+      '3': ['11110','00001','00001','01110','00001','00001','11110'],
+      '4': ['00010','00110','01010','10010','11111','00010','00010'],
+      '5': ['11111','10000','11110','00001','00001','10001','01110'],
+      '6': ['01110','10000','11110','10001','10001','10001','01110'],
+      '7': ['11111','00001','00010','00100','01000','01000','01000'],
+      '8': ['01110','10001','10001','01110','10001','10001','01110'],
+      '9': ['01110','10001','10001','01111','00001','00010','01100'],
+      '.': ['00','00','00','00','00','11','11'],
+      '%': ['11001','11010','00100','00100','01011','10011','00000']
+    };
+
+    function renderDotMatrix(text, heightPx = 28, color = '#d4ff3f') {
+      const pitch = 5;
+      const dotR = 1.9;
+      let cursorX = 0;
+      const dots = [];
+      for (const ch of String(text)) {
+        const g = DOT_GLYPHS[ch];
+        if (!g) continue;
+        const cols = g[0].length;
+        for (let r = 0; r < g.length; r++) {
+          for (let c = 0; c < cols; c++) {
+            const on = g[r][c] === '1';
+            dots.push(`<circle cx="${cursorX + c * pitch + pitch / 2}" cy="${r * pitch + pitch / 2}" r="${on ? dotR : 1.05}" fill="${on ? color : 'rgba(255,255,255,0.09)'}"/>`);
+          }
+        }
+        cursorX += cols * pitch + pitch * 0.65;
+      }
+      const totalW = Math.max(10, cursorX - pitch * 0.65);
+      const totalH = 7 * pitch;
+      const wPx = Math.round((totalW / totalH) * heightPx);
+      return `<svg class="dot-matrix-svg" viewBox="0 0 ${totalW} ${totalH}" style="height:${heightPx}px;width:${wPx}px;max-width:100%;display:block;" role="img" aria-label="${text}">${dots.join('')}</svg>`;
+    }
+
+    const defaultState = {
+      stack: 1,
+      treatment: 'cryo',
+      viewMode: 'compare-treatments', // 'focus' | 'compare-treatments' | 'compare-layouts'
+      page: 'home',
+      soc: 78.4,
+      chargeLimit: 90,
+      chargerState: 'ac',
+      locked: true,
+      bootOpen: false,
+      climateOn: false,
+      tboxStale: false,
+      paintColor: 'jadeGreen',
+      odometerKm: 4812,
+      rucLicensedToKm: 5200,
+      rucBlockStartKm: 200,
+      rucWarnKm: 500,
+      rucCriticalKm: 150,
+      rucPurchases: [
+        { date: '10 Nov 2026 · NZDT', span: '200 → 5,200 km', units: 5, total: 392.44, licence: 'NZTA-DEMO-5K' }
+      ],
+      apiLogs: [
+        { time: '23:20:04', method: 'GET', call: 'get_vehicle_status("LFZB...0000") → precise_soc=78.4%, charge=AC_11KW' }
+      ]
+    };
+
+    let state = loadState();
+    const cutoutCache = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        if (!TREATMENTS[parsed.treatment]) parsed.treatment = 'cryo';
+        if (![1, 2, 3, 4, 5].includes(parsed.stack)) parsed.stack = 1;
+        return { ...defaultState, ...parsed };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function logApi(method, call) {
+      const t = new Date().toTimeString().slice(0, 8);
+      state.apiLogs.unshift({ time: t, method, call });
+      state.apiLogs = state.apiLogs.slice(0, 5);
+      saveState();
+    }
+
+    function ensureCutout(paintKey) {
+      const rawSrc = (window.C10_IMAGES && window.C10_IMAGES[paintKey]) || '';
+      if (!rawSrc || cutoutCache[paintKey]) return;
+      cutoutCache[paintKey] = 'pending';
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0);
+          const id = ctx.getImageData(0, 0, w, h);
+          const d = id.data;
+          const visited = new Uint8Array(w * h);
+          const thr = paintKey === 'pearlWhite' ? 248 : 232;
+          const sat = paintKey === 'pearlWhite' ? 8 : 20;
+          const isBg = (idx) => {
+            const p = idx * 4;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            return Math.min(r, g, b) >= thr && (Math.max(r, g, b) - Math.min(r, g, b)) <= sat;
+          };
+          const stack = [];
+          const push = (x, y) => {
+            const i = y * w + x;
+            if (!visited[i] && isBg(i)) { visited[i] = 1; stack.push(i); }
+          };
+          for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+          for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+          while (stack.length) {
+            const cur = stack.pop();
+            const x = cur % w, y = (cur - x) / w;
+            d[cur * 4 + 3] = 0;
+            if (x > 0) push(x - 1, y);
+            if (x < w - 1) push(x + 1, y);
+            if (y > 0) push(x, y - 1);
+            if (y < h - 1) push(x, y + 1);
+          }
+          // Second pass: sweep the soft light-grey floor shadow puddle beneath the tyres
+          const shadowTop = Math.floor(h * 0.72);
+          const isShadow = (idx) => {
+            const p = idx * 4;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            const mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+            return mn >= 170 && (mx - mn) <= 12;
+          };
+          const sStack = [];
+          for (let y = shadowTop; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = y * w + x;
+              if (visited[i]) continue;
+              if (!isShadow(i)) continue;
+              if ((x > 0 && visited[i - 1]) || (x < w - 1 && visited[i + 1]) || (y > 0 && visited[i - w]) || (y < h - 1 && visited[i + w])) {
+                visited[i] = 1;
+                sStack.push(i);
+              }
+            }
+          }
+          while (sStack.length) {
+            const cur = sStack.pop();
+            const x = cur % w, y = (cur - x) / w;
+            d[cur * 4 + 3] = 0;
+            const tryPush = (nx, ny) => {
+              if (ny < shadowTop || ny >= h || nx < 0 || nx >= w) return;
+              const ni = ny * w + nx;
+              if (!visited[ni] && isShadow(ni)) { visited[ni] = 1; sStack.push(ni); }
+            };
+            tryPush(x - 1, y); tryPush(x + 1, y); tryPush(x, y - 1); tryPush(x, y + 1);
+          }
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              if (visited[i]) continue;
+              const p = i * 4;
+              const mn = Math.min(d[p], d[p + 1], d[p + 2]);
+              const mx = Math.max(d[p], d[p + 1], d[p + 2]);
+              if (mn >= thr - 24 && (mx - mn) <= sat + 10) {
+                if (visited[i - 1] || visited[i + 1] || visited[i - w] || visited[i + w]) {
+                  d[p + 3] = Math.min(d[p + 3], 120);
+                }
+              }
+            }
+          }
+          ctx.putImageData(id, 0, 0);
+          cutoutCache[paintKey] = canvas.toDataURL('image/png');
+          /* Only update dark-studio C10 renders so light-studio multiply images stay untouched */
+          document.querySelectorAll(`img[data-cutout="${paintKey}"][data-dark="1"]`).forEach(el => {
+            el.src = cutoutCache[paintKey];
+          });
+        } catch (e) {
+          cutoutCache[paintKey] = rawSrc;
+        }
+      };
+      img.src = rawSrc;
+    }
+
+    function carSrc(paintKey, isLight) {
+      const raw = (window.C10_IMAGES && window.C10_IMAGES[paintKey]) || '';
+      if (isLight) return raw;
+      const c = cutoutCache[paintKey];
+      if (c && c !== 'pending') return c;
+      ensureCutout(paintKey);
+      return raw;
+    }
+
+    // Actions
+    function selectStack(n) { state.stack = n; if (state.viewMode === 'compare-layouts') state.viewMode = 'focus'; saveState(); render(); }
+    function selectTreatment(id) { state.treatment = id; state.viewMode = 'focus'; saveState(); render(); }
+    function focusPair(n, id) { state.stack = n; state.treatment = id; state.viewMode = 'focus'; saveState(); render(); }
+    function setViewMode(m) { state.viewMode = m; saveState(); render(); }
+    function setCharger(m) {
+      state.chargerState = m;
+      logApi('EVENT', `battery.charge_state → ${m.toUpperCase()} (${CHARGER_META[m].kw} kW)`);
+      saveState(); render();
+    }
+    function toggleLock(e) {
+      if (e) e.stopPropagation();
+      if (state.tboxStale) logApi('WARN', 'T-Box stale (Dec 5) — cloud lock/unlock would queue/timeout until 4G recovers');
+      state.locked = !state.locked;
+      logApi('POST', `client.${state.locked ? 'lock_vehicle' : 'unlock_vehicle'}("LFZB...0000", pin="****")`);
+      saveState(); render();
+    }
+    function toggleBoot(e) {
+      if (e) e.stopPropagation();
+      if (state.tboxStale) logApi('WARN', 'T-Box stale (Dec 5) — boot command requires live 4G T-Box');
+      state.bootOpen = !state.bootOpen;
+      logApi('POST', `client.${state.bootOpen ? 'open_trunk' : 'close_trunk'}("LFZB...0000", pin="****")`);
+      saveState(); render();
+    }
+    function toggleChargeRun(e) {
+      if (e) e.stopPropagation();
+      if (state.chargerState === 'ac' || state.chargerState === 'dc') {
+        state.chargerState = 'plugged';
+        logApi('POST', 'client.stop_charging("LFZB...0000", pin="****")');
+      } else if (state.chargerState === 'plugged') {
+        state.chargerState = 'ac';
+        logApi('POST', 'client.start_charging("LFZB...0000", pin="****")');
+      }
+      saveState(); render();
+    }
+    function unlockChargerPlug(e) {
+      if (e) e.stopPropagation();
+      logApi('POST', 'client.unlock_charger("LFZB...0000", pin="****") → cmd_id=192');
+      state.chargerState = 'unplugged';
+      saveState(); render();
+    }
+    function rucInfo() {
+      const odo = Number(state.odometerKm || 4812);
+      const lim = Number(state.rucLicensedToKm || 5200);
+      const start = Number(state.rucBlockStartKm || 200);
+      const rem = Math.round(lim - odo);
+      const span = Math.max(1000, lim - start);
+      const pct = Math.max(0, Math.min(100, ((odo - start) / span) * 100));
+      const level = rem <= 0 ? 'overdue' : rem <= state.rucCriticalKm ? 'critical' : rem <= state.rucWarnKm ? 'warning' : 'ok';
+      return { odo, lim, start, rem, pct, level, isLow: level !== 'ok', days: Math.max(0, Math.round(rem / 30)) };
+    }
+    function renderRucPill(tId) {
+      const r = rucInfo();
+      const label = r.level === 'overdue' ? `RUC ${r.rem}km` : r.isLow ? `RUC ${r.rem}km` : `RUC OK`;
+      return `<button class="pill click ${r.isLow ? 'warn' : ''}" onclick="setPage('ruc', event)" title="NZTA Road User Charges">${r.isLow ? ICONS.alert(11) : ''} ${label}</button>`;
+    }
+    function toggleRucSim() {
+      if (state.rucLicensedToKm === 5200) {
+        state.rucLicensedToKm = 10200;
+        logApi('GET', 'GET /api/v1/ruc → licensed_to=10200 km (5388 km remaining, OK)');
+      } else {
+        state.rucLicensedToKm = 5200;
+        logApi('WARN', 'GET /api/v1/ruc → licensed_to=5200 km (388 km remaining, WARNING)');
+      }
+      saveState(); render();
+    }
+    function buyRucBlock(units, e) {
+      if (e) e.stopPropagation();
+      const fee = 12.44;
+      const total = +(units * 76 + fee).toFixed(2);
+      const startKm = state.rucLicensedToKm;
+      const endKm = startKm + units * 1000;
+      state.rucBlockStartKm = startKm;
+      state.rucLicensedToKm = endKm;
+      if (!Array.isArray(state.rucPurchases)) state.rucPurchases = [];
+      state.rucPurchases.unshift({
+        date: 'Just now · NZDT',
+        span: `${startKm.toLocaleString()} → ${endKm.toLocaleString()} km`,
+        units,
+        total,
+        licence: `LOCAL-${units}K`
+      });
+      logApi('POST', `POST /api/v1/ruc/purchases {units_1000km:${units}} → ${endKm.toLocaleString()} km ($${total.toFixed(2)})`);
+      saveState(); render();
+    }
+    function toggleClimate() {
+      state.climateOn = !state.climateOn;
+      logApi('POST', `client.${state.climateOn ? 'ac_on(target=21)' : 'ac_off'}("LFZB...0000", pin="****")`);
+      saveState(); render();
+    }
+    function toggleStale() {
+      state.tboxStale = !state.tboxStale;
+      state.soc = state.tboxStale ? 57.2 : 78.4;
+      logApi(state.tboxStale ? 'WARN' : 'GET', state.tboxStale ? 'Using real Dec 5 stale frame: 57.2% · 234 km · 20836m old' : 'Restored live sim: 78.4% · 329 km · 12s old');
+      saveState(); render();
+    }
+    function setChargeLimit(lim, e) {
+      if (e) e.stopPropagation();
+      if (state.chargeLimit === lim) return;
+      state.chargeLimit = lim;
+      logApi('POST', `client.set_charge_limit("LFZB...0000", charge_limit_percent=${lim})`);
+      saveState(); render();
+    }
+    function setPaint(k, e) {
+      if (e) e.stopPropagation();
+      state.paintColor = k;
+      saveState(); render();
+    }
+    function setPage(p, e) {
+      if (e) e.stopPropagation();
+      state.page = p;
+      if (p === 'charges') logApi('GET', 'get_charging_daily_detail(tz="GMT+00:00", end=today)');
+      if (p === 'trips') logApi('GET', 'get_mileage_energy_history(days=30) + local SQLite trips');
+      saveState(); render();
+    }
+
+    function rangeKm() {
+      return state.tboxStale ? 234 : Math.round(state.soc * 4.2);
+    }
+
+    /* Treatment-aware accent colors for dynamic SVG stage overlays */
+    function stagePalette(tId) {
+      const chg = state.chargerState;
+      const isDc = chg === 'dc';
+      const isCharging = chg === 'ac' || chg === 'dc';
+      if (tId === 'cryo') {
+        return {
+          cable: isDc ? '#0369a1' : '#0284c7',
+          pulse: isDc ? '#38bdf8' : '#7dd3fc',
+          warn: '#d97706',
+          aura: isCharging ? 'rgba(2,132,199,0.28)' : (!state.locked || state.bootOpen ? 'rgba(217,119,6,0.24)' : 'rgba(15,23,42,0.09)')
+        };
+      }
+      if (tId === 'obsidian') {
+        return {
+          cable: '#c5f58e',
+          pulse: '#ffffff',
+          warn: '#f28b82',
+          aura: isCharging ? 'rgba(197,245,142,0.26)' : (!state.locked || state.bootOpen ? 'rgba(242,139,130,0.28)' : 'rgba(255,255,255,0.10)')
+        };
+      }
+      if (tId === 'voltway') {
+        return {
+          cable: isDc ? '#38bdf8' : '#d4ff3f',
+          pulse: '#ffffff',
+          warn: '#ff9d2e',
+          aura: isCharging ? (isDc ? 'rgba(56,189,248,0.34)' : 'rgba(212,255,63,0.26)') : (!state.locked || state.bootOpen ? 'rgba(255,157,46,0.30)' : 'rgba(212,255,63,0.12)')
+        };
+      }
+      if (tId === 'ceramic') {
+        return {
+          cable: '#141517',
+          pulse: '#edf738',
+          warn: '#d97706',
+          aura: isCharging ? 'rgba(237,247,56,0.52)' : (!state.locked || state.bootOpen ? 'rgba(217,119,6,0.25)' : 'rgba(17,19,21,0.10)')
+        };
+      }
+      // ember
+      return {
+        cable: isDc ? '#fbbf24' : '#fb923c',
+        pulse: '#fef3c7',
+        warn: '#fbbf24',
+        aura: isCharging ? 'rgba(249,115,22,0.52)' : (!state.locked || state.bootOpen ? 'rgba(251,191,36,0.40)' : 'rgba(234,88,12,0.34)')
+      };
+    }
+
+    function renderSocDisplay(tId, sizePx, showUnit = true) {
+      if (tId === 'voltway') {
+        const col = state.chargerState === 'dc' ? '#38bdf8' : '#d4ff3f';
+        const txt = Math.round(state.soc) + (showUnit ? '%' : '');
+        return `<div style="display:flex;align-items:baseline;gap:4px;">${renderDotMatrix(txt, Math.max(20, Math.round(sizePx * 0.82)), col)}${showUnit ? `<span class="mono-lbl" style="font-size:12px;color:var(--muted);">.${Math.round((state.soc % 1) * 10)}</span>` : ''}</div>`;
+      }
+      return `<span class="soc-num" style="font-size:${sizePx}px;">${state.soc}%</span>`;
+    }
+
+    /* =========================================================================
+       BESPOKE BATTERY GAUGE RENDERERS (Distinct UI Element Craft per Treatment!)
+       ========================================================================= */
+    function renderVerticalBatteryGauge(tId, uid, compact = false) {
+      const chg = state.chargerState;
+      const isCharging = chg === 'ac' || chg === 'dc';
+      const soc = state.soc;
+      const lim = state.chargeLimit;
+
+      if (tId === 'cryo') {
+        // 3D Translucent Liquid Glass Chamber with animated SVG sine-wave meniscus + ruler ticks
+        const fillCol = chg === 'dc' ? '#0369a1' : '#0284c7';
+        const topWave = chg === 'dc' ? '#38bdf8' : '#7dd3fc';
+        const gradId = `cryo-liq-${uid}`;
+        return `
+          <div class="cryo-glass" style="display:flex;flex-direction:column;justify-content:flex-end;">
+            <div class="cryo-specular"></div>
+            <div style="position:relative;height:${soc}%;width:100%;transition:height 0.25s;">
+              <svg viewBox="0 0 200 18" preserveAspectRatio="none" style="position:absolute;top:-11px;left:0;width:200%;height:14px;${isCharging ? '' : ''}" class="${isCharging ? 'wave-anim' : ''}">
+                <path d="M0 9 Q 25 2, 50 9 T 100 9 T 150 9 T 200 9 V 18 H 0 Z" fill="${topWave}" opacity="0.88"/>
+              </svg>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg, ${topWave} 0%, ${fillCol} 32%, #075985 100%);"></div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35;">
+                <defs><linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0.55"/><stop offset="40%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.22"/></linearGradient></defs>
+                <rect x="0" y="0" width="100" height="100" fill="url(#${gradId})"/>
+              </svg>
+            </div>
+            <div style="position:absolute;right:8px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px 0;pointer-events:none;z-index:3;">
+              ${[80, 60, 40, 20].map(v => `<div style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:1px;background:rgba(15,23,42,0.28);"></span></div>`).join('')}
+            </div>
+            <button class="btn cap-btn ${lim===100?'active-100':''}" style="position:absolute;top:6px;left:6px;right:6px;z-index:6;padding:${compact?'6px 4px':'6px 6px'};" onclick="setChargeLimit(100, event)">${compact?'100%':'100% Trip'}</button>
+            <button class="btn cap-btn ${lim===90?'active-90':''}" style="position:absolute;top:${compact?'42px':'40px'};left:6px;right:6px;z-index:6;padding:${compact?'6px 4px':'6px 6px'};" onclick="setChargeLimit(90, event)">${compact?'90%':'90% Daily'}</button>
+          </div>
+        `;
+      }
+
+      if (tId === 'obsidian') {
+        // 26-tick hairline SVG vernier instrument scale + razor-thin glowing pastel-lime beam
+        const ticks = [];
+        const total = 26;
+        for (let i = 0; i < total; i++) {
+          const pct = (i / (total - 1)) * 100;
+          const active = pct <= soc;
+          const isMajor = i % 5 === 0;
+          const y = 96 - (i / (total - 1)) * 90;
+          ticks.push(`<line x1="${isMajor ? 22 : 34}" x2="62" y1="${y}" y2="${y}" stroke="${active ? '#c5f58e' : '#2a2e34'}" stroke-width="${isMajor ? 1.8 : 1}" opacity="${active ? 0.95 : 0.7}"/>`);
+        }
+        const beamH = Math.max(4, soc);
+        const capY = 96 - (lim / 100) * 90;
+        return `
+          <div style="flex:1;min-height:92px;position:relative;display:flex;flex-direction:column;justify-content:space-between;background:#0a0b0d;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:8px 8px 10px;overflow:hidden;">
+            <div style="display:flex;gap:4px;z-index:4;">
+              <button class="btn cap-btn ${lim===90?'active-90':''}" style="flex:1;padding:5px 4px;" onclick="setChargeLimit(90, event)">90%</button>
+              <button class="btn cap-btn ${lim===100?'active-100':''}" style="flex:1;padding:5px 4px;" onclick="setChargeLimit(100, event)">100%</button>
+            </div>
+            <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:100%;">
+                ${ticks.join('')}
+                <rect x="74" y="6" width="4.5" height="90" rx="2.2" fill="#1e2228"/>
+                <rect x="74" y="${96 - beamH * 0.9}" width="4.5" height="${beamH * 0.9}" rx="2.2" fill="#c5f58e"/>
+                <line x1="68" x2="84" y1="${capY}" y2="${capY}" stroke="#ffffff" stroke-width="1.8"/>
+              </svg>
+              <div style="position:absolute;left:4px;bottom:2px;font-size:12px;color:#7c848d;font-weight:500;">${lim}%</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tId === 'voltway') {
+        // Jegors-inspired 20-module segmented LFP battery cell-pack tray
+        const totalCells = 20;
+        const lit = Math.round(soc / 5);
+        const capCell = lim === 90 ? 18 : 20;
+        const litCol = chg === 'dc' ? '#38bdf8' : '#d4ff3f';
+        const rows = [];
+        for (let i = totalCells; i >= 1; i--) {
+          const on = i <= lit;
+          const isCapLine = i === capCell;
+          rows.push(`
+            <div style="position:relative;flex:1;min-height:3px;border-radius:2px;background:${on ? litCol : '#1a1e24'};box-shadow:${on ? `0 0 6px ${chg==='dc'?'rgba(56,189,248,0.45)':'rgba(212,255,63,0.4)'}` : 'none'};border-top:${isCapLine ? '2px solid #ffffff' : 'none'};"></div>
+          `);
+        }
+        return `
+          <div style="flex:1;min-height:92px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+              <button class="btn cap-btn ${lim===90?'active-90':''}" style="padding:5px 2px;" onclick="setChargeLimit(90, event)">90</button>
+              <button class="btn cap-btn ${lim===100?'active-100':''}" style="padding:5px 2px;" onclick="setChargeLimit(100, event)">100</button>
+            </div>
+            <div style="flex:1;background:#07090b;border:1px solid rgba(255,255,255,0.16);border-radius:9px;padding:6px;display:flex;flex-direction:column;gap:3px;box-shadow:inset 0 2px 8px rgba(0,0,0,0.85);">
+              ${rows.join('')}
+            </div>
+            <div class="mono-lbl" style="font-size:12px;color:${litCol};text-align:center;white-space:nowrap;">${lit}/20 CELLS</div>
+          </div>
+        `;
+      }
+
+      if (tId === 'ceramic') {
+        // SM Rubel signature electric-yellow capsule bar + chunky jet-black knob printing 90/100
+        const limBottom = Math.min(91, Math.max(12, lim - 4));
+        return `
+          <div style="flex:1;min-height:92px;display:flex;flex-direction:column;gap:7px;">
+            <div style="flex:1;display:flex;gap:8px;align-items:stretch;min-height:70px;">
+              <div style="position:relative;flex:1;background:#e5e7df;border-radius:999px;overflow:visible;padding:4px;display:flex;align-items:flex-end;">
+                <div style="width:100%;height:${soc}%;background:#edf738;border-radius:999px;transition:height 0.25s;box-shadow:0 0 0 1px rgba(17,19,21,0.08) inset;"></div>
+                <div style="position:absolute;left:50%;bottom:${limBottom}%;transform:translate(-50%, 50%);width:36px;height:36px;border-radius:50%;background:#141517;color:#edf738;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(17,19,21,0.28);border:2px solid #fff;z-index:5;">${lim}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0;">
+                <span>100</span><span>50</span><span>0</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+              <button class="btn cap-btn ${lim===90?'active-90':''}" style="padding:6px 4px;" onclick="setChargeLimit(90, event)">90%</button>
+              <button class="btn cap-btn ${lim===100?'active-100':''}" style="padding:6px 4px;" onclick="setChargeLimit(100, event)">100%</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // ember: Sculpted 3D Glowing Copper-Amber Frosted Energy Cylinder
+      return `
+        <div class="ember-cyl" style="display:flex;flex-direction:column;justify-content:flex-end;">
+          <div class="ember-gloss-l"></div>
+          <div class="ember-gloss-r"></div>
+          <div class="${isCharging ? 'ember-pulse' : ''}" style="position:relative;height:${soc}%;width:100%;background:linear-gradient(0deg, #9a3412 0%, #ea580c 52%, #fb923c 86%, #fde68a 100%);box-shadow:0 0 26px rgba(234,88,12,0.58);transition:height 0.25s;">
+            <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg, rgba(254,243,199,0.5), #fff7ed, rgba(254,243,199,0.45));box-shadow:0 0 14px #fbbf24;"></div>
+          </div>
+          <button class="btn cap-btn ${lim===100?'active-100':''}" style="position:absolute;top:7px;left:6px;right:6px;z-index:6;padding:${compact?'5px 3px':'6px 5px'};" onclick="setChargeLimit(100, event)">${compact?'100%':'100% Trip'}</button>
+          <button class="btn cap-btn ${lim===90?'active-90':''}" style="position:absolute;top:${compact?'41px':'40px'};left:6px;right:6px;z-index:6;padding:${compact?'5px 3px':'6px 5px'};" onclick="setChargeLimit(90, event)">${compact?'90%':'90% Daily'}</button>
+        </div>
+      `;
+    }
+
+    /* Compact Gauge specifically for Stack 03 Right-Thumb Tower */
+    function renderCompactTowerGauge(tId, uid) {
+      const chg = state.chargerState;
+      const soc = state.soc;
+      const lim = state.chargeLimit;
+
+      if (tId === 'obsidian') {
+        // Kris Anfalova 28-tick SVG semi-circular radial instrument dial
+        const ticks = [];
+        const n = 28;
+        for (let i = 0; i < n; i++) {
+          const frac = i / (n - 1);
+          const ang = Math.PI + frac * Math.PI;
+          const r1 = 36, r2 = i % 7 === 0 ? 45 : 42;
+          const x1 = 50 + Math.cos(ang) * r1;
+          const y1 = 50 + Math.sin(ang) * r1;
+          const x2 = 50 + Math.cos(ang) * r2;
+          const y2 = 50 + Math.sin(ang) * r2;
+          const on = frac * 100 <= soc;
+          ticks.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${on ? '#c5f58e' : '#2d3138'}" stroke-width="${i % 7 === 0 ? 2.2 : 1.4}" stroke-linecap="round"/>`);
+        }
+        return `
+          <div style="position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0;">
+            <svg viewBox="0 0 100 54" style="width:100%;max-width:136px;height:auto;overflow:visible;">
+              ${ticks.join('')}
+              <text x="50" y="47" text-anchor="middle" fill="#f5f7f6" font-size="18" font-weight="200">${soc}%</text>
+            </svg>
+            <div style="font-size:12px;color:#7c848d;font-weight:500;white-space:nowrap;">${rangeKm()} km · Cap ${lim}%</div>
+          </div>
+        `;
+      }
+
+      if (tId === 'voltway') {
+        // Horizontal 10-pair compact cell array + dot matrix
+        const lit = Math.round(soc / 5);
+        const litCol = chg === 'dc' ? '#38bdf8' : '#d4ff3f';
+        const cells = Array.from({ length: 20 }, (_, i) =>
+          `<div style="height:10px;border-radius:2px;background:${i < lit ? litCol : '#1a1e24'};"></div>`
+        ).join('');
+        return `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${renderDotMatrix(Math.round(soc) + '%', 24, litCol)}
+            <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#07090b;border:1px solid rgba(255,255,255,0.14);padding:5px;border-radius:7px;">${cells}</div>
+            <div class="mono-lbl" style="font-size:12px;color:var(--muted);white-space:nowrap;">${lit}/20 · ${rangeKm()}km</div>
+          </div>
+        `;
+      }
+
+      if (tId === 'ceramic') {
+        // SM Rubel capsule knob bar horizontally
+        return `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:baseline;gap:5px;">
+              <span class="soc-num" style="font-size:32px;">${soc}%</span>
+              <span style="font-size:12px;font-weight:700;color:var(--muted);">${rangeKm()}km</span>
+            </div>
+            <div style="position:relative;height:26px;background:#e4e6de;border-radius:999px;padding:3px;">
+              <div style="height:100%;width:${soc}%;background:#edf738;border-radius:999px;"></div>
+              <div style="position:absolute;top:50%;left:${Math.min(86, Math.max(14, lim - 4))}%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#141517;color:#edf738;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;">${lim}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tId === 'ember') {
+        return `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:baseline;gap:5px;">
+              <span class="soc-num" style="font-size:32px;">${soc}%</span>
+              <span style="font-size:12px;color:var(--muted);">${rangeKm()}km</span>
+            </div>
+            <div style="height:18px;border-radius:999px;background:rgba(14,9,6,0.82);border:1px solid rgba(255,218,185,0.28);padding:2px;overflow:hidden;">
+              <div style="height:100%;width:${soc}%;border-radius:999px;background:linear-gradient(90deg, #9a3412, #ea580c, #fde68a);box-shadow:0 0 14px rgba(234,88,12,0.58);"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // cryo horizontal glass tube
+      return `
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:baseline;gap:5px;">
+            <span class="soc-num" style="font-size:32px;">${soc}%</span>
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">${rangeKm()}km</span>
+          </div>
+          <div style="position:relative;height:20px;border-radius:999px;background:#dde6f0;border:1px solid rgba(15,23,42,0.1);overflow:hidden;box-shadow:inset 0 2px 5px rgba(15,23,42,0.08);">
+            <div style="height:100%;width:${soc}%;background:linear-gradient(90deg, #075985, #0284c7, #38bdf8);"></div>
+            <div style="position:absolute;top:2px;left:4px;right:4px;height:4px;border-radius:999px;background:rgba(255,255,255,0.48);"></div>
+            <div style="position:absolute;left:${lim}%;top:0;bottom:0;width:2px;background:#0f172a;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Horizontal Battery Bar for Stack 04 Top Strip */
+    function renderHorizontalBatteryBar(tId) {
+      const chg = state.chargerState;
+      const soc = state.soc;
+      const lim = state.chargeLimit;
+
+      if (tId === 'cryo') {
+        return `
+          <div style="margin-top:9px;position:relative;height:14px;background:#dde6f0;border:1px solid rgba(15,23,42,0.1);border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(15,23,42,0.08);">
+            <div style="width:${soc}%;height:100%;background:linear-gradient(90deg,#0369a1,#0284c7,#38bdf8);border-radius:999px;"></div>
+            <div style="position:absolute;top:2px;left:6px;right:6px;height:3px;border-radius:999px;background:rgba(255,255,255,0.52);"></div>
+            <div style="position:absolute;left:${lim}%;top:0;bottom:0;width:2.5px;background:#0f172a;"></div>
+          </div>
+        `;
+      }
+      if (tId === 'obsidian') {
+        const ticks = Array.from({ length: 21 }, (_, i) => `<span style="width:1px;height:${i % 5 === 0 ? 7 : 4}px;background:${(i / 20) * 100 <= soc ? '#c5f58e' : '#2c3036'};"></span>`).join('');
+        return `
+          <div style="margin-top:9px;">
+            <div style="position:relative;height:3px;background:#1f2329;border-radius:999px;">
+              <div style="width:${soc}%;height:100%;background:#c5f58e;box-shadow:0 0 8px rgba(197,245,142,0.55);border-radius:999px;"></div>
+              <div style="position:absolute;left:${lim}%;top:-3px;bottom:-3px;width:2px;background:#fff;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:3px;">${ticks}</div>
+          </div>
+        `;
+      }
+      if (tId === 'voltway') {
+        const lit = Math.round(soc / 5);
+        const litCol = chg === 'dc' ? '#38bdf8' : '#d4ff3f';
+        const capIdx = lim === 90 ? 17 : 19;
+        const cells = Array.from({ length: 20 }, (_, i) =>
+          `<div style="height:10px;border-radius:2px;background:${i < lit ? litCol : '#1b1f26'};border-right:${i === capIdx ? '2px solid #fff' : 'none'};"></div>`
+        ).join('');
+        return `<div style="margin-top:8px;display:grid;grid-template-columns:repeat(20,1fr);gap:2px;background:#07090b;border:1px solid rgba(255,255,255,0.14);padding:3px;border-radius:5px;">${cells}</div>`;
+      }
+      if (tId === 'ceramic') {
+        return `
+          <div style="margin-top:10px;position:relative;height:20px;background:#e4e6de;border-radius:999px;padding:3px;">
+            <div style="width:${soc}%;height:100%;background:#edf738;border-radius:999px;"></div>
+            <div style="position:absolute;top:50%;left:${Math.min(92, Math.max(8, lim - 2))}%;transform:translate(-50%,-50%);min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:#141517;color:#edf738;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;">${lim}</div>
+          </div>
+        `;
+      }
+      // ember
+      return `
+        <div style="margin-top:9px;position:relative;height:12px;background:rgba(12,7,5,0.85);border:1px solid rgba(255,218,185,0.28);border-radius:999px;overflow:hidden;">
+          <div style="width:${soc}%;height:100%;background:linear-gradient(90deg,#9a3412,#ea580c,#fde68a);box-shadow:0 0 12px rgba(234,88,12,0.55);border-radius:999px;"></div>
+          <div style="position:absolute;left:${lim}%;top:0;bottom:0;width:2.5px;background:#fff7ed;"></div>
+        </div>
+      `;
+    }
+
+    /* Treatment-specific Lock & Boot Icon Well Styling */
+    function lockWellStyle(tId) {
+      if (tId === 'cryo') return state.locked ? 'background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);' : 'background:#d97706;color:#fff;';
+      if (tId === 'obsidian') return state.locked ? 'background:#c5f58e;color:#0a1404;' : 'background:#f28b82;color:#2b0c09;';
+      if (tId === 'voltway') return state.locked ? 'background:#13181e;color:#d4ff3f;' : 'background:#2a1b0c;color:#ff9d2e;';
+      if (tId === 'ceramic') return state.locked ? 'background:#edf738;color:#111315;' : 'background:#141517;color:#edf738;';
+      // ember
+      return state.locked ? 'background:radial-gradient(circle,#fb923c 0%,#9a3412 100%);color:#fff7ed;box-shadow:0 0 16px rgba(249,115,22,0.55);' : 'background:radial-gradient(circle,#fde68a 0%,#d97706 100%);color:#1c0b00;box-shadow:0 0 16px rgba(251,191,36,0.65);';
+    }
+
+    function bootWellStyle(tId) {
+      if (state.bootOpen) {
+        return tId === 'obsidian' ? 'background:#f28b82;color:#2b0c09;' : 'background:var(--warn);color:var(--warn-ink);';
+      }
+      if (tId === 'obsidian') return 'background:transparent;border:1px solid rgba(255,255,255,0.22);color:#f5f7f6;';
+      if (tId === 'voltway') return 'background:#13181e;color:#eef2f5;';
+      if (tId === 'ceramic') return 'background:#f1f2ec;color:#111315;';
+      if (tId === 'ember') return 'background:rgba(255,214,180,0.14);border:1px solid rgba(255,218,185,0.25);color:#fff7f0;';
+      return 'background:#ffffff;border:1px solid rgba(15,23,42,0.1);color:#0f172a;';
+    }
+
+    function lockTopRightMarkup(tId) {
+      if (tId === 'obsidian') return `<span class="glide-chev">› › ›</span>`;
+      if (tId === 'voltway') return `<span class="mono-lbl" style="font-size:12px;color:${state.locked ? '#d4ff3f' : '#ff9d2e'};">${state.locked ? 'SECURED' : 'OPEN'}</span>`;
+      return `<span style="font-size:12px;font-weight:800;text-transform:uppercase;opacity:0.8;">${state.locked ? 'Locked' : 'Unlocked'}</span>`;
+    }
+
+    /* Dynamic C10 Stage (Shared geometry, treatment-authentic lighting & reticles) */
+    function renderCarStage(tId, opts = {}) {
+      const { height = '248px', topLeft = '', topRight = '', bottomLeft = '', showSwatches = true, bottomBar = false, extraStyle = '' } = opts;
+      const t = TREATMENTS[tId];
+      const pal = stagePalette(tId);
+      const chg = state.chargerState;
+      const isCharging = chg === 'ac' || chg === 'dc';
+      const isPlugged = chg !== 'unplugged';
+      const pk = PAINT_META[state.paintColor] ? state.paintColor : 'jadeGreen';
+
+      const cableSvg = isPlugged ? `
+        <rect x="374" y="48" width="18" height="38" rx="4" fill="${t.isLight ? '#141517' : '#0f1419'}" stroke="${pal.cable}" stroke-width="1.8"/>
+        <circle cx="383" cy="60" r="3" fill="${tId === 'ceramic' ? '#edf738' : pal.cable}" class="${isCharging ? 'pulse-ring' : ''}"/>
+        <path d="M 383 86 C 386 144, 356 154, 330 132 C 322 124, 318 116, 312 110" fill="none" stroke="${t.isLight ? 'rgba(17,19,21,0.2)' : 'rgba(0,0,0,0.72)'}" stroke-width="${tId === 'obsidian' ? 4.5 : 7}" stroke-linecap="round"/>
+        <path d="M 383 86 C 386 144, 356 154, 330 132 C 322 124, 318 116, 312 110" fill="none" stroke="${pal.cable}" stroke-width="${tId === 'obsidian' ? 2 : (isCharging ? 2.8 : 3.4)}" stroke-opacity="${isCharging ? 0.55 : 0.94}" stroke-linecap="round"/>
+        ${isCharging ? `<path d="M 383 86 C 386 144, 356 154, 330 132 C 322 124, 318 116, 312 110" fill="none" stroke="${pal.pulse}" stroke-width="${tId === 'obsidian' ? 2 : 3}" stroke-linecap="round" class="${chg === 'dc' ? 'flow-dc' : 'flow-ac'}"/>` : ''}
+        <circle cx="310" cy="109" r="16" fill="${pal.cable}" opacity="${isCharging ? 0.28 : 0.16}" class="${isCharging ? 'pulse-ring' : ''}"/>
+        <circle cx="310" cy="109" r="6.5" fill="${t.isLight ? '#fff' : '#081014'}" stroke="${tId === 'ceramic' ? '#141517' : pal.cable}" stroke-width="2.6"/>
+        <circle cx="310" cy="109" r="2.8" fill="${tId === 'ceramic' ? '#edf738' : pal.cable}"/>
+      ` : '';
+
+      const bootSvg = state.bootOpen ? `
+        <path d="M 296 72 Q 326 42 356 50" fill="none" stroke="${pal.warn}" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <circle cx="354" cy="50" r="5.5" fill="${pal.warn}" class="pulse-ring"/>
+        <g transform="translate(244, 14)">
+          <rect x="0" y="0" width="112" height="28" rx="${tId === 'voltway' ? 5 : 14}" fill="${pal.warn}"/>
+          <text x="56" y="18.5" text-anchor="middle" fill="${t.isLight ? '#fff' : '#1b1100'}" font-size="14" font-weight="800">Boot Open</text>
+        </g>
+      ` : '';
+
+      const doorSvg = !state.locked ? `<path d="M 164 134 Q 218 140 272 130" fill="none" stroke="${pal.warn}" stroke-width="3" stroke-opacity="0.88" stroke-linecap="round"/>` : '';
+      const climateSvg = state.climateOn ? `
+        <path d="M 110 74 Q 160 54 214 62" fill="none" stroke="${pal.cable}" stroke-width="2.4" stroke-linecap="round" class="air-line"/>
+        <path d="M 126 88 Q 176 68 230 76" fill="none" stroke="${pal.pulse}" stroke-width="2" stroke-linecap="round" class="air-line" style="animation-delay:0.55s;"/>
+      ` : '';
+
+      // Unique decorative backdrop inside car-stage per treatment
+      const stageBackdrop = tId === 'obsidian'
+        ? `<div class="obsidian-spot"></div>`
+        : '';
+      const reticleSvg = tId === 'voltway' ? `
+        <svg class="volt-reticle" viewBox="0 0 200 200" aria-hidden="true">
+          ${Array.from({ length: 60 }, (_, i) => {
+            const a = (i / 60) * Math.PI * 2;
+            const r1 = i % 5 === 0 ? 84 : 88;
+            const r2 = 94;
+            return `<line x1="${(100 + Math.cos(a) * r1).toFixed(1)}" y1="${(100 + Math.sin(a) * r1).toFixed(1)}" x2="${(100 + Math.cos(a) * r2).toFixed(1)}" y2="${(100 + Math.sin(a) * r2).toFixed(1)}" stroke="${i % 15 === 0 ? '#d4ff3f' : 'rgba(255,255,255,0.18)'}" stroke-width="${i % 5 === 0 ? 1.5 : 0.9}"/>`;
+          }).join('')}
+        </svg>` : '';
+
+      const leftTop = topLeft || `
+        <span class="pill ${state.locked ? '' : 'warn'}">
+          ${state.locked ? ICONS.lock(12) : ICONS.unlock(12)}
+          ${tId === 'voltway' ? (state.locked ? 'SYS:LOCK' : 'SYS:OPEN') : (state.locked ? 'Locked' : 'Unlocked')}
+        </span>`;
+      const rightTop = topRight || `
+        <span class="pill ${state.tboxStale ? 'warn' : ''}">
+          ${state.tboxStale ? ICONS.alert(12) : ICONS.signal(12)}
+          ${tId === 'voltway' ? (state.tboxStale ? 'STALE' : '4G:OK') : (state.tboxStale ? 'Dec 5' : '4G Live')}
+        </span>`;
+      const leftBot = bottomLeft || (isPlugged
+        ? `<span class="pill">${isCharging ? ICONS.bolt(12) : ICONS.plug(12)} ${CHARGER_META[chg].short}</span>`
+        : state.climateOn
+          ? `<span class="pill">${ICONS.fan(12)} Cabin 21°C</span>`
+          : `<span class="pill">${PAINT_META[pk].label}</span>`);
+
+      const swatches = showSwatches ? `
+        <div class="swatches" aria-label="Paint">
+          ${Object.entries(PAINT_META).map(([k, m]) => `
+            <button class="sw ${pk === k ? 'active' : ''}" onclick="setPaint('${k}', event)" title="${m.label}" style="background:${m.swatch};"></button>
+          `).join('')}
+        </div>` : '';
+
+      const rimBar = bottomBar ? `
+        <div style="height:${tId === 'obsidian' ? 3 : 5}px;margin:6px -12px -8px;background:var(--track);position:relative;overflow:hidden;">
+          <div style="width:${state.soc}%;height:100%;background:${tId === 'ember' ? 'linear-gradient(90deg,#9a3412,#f97316,#fde68a)' : 'var(--accent)'};"></div>
+          <div style="position:absolute;left:${state.chargeLimit}%;top:0;bottom:0;width:2.5px;background:${t.isLight ? '#111315' : '#ffffff'};"></div>
+        </div>` : '';
+
+      const darkAttr = t.isLight ? '' : 'data-dark="1"';
+
+      return `
+        <section class="car-stage" style="height:${height};${extraStyle}">
+          ${stageBackdrop}
+          <div class="stage-row">${leftTop}${rightTop}</div>
+          <div class="car-wrap">
+            <div class="car-box">
+              ${reticleSvg}
+              <div class="stage-aura" style="background:${pal.aura};"></div>
+              <div class="stage-ring"></div>
+              <img class="car-img" data-cutout="${pk}" ${darkAttr} src="${carSrc(pk, t.isLight)}" alt="Leapmotor C10" />
+              <svg class="car-svg" viewBox="0 0 400 219">
+                ${climateSvg}
+                ${doorSvg}
+                ${cableSvg}
+                ${bootSvg}
+              </svg>
+            </div>
+          </div>
+          <div class="stage-row">${leftBot}${swatches}</div>
+          ${rimBar}
+        </section>
+      `;
+    }
+
+    function renderBottomNav(tId) {
+      return `
+        <nav class="card bottom-nav" aria-label="Primary Navigation">
+          <button class="nav-btn ${state.page === 'home' ? 'active' : ''}" onclick="setPage('home', event)">${ICONS.home(13)} ${tId === 'voltway' ? 'CAR' : 'Car'}</button>
+          <button class="nav-btn ${state.page === 'trips' ? 'active' : ''}" onclick="setPage('trips', event)">${ICONS.route(13)} ${tId === 'voltway' ? 'LOG' : 'Trips'}</button>
+          <button class="nav-btn ${state.page === 'charges' ? 'active' : ''}" onclick="setPage('charges', event)">${ICONS.bolt(13)} ${tId === 'voltway' ? 'PWR' : 'Charges'}</button>
+        </nav>
+      `;
+    }
+
+    function renderContextualPlugRow() {
+      const chg = state.chargerState;
+      if (chg === 'unplugged') return '';
+      const isCharging = chg === 'ac' || chg === 'dc';
+      return `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button class="btn ctx-chip ${isCharging ? 'accent' : 'dc'}" onclick="toggleChargeRun(event)">
+            ${isCharging ? ICONS.stop(11) : ICONS.play(11)} ${isCharging ? 'Stop' : 'Start'}
+          </button>
+          <button class="btn ctx-chip" onclick="unlockChargerPlug(event)">
+            ${ICONS.plug(12)} Unplug
+          </button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       STACK 01: Hero Stage + Split Silo & Fob
+       ========================================================================= */
+    function renderStack1(tId, uid) {
+      const isCharging = state.chargerState === 'ac' || state.chargerState === 'dc';
+      return `
+        ${renderCarStage(tId, { height: '248px', extraStyle: 'border-bottom:1px solid var(--line);' })}
+        <div style="flex:1;display:grid;grid-template-columns:0.94fr 1.16fr;gap:10px;padding:10px 12px 10px;min-height:0;">
+          <div class="card" style="padding:11px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-height:0;gap:7px;" onclick="setPage('charges', event)">
+            <div>
+              <div style="display:flex;justify-content:space-between;" class="k-lbl">
+                <span>${tId === 'voltway' ? 'SOC' : 'BATTERY'}</span>
+                <span style="display:inline-flex;align-items:center;gap:2px;">LOG ${ICONS.arrowUpRight(11)}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:4px;margin-top:3px;">
+                ${renderSocDisplay(tId, 32, true)}
+                <span style="font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;">${rangeKm()}km</span>
+              </div>
+            </div>
+            ${renderVerticalBatteryGauge(tId, uid, false)}
+            <div style="font-size:12px;color:var(--muted);font-weight:700;text-align:center;white-space:nowrap;">
+              ${isCharging ? CHARGER_META[state.chargerState].remain + ' left' : 'Cap ' + state.chargeLimit + '%'}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="card" style="flex:1;padding:7px;display:flex;flex-direction:column;gap:7px;min-height:0;">
+              <button class="btn lock-card ${state.locked ? 'is-locked' : 'is-unlocked'} ${state.tboxStale ? 'btn-stale' : ''}" style="flex:1.45;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;" onclick="toggleLock(event)">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                  <span class="icon-well" style="${lockWellStyle(tId)}">${state.locked ? ICONS.lock(19) : ICONS.unlock(19)}</span>
+                  ${lockTopRightMarkup(tId)}
+                </div>
+                <div>
+                  <div style="font-size:19px;font-weight:${tId === 'obsidian' ? 400 : 800};letter-spacing:-0.02em;">${tId === 'voltway' ? (state.locked ? 'UNLOCK' : 'LOCK') : (state.locked ? 'Unlock' : 'Lock')}</div>
+                  <div class="${tId === 'voltway' ? 'mono-lbl' : ''}" style="font-size:12px;opacity:0.76;">${state.tboxStale ? 'T-Box offline' : (tId === 'voltway' ? 'CMD::DOORS' : 'Tap doors')}</div>
+                </div>
+              </button>
+              <button class="btn boot-card ${state.bootOpen ? 'is-open' : ''} ${state.tboxStale ? 'btn-stale' : ''}" style="flex:0.85;border-radius:15px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;" onclick="toggleBoot(event)">
+                <div>
+                  <div class="k-lbl">${tId === 'voltway' ? 'ACT::BOOT' : 'TAILGATE'}</div>
+                  <div style="font-size:15px;font-weight:${tId === 'obsidian' ? 500 : 800};">${state.bootOpen ? 'Close Boot' : 'Open Boot'}</div>
+                </div>
+                <span class="icon-well" style="width:36px;height:36px;${bootWellStyle(tId)}">${ICONS.boot(18)}</span>
+              </button>
+            </div>
+            ${renderContextualPlugRow()}
+            <div class="card" style="padding:8px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px;">
+              <div><div style="color:var(--muted);">Cabin</div><strong>${state.climateOn ? '21°C' : '19.5°C'}</strong></div>
+              <div><div style="color:var(--muted);">PSI</div><strong>36</strong></div>
+              <div style="cursor:pointer;border-radius:8px;${rucInfo().isLow ? 'color:var(--warn);' : ''}" onclick="setPage('ruc', event)" title="Open NZTA RUC tracker"><div style="color:${rucInfo().isLow ? 'var(--warn)' : 'var(--muted)'};font-weight:${rucInfo().isLow ? 800 : 400};">${rucInfo().isLow ? 'RUC!' : 'Odo'}</div><strong>${rucInfo().isLow ? rucInfo().rem + 'km' : '4,812'}</strong></div>
+            </div>
+          </div>
+        </div>
+        ${renderBottomNav(tId)}
+      `;
+    }
+
+    /* =========================================================================
+       STACK 02: Full-Height Left Spine Silo (35% Spine + 65% 3-Tier Right)
+       ========================================================================= */
+    function renderStack2(tId, uid) {
+      const isCharging = state.chargerState === 'ac' || state.chargerState === 'dc';
+      const isPlugged = state.chargerState !== 'unplugged';
+      return `
+        <div style="flex:1;display:grid;grid-template-columns:0.9fr 1.6fr;gap:10px;padding:8px 12px 16px;min-height:0;">
+          <div class="card" style="padding:11px 9px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-height:0;gap:10px;" onclick="setPage('charges', event)">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;" class="k-lbl">
+                <span>SOC</span>${ICONS.arrowUpRight(12)}
+              </div>
+              <div style="margin-top:4px;">${renderSocDisplay(tId, 30, true)}</div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;margin-top:2px;">${rangeKm()} km</div>
+            </div>
+            ${renderVerticalBatteryGauge(tId, uid, true)}
+            <div style="text-align:center;font-size:12px;font-weight:700;">
+              <div style="color:${isCharging ? 'var(--accent)' : 'var(--text)'};white-space:nowrap;">${isCharging ? CHARGER_META[state.chargerState].kw + ' kW' : '400V LFP'}</div>
+              <div style="color:var(--muted);white-space:nowrap;margin-top:2px;">Charge Log</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="card" style="overflow:hidden;flex:1.25;display:flex;flex-direction:column;min-height:0;">
+              ${renderCarStage(tId, {
+                height: '100%',
+                showSwatches: false,
+                topLeft: `<span class="pill ${state.tboxStale ? 'warn' : ''}">${state.tboxStale ? ICONS.alert(12) : ICONS.signal(12)} ${state.tboxStale ? 'Dec 5' : '4G Live'}</span>`,
+                topRight: `<button class="pill click" onclick="setPage('charges', event)">${CHARGER_META[state.chargerState].short}</button>`,
+                bottomLeft: `<span class="pill">${state.climateOn ? '21.0°C' : '19.5°C'} · 36 PSI</span>`,
+                extraStyle: 'padding:8px 10px;'
+              })}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+                <button class="btn lock-card ${state.locked ? 'is-locked' : 'is-unlocked'} ${state.tboxStale ? 'btn-stale' : ''}" style="height:108px;border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;" onclick="toggleLock(event)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                    <span class="icon-well" style="width:36px;height:36px;${lockWellStyle(tId)}">${state.locked ? ICONS.lock(17) : ICONS.unlock(17)}</span>
+                    ${tId === 'obsidian' ? `<span class="glide-chev">› ›</span>` : ''}
+                  </div>
+                  <div>
+                    <div style="font-size:17px;font-weight:${tId === 'obsidian' ? 400 : 800};">${state.locked ? 'Unlock' : 'Lock'}</div>
+                    <div style="font-size:12px;opacity:0.75;">${state.locked ? 'Locked' : 'Unlocked'}</div>
+                  </div>
+                </button>
+                <button class="btn boot-card ${state.bootOpen ? 'is-open' : ''} ${state.tboxStale ? 'btn-stale' : ''}" style="height:108px;border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;" onclick="toggleBoot(event)">
+                  <span class="icon-well" style="width:36px;height:36px;${bootWellStyle(tId)}">${ICONS.boot(17)}</span>
+                  <div>
+                    <div style="font-size:15px;font-weight:${tId === 'obsidian' ? 500 : 800};">${state.bootOpen ? 'Close' : 'Boot'}</div>
+                    <div style="font-size:12px;color:var(--muted);">Tailgate</div>
+                  </div>
+                </button>
+              </div>
+              ${isPlugged ? renderContextualPlugRow() : ''}
+            </div>
+
+            <div class="card" style="padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px;" onclick="setPage('trips', event)">
+              <div style="display:flex;justify-content:space-between;" class="k-lbl">
+                <span style="display:inline-flex;align-items:center;gap:4px;">${ICONS.route(12)} LAST TRIP</span>
+                <span>All ${ICONS.arrowUpRight(11)}</span>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:800;">Lower Hutt → CBD</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">18.4 km · 14.7 kWh/100km</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--line);">
+                <span onclick="setPage('ruc', event)" style="cursor:pointer;color:${rucInfo().isLow ? 'var(--warn)' : 'var(--muted)'};font-weight:${rucInfo().isLow ? 800 : 600};">${rucInfo().isLow ? 'RUC ' + rucInfo().rem + 'km →' : 'Odo 4,812 km'}</span>
+                <span onclick="setPage('charges', event)" style="color:${tId === 'ceramic' ? '#111315' : 'var(--accent)'};font-weight:700;">Charges →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       STACK 03: Right-Thumb Tower + Mid Security Bar
+       ========================================================================= */
+    function renderStack3(tId, uid) {
+      const isCharging = state.chargerState === 'ac' || state.chargerState === 'dc';
+      return `
+        ${renderCarStage(tId, {
+          height: '246px',
+          bottomBar: true,
+          topRight: `<div style="display:flex;gap:5px;align-items:center;">${renderRucPill(tId)}<span class="pill ${state.tboxStale ? 'warn' : ''}">${state.tboxStale ? ICONS.alert(12) : ICONS.signal(12)} ${state.tboxStale ? 'Dec 5' : '4G'}</span></div>`,
+          extraStyle: 'border-bottom:1px solid var(--line);'
+        })}
+
+        <div style="display:grid;grid-template-columns:1.85fr 1fr;gap:8px;padding:10px 12px 0;">
+          <button class="btn lock-card ${state.locked ? 'is-locked' : 'is-unlocked'} ${state.tboxStale ? 'btn-stale' : ''}" style="height:74px;border-radius:999px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;" onclick="toggleLock(event)">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="icon-well" style="width:38px;height:38px;${lockWellStyle(tId)}">${state.locked ? ICONS.lock(18) : ICONS.unlock(18)}</span>
+              <div>
+                <div style="font-size:16px;font-weight:${tId === 'obsidian' ? 400 : 800};">${state.locked ? 'Unlock' : 'Lock'}</div>
+                <div style="font-size:12px;opacity:0.76;">${state.locked ? 'Locked' : 'Unlocked'}</div>
+              </div>
+            </div>
+            ${lockTopRightMarkup(tId)}
+          </button>
+          <button class="btn boot-card ${state.bootOpen ? 'is-open' : ''} ${state.tboxStale ? 'btn-stale' : ''}" style="height:74px;border-radius:999px;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;" onclick="toggleBoot(event)">
+            ${ICONS.boot(19)}
+            <span style="font-size:12px;font-weight:800;">${state.bootOpen ? 'Close' : 'Boot'}</span>
+          </button>
+        </div>
+
+        <div style="flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:10px;padding:10px 12px 10px;min-height:0;">
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+            <div class="card" style="padding:12px;cursor:pointer;flex:1;display:flex;flex-direction:column;justify-content:space-between;" onclick="setPage('trips', event)">
+              <div style="display:flex;justify-content:space-between;" class="k-lbl">
+                <span>MY TRIPS</span>${ICONS.arrowUpRight(12)}
+              </div>
+              <div>
+                <div style="font-size:20px;font-weight:${tId === 'obsidian' ? 300 : 800};letter-spacing:-0.02em;">18.4 km</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Lower Hutt → CBD</div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:5px;height:28px;">
+                <div style="flex:1;height:42%;background:var(--track);border-radius:4px;"></div>
+                <div style="flex:1;height:34%;background:var(--track);border-radius:4px;"></div>
+                <div style="flex:1;height:100%;background:${tId === 'ceramic' ? '#141517' : 'var(--accent)'};border-radius:4px;"></div>
+                <div style="flex:1;height:58%;background:var(--track);border-radius:4px;"></div>
+              </div>
+            </div>
+            <div class="card" style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--muted);">Cabin</span><strong>${state.climateOn ? '21.0°C' : '19.5°C'}</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--muted);">Tyres</span><strong>36 PSI OK</strong></div>
+              ${renderContextualPlugRow()}
+            </div>
+          </div>
+
+          <div class="card" style="padding:12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-height:0;" onclick="setPage('charges', event)">
+            <div style="display:flex;justify-content:space-between;" class="k-lbl">
+              <span>${tId === 'voltway' ? 'PACK' : 'CHARGE'}</span>${ICONS.arrowUpRight(11)}
+            </div>
+            ${renderCompactTowerGauge(tId, uid)}
+            <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px;">
+              <button class="btn cap-btn ${state.chargeLimit === 100 ? 'active-100' : ''}" style="padding:10px 6px;" onclick="setChargeLimit(100, event)">100% Trip</button>
+              <button class="btn cap-btn ${state.chargeLimit === 90 ? 'active-90' : ''}" style="padding:10px 6px;" onclick="setChargeLimit(90, event)">90% Daily</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);text-align:center;font-weight:700;white-space:nowrap;">
+              ${isCharging ? CHARGER_META[state.chargerState].short : 'Cap ' + state.chargeLimit + '%'}
+            </div>
+          </div>
+        </div>
+        ${renderBottomNav(tId)}
+      `;
+    }
+
+    /* =========================================================================
+       STACK 04: Top Charge Strip + Biggest Car Stage + Twin Action Towers
+       ========================================================================= */
+    function renderStack4(tId) {
+      const isCharging = state.chargerState === 'ac' || state.chargerState === 'dc';
+      return `
+        <div style="padding:10px 14px 10px;border-bottom:1px solid var(--line);background:var(--surface);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="cursor:pointer;min-width:0;" onclick="setPage('charges', event)">
+              <div style="display:flex;align-items:baseline;gap:6px;">
+                ${renderSocDisplay(tId, 34, true)}
+                <span style="font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;">${rangeKm()} km</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;display:inline-flex;align-items:center;gap:3px;">
+                ${isCharging ? CHARGER_META[state.chargerState].short : 'Charge Log'} ${ICONS.arrowUpRight(11)}
+              </div>
+            </div>
+            <div style="display:flex;background:var(--track);border:1px solid var(--line);padding:3px;border-radius:${tId === 'voltway' ? 8 : 999}px;gap:3px;flex-shrink:0;">
+              <button class="btn cap-btn ${state.chargeLimit === 90 ? 'active-90' : ''}" style="border:none;padding:7px 10px;" onclick="setChargeLimit(90, event)">90%</button>
+              <button class="btn cap-btn ${state.chargeLimit === 100 ? 'active-100' : ''}" style="border:none;padding:7px 10px;" onclick="setChargeLimit(100, event)">100%</button>
+            </div>
+          </div>
+          ${renderHorizontalBatteryBar(tId)}
+        </div>
+
+        ${renderCarStage(tId, {
+          height: '296px',
+          topRight: `<div style="display:flex;gap:5px;align-items:center;">${renderRucPill(tId)}<span class="pill ${state.tboxStale ? 'warn' : ''}">${state.tboxStale ? ICONS.alert(12) : ICONS.signal(12)} ${state.tboxStale ? 'Dec 5' : '4G'}</span></div>`,
+          extraStyle: 'border-bottom:1px solid var(--line);'
+        })}
+
+        <div style="flex:1;display:grid;grid-template-columns:1.18fr 0.96fr;gap:10px;padding:12px 12px 18px;min-height:0;">
+          <div class="card" style="padding:7px;display:flex;flex-direction:column;gap:7px;min-height:0;">
+            <button class="btn lock-card ${state.locked ? 'is-locked' : 'is-unlocked'} ${state.tboxStale ? 'btn-stale' : ''}" style="flex:1.4;border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;" onclick="toggleLock(event)">
+              <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                <span class="icon-well" style="width:38px;height:38px;${lockWellStyle(tId)}">${state.locked ? ICONS.lock(18) : ICONS.unlock(18)}</span>
+                ${lockTopRightMarkup(tId)}
+              </div>
+              <div>
+                <div style="font-size:19px;font-weight:${tId === 'obsidian' ? 400 : 800};">${state.locked ? 'Unlock' : 'Lock'}</div>
+                <div style="font-size:12px;opacity:0.75;">Primary Fob</div>
+              </div>
+            </button>
+            <button class="btn boot-card ${state.bootOpen ? 'is-open' : ''} ${state.tboxStale ? 'btn-stale' : ''}" style="flex:0.8;border-radius:15px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;" onclick="toggleBoot(event)">
+              <span style="font-size:15px;font-weight:800;">${state.bootOpen ? 'Close Boot' : 'Open Boot'}</span>
+              ${ICONS.boot(19)}
+            </button>
+            ${renderContextualPlugRow()}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
+            <div class="card" style="flex:1;padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;" onclick="setPage('trips', event)">
+              <div style="display:flex;justify-content:space-between;" class="k-lbl">
+                <span>TRIPS</span>${ICONS.arrowUpRight(12)}
+              </div>
+              <div>
+                <div style="font-size:20px;font-weight:${tId === 'obsidian' ? 300 : 800};">18.4 km</div>
+                <div style="font-size:12px;color:var(--muted);">Hutt → CBD</div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:4px;height:24px;">
+                <div style="flex:1;height:40%;background:var(--track);border-radius:3px;"></div>
+                <div style="flex:1;height:100%;background:${tId === 'ceramic' ? '#141517' : 'var(--accent)'};border-radius:3px;"></div>
+                <div style="flex:1;height:60%;background:var(--track);border-radius:3px;"></div>
+                <div style="flex:1;height:48%;background:var(--track);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div class="card" style="flex:0.9;padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;" onclick="setPage('charges', event)">
+              <div style="display:flex;justify-content:space-between;" class="k-lbl">
+                <span>CHARGES</span>${ICONS.arrowUpRight(12)}
+              </div>
+              <div>
+                <div style="font-size:18px;font-weight:${tId === 'obsidian' ? 300 : 800};">+46.1 kWh</div>
+                <div style="font-size:12px;color:var(--muted);">Home AC · $6.92</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       STACK 05: Layered 3-Layer Deck Over Full-Bleed C10 Stage
+       ========================================================================= */
+    function renderStack5(tId) {
+      const chg = state.chargerState;
+      const isCharging = chg === 'ac' || chg === 'dc';
+      const isPlugged = chg !== 'unplugged';
+      return `
+        ${renderCarStage(tId, {
+          height: '372px',
+          topLeft: `<button class="pill click" onclick="setPage('charges', event)" style="padding:5px 11px;">
+            ${ICONS.bolt(12)} <strong>${state.soc}%</strong> · ${rangeKm()} km ${ICONS.arrowUpRight(11)}
+          </button>`,
+          topRight: `<div style="display:flex;gap:5px;align-items:center;">${renderRucPill(tId)}<span class="pill ${state.tboxStale ? 'warn' : ''}">${state.tboxStale ? ICONS.alert(12) : ICONS.signal(12)} ${state.tboxStale ? 'Dec 5' : '4G'}</span></div>`,
+          extraStyle: 'padding-bottom:32px;'
+        })}
+
+        <div class="card" style="flex:1;margin-top:-22px;z-index:18;border-bottom:none;border-left:none;border-right:none;border-radius:28px 28px 0 0;box-shadow:var(--deck-shadow);padding:12px 14px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div style="display:grid;grid-template-columns:1.18fr 1fr;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--track);border:1px solid var(--line);padding:4px;border-radius:${tId === 'voltway' ? 8 : 999}px;">
+              <button class="btn cap-btn ${state.chargeLimit === 90 ? 'active-90' : ''}" style="border:none;" onclick="setChargeLimit(90, event)">90%</button>
+              <button class="btn cap-btn ${state.chargeLimit === 100 ? 'active-100' : ''}" style="border:none;" onclick="setChargeLimit(100, event)">100%</button>
+            </div>
+            ${isPlugged ? `
+              <button class="btn ctx-chip ${isCharging ? 'accent' : 'dc'}" style="border-radius:${tId === 'voltway' ? 8 : 999}px;" onclick="toggleChargeRun(event)">
+                ${isCharging ? ICONS.stop(11) : ICONS.play(11)} ${isCharging ? 'Stop ' + CHARGER_META[chg].kw + 'kW' : 'Start Charge'}
+              </button>
+            ` : `
+              <button class="btn ctx-chip" style="border-radius:${tId === 'voltway' ? 8 : 999}px;" onclick="setPage('charges', event)">
+                ${ICONS.bolt(12)} Charge Log ${ICONS.arrowUpRight(11)}
+              </button>
+            `}
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.9fr 1fr;gap:9px;flex:1;">
+            <button class="btn lock-card ${state.locked ? 'is-locked' : 'is-unlocked'} ${state.tboxStale ? 'btn-stale' : ''}" style="border-radius:22px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;" onclick="toggleLock(event)">
+              <div>
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;opacity:0.78;">${state.locked ? 'Secured' : 'Unlocked'}</div>
+                <div style="font-size:21px;font-weight:${tId === 'obsidian' ? 300 : 800};margin-top:2px;">${state.locked ? 'Unlock' : 'Lock'}</div>
+                <div style="font-size:12px;opacity:0.72;margin-top:2px;">${isPlugged ? 'Tap to toggle doors' : (state.tboxStale ? 'T-Box offline' : 'Primary action')}</div>
+              </div>
+              <span class="icon-well" style="width:46px;height:46px;${lockWellStyle(tId)}">${state.locked ? ICONS.lock(21) : ICONS.unlock(21)}</span>
+            </button>
+            <button class="btn boot-card ${state.bootOpen ? 'is-open' : ''} ${state.tboxStale ? 'btn-stale' : ''}" style="border-radius:22px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;" onclick="toggleBoot(event)">
+              ${ICONS.boot(22)}
+              <span style="font-size:13px;font-weight:800;">${state.bootOpen ? 'Close Boot' : 'Open Boot'}</span>
+            </button>
+          </div>
+
+          ${isPlugged ? `
+            <button class="btn ctx-chip" style="width:100%;border-radius:${tId === 'voltway' ? 8 : 999}px;" onclick="unlockChargerPlug(event)">
+              ${ICONS.plug(12)} Unlock Type-2 Charge Plug
+            </button>
+          ` : ''}
+
+          <div class="card" style="background:var(--surface-2);border-radius:${tId === 'voltway' ? 10 : 18}px;padding:10px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="setPage('trips', event)">
+            <div>
+              <div class="k-lbl">LAST TRIP · LOCAL POLLER</div>
+              <div style="font-size:13.5px;font-weight:800;margin-top:1px;">Lower Hutt → Wellington CBD</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;">
+              <strong style="font-size:13px;color:${tId === 'ceramic' ? '#111315' : 'var(--accent)'};">18.4 km</strong>
+              ${ICONS.chevUp(14)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChargesPage(tId) {
+      return `
+        <div class="subpage">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="k-lbl">BATTERY % HISTORY</div>
+              <div style="font-size:21px;font-weight:${tId === 'obsidian' ? 300 : 800};letter-spacing:-0.02em;">Charge Log</div>
+            </div>
+            <button class="pill click" onclick="setPage('home', event)">${ICONS.close(13)} Close</button>
+          </div>
+          <div class="card sub-row" style="font-size:12px;line-height:1.45;border-color:var(--warn);">
+            <strong>Data source honesty:</strong> Cloud <code>get_charging_daily_detail</code> returned <code>信息校验失败</code> for <code>GMT+12/+13</code> — testing <code>GMT+00:00</code> next. Local poller stores sessions &amp; NZD tariff estimates in SQLite.
+          </div>
+          <div class="card sub-row">
+            <div class="k-lbl">OCTOBER TOTAL (EST.)</div>
+            <div style="font-size:23px;font-weight:${tId === 'obsidian' ? 300 : 800};margin-top:2px;">167.6 kWh <span style="font-size:13px;color:var(--muted);">$53.23 NZD</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;">
+              <button class="btn cap-btn ${state.chargeLimit === 90 ? 'active-90' : ''}" onclick="setChargeLimit(90, event)">90% Daily</button>
+              <button class="btn cap-btn ${state.chargeLimit === 100 ? 'active-100' : ''}" onclick="setChargeLimit(100, event)">100% Trip</button>
+            </div>
+          </div>
+          ${CHARGES_DATA.map(c => `
+            <div class="card sub-row">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
+                <span>${c.location}</span><span>+${c.kwh} kWh</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;">
+                <span>${c.date}</span><strong>${c.socSpan}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--line);">
+                <span>Peak ${c.peakKw} kW · ${c.cap}</span><strong style="color:var(--text);">${c.cost}</strong>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderBottomNav(tId)}
+      `;
+    }
+
+    function renderTripsPage(tId) {
+      return `
+        <div class="subpage">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="k-lbl">LOCAL POLLER + CLOUD DAILY</div>
+              <div style="font-size:21px;font-weight:${tId === 'obsidian' ? 300 : 800};letter-spacing:-0.02em;">My Trips</div>
+            </div>
+            <button class="pill click" onclick="setPage('home', event)">${ICONS.close(13)} Close</button>
+          </div>
+          <div class="card sub-row" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;">
+            <div><div class="k-lbl">7-DAY KM</div><div style="font-size:17px;font-weight:800;">124.9</div></div>
+            <div><div class="k-lbl">AVG EFF</div><div style="font-size:17px;font-weight:800;">15.1</div></div>
+            <div><div class="k-lbl">SOURCE</div><div style="font-size:13px;font-weight:800;margin-top:3px;">SQLite</div></div>
+          </div>
+          ${TRIPS_DATA.map(t => `
+            <div class="card sub-row">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;">
+                <span>${t.route}</span><span>${t.distanceKm} km</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;">
+                <span>${t.date}</span><strong>${t.socDelta}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--line);">
+                <span>${t.eff} kWh/100km · ${t.used} kWh</span><span>${t.source}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderBottomNav(tId)}
+      `;
+    }
+
+    function renderRucPage(tId) {
+      const r = rucInfo();
+      const purchases = Array.isArray(state.rucPurchases) ? state.rucPurchases : [];
+      const barCol = r.isLow ? 'var(--warn)' : (tId === 'ceramic' ? '#141517' : 'var(--accent)');
+      return `
+        <div class="subpage">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="k-lbl">NZTA · EV ROAD USER CHARGES</div>
+              <div style="font-size:21px;font-weight:${tId === 'obsidian' ? 300 : 800};letter-spacing:-0.02em;">RUC Tracker</div>
+            </div>
+            <button class="pill click" onclick="setPage('home', event)">${ICONS.close(13)} Close</button>
+          </div>
+          <div class="card sub-row" style="border-color:${r.isLow ? 'var(--warn)' : 'var(--line)'};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="k-lbl" style="color:${r.isLow ? 'var(--warn)' : 'var(--muted)'};">${r.level === 'overdue' ? 'RUC OVERDUE' : r.isLow ? 'LOW BALANCE ALERT' : 'COVERED'}</span>
+              <span class="pill ${r.isLow ? 'warn' : ''}">${r.isLow ? ICONS.alert(11) : ''} ${r.rem.toLocaleString()} km left</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:8px;">
+              <div><div class="k-lbl">ODOMETER</div><div style="font-size:24px;font-weight:${tId === 'obsidian' ? 300 : 800};">${r.odo.toLocaleString()} km</div></div>
+              <div style="text-align:right;"><div class="k-lbl">LICENSED TO</div><div style="font-size:20px;font-weight:${tId === 'obsidian' ? 300 : 800};">${r.lim.toLocaleString()} km</div></div>
+            </div>
+            <div style="margin-top:10px;height:10px;border-radius:999px;background:var(--track);position:relative;overflow:hidden;">
+              <div style="width:${r.pct.toFixed(1)}%;height:100%;background:${barCol};border-radius:999px;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;">
+              <span>Alert threshold: ${state.rucWarnKm} km</span>
+              <span>${r.rem > 0 ? '~' + r.days + ' days left' : 'Top up now'}</span>
+            </div>
+          </div>
+          <div class="card sub-row">
+            <div class="k-lbl" style="margin-bottom:8px;">LOG TOP-UP ($76/1,000 km + $12.44 FEE)</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button class="btn cap-btn" onclick="buyRucBlock(1, event)">+1,000<br/><span style="font-weight:600;opacity:0.8;">$88.44</span></button>
+              <button class="btn cap-btn active-90" onclick="buyRucBlock(5, event)">+5,000<br/><span style="font-weight:600;opacity:0.9;">$392.44</span></button>
+              <button class="btn cap-btn" onclick="buyRucBlock(10, event)">+10,000<br/><span style="font-weight:600;opacity:0.8;">$772.44</span></button>
+            </div>
+            <a href="https://transact.nzta.govt.nz/transactions/RoadUserCharges/entry" target="_blank" rel="noopener" class="btn ctx-chip accent" style="width:100%;margin-top:9px;text-decoration:none;padding:9px 10px;">
+              Buy RUC on NZTA Portal ${ICONS.arrowUpRight(12)}
+            </a>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4;">
+              NZTA has no free public consumer API — paste confirmation emails into <code>/api/v1/ruc/import-receipt</code> or tap a block above after buying.
+            </div>
+          </div>
+          ${purchases.slice(0, 3).map(p => `
+            <div class="card sub-row">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+                <span>+${p.units},000 km Licence</span><span>$${Number(p.total).toFixed(2)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;">
+                <span>${p.span}</span><span>${p.licence}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">${p.date}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderBottomNav(tId)}
+      `;
+    }
+
+    function renderPhone(n, tId) {
+      const uid = `s${n}-${tId}`;
+      const chg = state.chargerState;
+      const tr = TREATMENTS[tId];
+      const dotCol = state.tboxStale ? '#f59e0b' : (tId === 'cryo' ? '#38bdf8' : tId === 'obsidian' ? '#c5f58e' : tId === 'voltway' ? (chg === 'dc' ? '#38bdf8' : '#d4ff3f') : tId === 'ceramic' ? '#edf738' : '#fb923c');
+      const diText = state.tboxStale ? `${state.soc}% STALE` : (chg === 'dc' ? `${state.soc}% DC` : chg === 'ac' ? `${state.soc}% AC` : `C10 · ${state.soc}%`);
+
+      let inner = '';
+      if (state.page === 'charges') inner = renderChargesPage(tId);
+      else if (state.page === 'trips') inner = renderTripsPage(tId);
+      else if (state.page === 'ruc') inner = renderRucPage(tId);
+      else if (n === 1) inner = renderStack1(tId, uid);
+      else if (n === 2) inner = renderStack2(tId, uid);
+      else if (n === 3) inner = renderStack3(tId, uid);
+      else if (n === 4) inner = renderStack4(tId, uid);
+      else inner = renderStack5(tId, uid);
+
+      return `
+        <div class="iphone-shell">
+          <div class="iphone-screen t-${tId}" data-stack="${n}" data-treatment="${tId}">
+            <div class="ios-statusbar">
+              <span>23:20</span>
+              <div class="dynamic-island">
+                <span class="di-dot" style="background:${dotCol};"></span>
+                <span>${diText}</span>
+              </div>
+              <span>5G 96%</span>
+            </div>
+            ${inner}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`ctab-${i}`).classList.toggle('active', state.stack === i && state.viewMode !== 'compare-layouts');
+      }
+      document.getElementById('ctab-layouts').classList.toggle('active', state.viewMode === 'compare-layouts');
+
+      TREATMENT_ORDER.forEach(id => {
+        document.getElementById(`ttab-${id}`).classList.toggle('t-active', state.treatment === id && state.viewMode !== 'compare-treatments');
+      });
+      document.getElementById('ttab-all').classList.toggle('t-active', state.viewMode === 'compare-treatments');
+
+      ['unplugged', 'plugged', 'ac', 'dc'].forEach(m => {
+        document.getElementById(`sim-${m}`).classList.toggle('active', state.chargerState === m);
+      });
+      document.getElementById('sim-lock').classList.toggle('active', !state.locked);
+      document.getElementById('sim-boot').classList.toggle('active', state.bootOpen);
+      document.getElementById('sim-climate').classList.toggle('active', state.climateOn);
+      document.getElementById('sim-stale').classList.toggle('active', state.tboxStale);
+      document.getElementById('sim-ruc').classList.toggle('active', rucInfo().isLow);
+      document.getElementById('sim-ruc').textContent = rucInfo().isLow ? `RUC Low (${rucInfo().rem} km)` : `RUC OK (${rucInfo().rem} km)`;
+
+      const ws = document.getElementById('workspace');
+      const spec = STACK_SPECS[state.stack];
+      const tr = TREATMENTS[state.treatment];
+
+      if (state.viewMode === 'compare-treatments') {
+        ws.className = 'workspace grid-mode';
+        ws.innerHTML = `
+          <div class="grid-banner">
+            <div>
+              <strong>Showing all 5 Dribbble Visual Design Treatments on ${spec.name}</strong><br/>
+              <span>Click any <strong>Stack 01–05</strong> tab above to apply these exact five visual craft systems to that layout.</span>
+            </div>
+            <button class="sim-pill" onclick="setViewMode('compare-layouts')">Compare 5 Stacks in ${tr.short} →</button>
+          </div>
+          <div class="all-grid">
+            ${TREATMENT_ORDER.map(id => {
+              const meta = TREATMENTS[id];
+              return `
+                <div class="phone-card-wrap">
+                  <div class="phone-card-head">
+                    <div class="t-meta">
+                      <strong>${meta.code} · ${meta.name}</strong>
+                      <small>${meta.reference}</small>
+                    </div>
+                    <button class="sim-pill" onclick="focusPair(${state.stack}, '${id}')">Inspect →</button>
+                  </div>
+                  ${renderPhone(state.stack, id)}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.viewMode === 'compare-layouts') {
+        ws.className = 'workspace grid-mode';
+        ws.innerHTML = `
+          <div class="grid-banner">
+            <div>
+              <strong>Showing all 5 Stack Layouts in ${tr.code} · ${tr.name}</strong><br/>
+              <span>Click any <strong>T1–T5</strong> tab above to inspect all five Stack geometries dressed in that visual system.</span>
+            </div>
+            <button class="sim-pill" onclick="setViewMode('compare-treatments')">Compare All 5 Treatments →</button>
+          </div>
+          <div class="all-grid">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <div class="phone-card-wrap">
+                <div class="phone-card-head">
+                  <div class="t-meta">
+                    <strong>${STACK_SPECS[n].name}</strong>
+                    <small>${STACK_SPECS[n].tag}</small>
+                  </div>
+                  <button class="sim-pill" onclick="focusPair(${n}, '${state.treatment}')">Inspect →</button>
+                </div>
+                ${renderPhone(n, state.treatment)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      ws.className = 'workspace';
+      ws.innerHTML = `
+        ${renderPhone(state.stack, state.treatment)}
+        <aside class="info-panel">
+          <section class="panel-card">
+            <h2>
+              <span>${tr.code} · ${tr.name}</span>
+              <span class="studio-badge">${tr.tag}</span>
+            </h2>
+            <p><strong>Dribbble Reference:</strong> ${tr.reference}</p>
+            <p>${tr.summary}</p>
+            <div class="spec-grid">
+              ${tr.elements.map(([t, d]) => `
+                <div class="spec-item"><span class="spec-tag info">${t}</span><div>${d}</div></div>
+              `).join('')}
+              <div class="spec-item"><span class="spec-tag">Elevation</span><div>${tr.elevation}</div></div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>
+              <span>${spec.name}</span>
+              <span class="studio-badge">${spec.tag}</span>
+            </h2>
+            <p>${spec.summary}</p>
+            <div class="spec-grid">
+              ${spec.anatomy.map(([t, d]) => `
+                <div class="spec-item"><span class="spec-tag">${t}</span><div>${d}</div></div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>
+              <span>Real Probe &amp; API Capability Matrix</span>
+              <span style="font-size:12px;color:#94a3b8;font-weight:700;">Verified Tonight</span>
+            </h2>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-tag">Confirmed API</span>
+                <div><code>lock_vehicle</code>, <code>unlock_vehicle</code>, <code>open/close_trunk</code>, <code>set_charge_limit(90|100)</code>, <code>start/stop_charging</code>, <code>unlock_charger</code> (cmd 192), <code>ac_on/off</code>, plus live <code>precise_soc</code>, <code>expected_mileage</code>, <code>interior_temp</code>, <code>tires</code>, <code>total_mileage</code>, and NZ-safe GPS (<code>HemisphereGuard</code>). All writes require 4G T-Box + 4-digit PIN.</div>
+              </div>
+              <div class="spec-item">
+                <span class="spec-tag info">Local Poller</span>
+                <div>Leapmotor's cloud only returns daily mileage totals (and <code>get_charging_daily_detail</code> returned <code>信息校验失败</code> for <code>GMT+12/+13</code> — testing <code>GMT+00:00</code> next). Per-trip routes, SoC deltas, and NZD costs are built by our self-hosted SQLite poller (<code>leapmotor-mate</code> pattern).</div>
+              </div>
+              <div class="spec-item">
+                <span class="spec-tag warn">Blocked / Offline</span>
+                <div>The car's Wi-Fi address exposed only ports <code>10028</code> (silent binary) and <code>45161</code> (<code>{"type":"Tier1","version":"1.0"}</code>) — no Wi-Fi control API. T-Box telemetry frozen since <strong>2026-12-05 11:17 NZDT</strong> pending <code>RF05</code> fuse reset.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>
+              <span>Live leapmotor-api Dispatch Log</span>
+              <span style="font-size:12px;color:#6ee7b7;font-weight:700;">mTLS + PIN</span>
+            </h2>
+            <div class="api-console">
+              ${state.apiLogs.map(item => `
+                <div><span style="color:#64748b;">[${item.time}]</span> <strong style="color:${item.method === 'WARN' ? '#fbbf24' : '#6ee7b7'};">${item.method}</strong> ${item.call}</div>
+              `).join('')}
+            </div>
+          </section>
+        </aside>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
