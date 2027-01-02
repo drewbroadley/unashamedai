@@ -12,7 +12,8 @@
 // No npm dependencies — plain Node 18+ (uses global fetch for OSV date lookups).
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -79,9 +80,9 @@ async function publishDate(ids, fallbackISO) {
 }
 
 // ---- run an audit tool, tolerate "vulns found" non-zero exit -------------------
-function runJSON(cmd, args) {
+function runJSON(cmd, args, cwd) {
   try {
-    return execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   } catch (e) {
     // audit tools exit non-zero when they find vulns; stdout still holds the JSON.
     if (e.stdout) return e.stdout.toString();
@@ -90,59 +91,68 @@ function runJSON(cmd, args) {
 }
 
 // ---- collect findings from each ecosystem --------------------------------------
+// Every committed lockfile counts, wherever the project lives in the repo.
+function projectsWith(lockfile) {
+  const files = execFileSync('git', ['ls-files', '-z', '--', lockfile, `**/${lockfile}`], { cwd: ROOT, encoding: 'utf8' });
+  return files.split('\0').filter(Boolean).map((f) => dirname(f));
+}
+
+const toolFailure = (ecosystem, project, e) => {
+  warn(`${ecosystem} audit could not run in ${project} (${e.message}). Treating as a failure.`);
+  return { ecosystem, project, ids: [`${ecosystem}-audit-error`], pkg: '(tool)', severity: 'unknown', title: 'audit failed to run', date: null };
+};
+
 async function auditPnpm() {
-  if (!existsSync(join(ROOT, 'package.json')) && !existsSync(join(ROOT, 'pnpm-lock.yaml'))) {
-    log('• pnpm: no package.json / pnpm-lock.yaml — skipping.');
-    return [];
-  }
-  log('• pnpm audit …');
-  let parsed;
-  try {
-    parsed = JSON.parse(runJSON('pnpm', ['audit', '--json']));
-  } catch (e) {
-    warn(`pnpm audit could not run (${e.message}). Treating as a failure.`);
-    return [{ ecosystem: 'pnpm', ids: ['pnpm-audit-error'], pkg: '(tool)', severity: 'unknown', title: 'pnpm audit failed to run', date: null }];
-  }
-  const advisories = parsed.advisories || {};
-  return Object.values(advisories).map((a) => ({
-    ecosystem: 'pnpm',
-    ids: [a.github_advisory_id, ...(a.cves || []), String(a.id)].filter(Boolean),
-    pkg: a.module_name,
-    severity: a.severity,
-    title: a.title,
-    date: a.created || null,
-  }));
+  const projects = projectsWith('pnpm-lock.yaml');
+  if (projects.length === 0) log('• pnpm: no pnpm-lock.yaml — skipping.');
+  return projects.flatMap((project) => {
+    log(`• pnpm audit: ${project}`);
+    try {
+      const parsed = JSON.parse(runJSON('pnpm', ['audit', '--json'], join(ROOT, project)));
+      if (!parsed.advisories) throw new Error(parsed.error?.message ?? 'no advisories in the reply');
+      return Object.values(parsed.advisories).map((a) => ({
+        ecosystem: 'pnpm',
+        project,
+        ids: [a.github_advisory_id, ...(a.cves || []), String(a.id)].filter(Boolean),
+        pkg: a.module_name,
+        severity: a.severity,
+        title: a.title,
+        date: a.created || null,
+      }));
+    } catch (e) {
+      return [toolFailure('pnpm', project, e)];
+    }
+  });
 }
 
 async function auditPython() {
-  const hasPy = existsSync(join(ROOT, 'pyproject.toml')) || existsSync(join(ROOT, 'uv.lock')) || existsSync(join(ROOT, 'requirements.txt'));
-  if (!hasPy) {
-    log('• uv/pip-audit: no pyproject.toml / uv.lock — skipping.');
-    return [];
-  }
-  log('• uvx pip-audit …');
-  let parsed;
+  const projects = projectsWith('uv.lock');
+  if (projects.length === 0) log('• uv/pip-audit: no uv.lock — skipping.');
+  const temp = mkdtempSync(join(tmpdir(), 'audit-'));
   try {
-    parsed = JSON.parse(runJSON('uvx', ['pip-audit', '--format', 'json']));
-  } catch (e) {
-    warn(`pip-audit could not run (${e.message}). Treating as a failure.`);
-    return [{ ecosystem: 'pip', ids: ['pip-audit-error'], pkg: '(tool)', severity: 'unknown', title: 'pip-audit failed to run', date: null }];
+    return projects.flatMap((project, n) => {
+      log(`• pip-audit: ${project}`);
+      try {
+        // Audits exactly what the lockfile pins, without installing any of it.
+        const requirements = join(temp, `${n}.txt`);
+        execFileSync('uv', ['export', '--frozen', '--all-groups', '--no-emit-project', '--quiet', '--output-file', requirements], { cwd: join(ROOT, project), stdio: 'ignore' });
+        const parsed = JSON.parse(runJSON('uvx', ['pip-audit', '--format', 'json', '--disable-pip', '--require-hashes', '--requirement', requirements], temp));
+        return (parsed.dependencies || []).flatMap((d) => (d.vulns || []).map((v) => ({
+          ecosystem: 'pip',
+          project,
+          ids: [v.id, ...(v.aliases || [])].filter(Boolean),
+          pkg: d.name,
+          severity: 'unknown',
+          title: v.description ? v.description.slice(0, 80) : v.id,
+          date: null, // pip-audit omits dates; OSV lookup fills it in
+        })));
+      } catch (e) {
+        return [toolFailure('pip', project, e)];
+      }
+    });
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
   }
-  const deps = parsed.dependencies || parsed || [];
-  const out = [];
-  for (const d of deps) {
-    for (const v of d.vulns || []) {
-      out.push({
-        ecosystem: 'pip',
-        ids: [v.id, ...(v.aliases || [])].filter(Boolean),
-        pkg: d.name,
-        severity: 'unknown',
-        title: v.description ? v.description.slice(0, 80) : v.id,
-        date: null, // pip-audit omits dates; OSV lookup fills it in
-      });
-    }
-  }
-  return out;
 }
 
 // ---- classify & report ---------------------------------------------------------

@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Leapmotor C10" />
+  <title>Leapmotor C10 — 5 Structural iOS Layout Concepts</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 16px 56px;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 0%, #1a2234 0%, #0b0e14 100%);
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Studio Header */
+    .studio-header {
+      width: 100%;
+      max-width: 1120px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .studio-title-wrap h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .studio-badge {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .studio-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .sim-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sim-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .sim-pill.active {
+      background: #38bdf8;
+      border-color: #7dd3fc;
+      color: #082f49;
+    }
+
+    /* Concept Switcher Bar */
+    .concept-bar {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .concept-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .concept-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .concept-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .concept-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+    }
+    .concept-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .concept-num {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+    .concept-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .concept-inspo {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 396px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .workspace.all-grid-mode {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    /* All-5 Side-by-Side Comparison Grid */
+    .all-concepts-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+      justify-items: center;
+    }
+
+    /* iPhone 16 Pro Hardware Frame */
+    .iphone-shell {
+      width: 392px;
+      max-width: 100%;
+      border-radius: 54px;
+      padding: 11px;
+      background: linear-gradient(145deg, #334155 0%, #0f172a 50%, #1e293b 100%);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+      position: relative;
+    }
+
+    .iphone-screen {
+      width: 100%;
+      height: 768px;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #0d1117;
+      color: #f8fafc;
+    }
+
+    /* Status Bar + Dynamic Island */
+    .ios-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    .dynamic-island {
+      width: 120px;
+      height: 28px;
+      background: #000000;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .di-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    /* Right-hand Architecture & Layout Inspector */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .panel-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+    .panel-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-card p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .layout-anatomy {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .anatomy-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .anatomy-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    .api-console {
+      background: #090d16;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #93c5fd;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    /* Interactive Elements Reset */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header">
+    <div class="studio-title-wrap">
+      <h1>
+        Leapmotor C10 · 5 Structural UI/UX Concepts
+        <span class="studio-badge">5 Distinct Layouts</span>
+      </h1>
+      <p class="studio-sub">Every concept changes where buttons live, how the screen is divided, and how you reach Lock, Boot, 90%/100%, Trips &amp; Charge History.</p>
+    </div>
+    <div class="sim-controls">
+      <button class="sim-pill" id="btn-grid-mode" onclick="toggleGridMode()">
+        ⊞ Compare All 5 Side-by-Side
+      </button>
+      <button class="sim-pill active" id="sim-nzdt-btn" onclick="toggleNzdtFix()" title="Toggle the NZ Daylight Saving (UTC+13 → GMT+12) API Offset Clamp">
+        🇳🇿 NZDT +13 Fix: <span id="sim-nzdt-label">ON (GMT+12 Clamp)</span>
+      </button>
+      <button class="sim-pill" id="sim-charging-btn" onclick="toggleSimCharging()">
+        ⚡ Sim: Plugged In (11 kW)
+      </button>
+      <button class="sim-pill" onclick="cyclePaint()">
+        🎨 Paint: <span id="sim-paint-label">Jade Green</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 5 Structural Concept Tabs + All-5 Grid Toggle -->
+  <nav class="concept-bar" aria-label="Structural Layout Selector">
+    <button class="concept-tab active" id="ctab-1" onclick="selectConcept(1)">
+      <span class="concept-num">Layout 01 · Thumb Dock</span>
+      <span class="concept-name">Bottom Action Deck</span>
+      <span class="concept-inspo">All buttons in bottom thumb zone</span>
+    </button>
+    <button class="concept-tab" id="ctab-2" onclick="selectConcept(2)">
+      <span class="concept-num">Layout 02 · Spatial Car</span>
+      <span class="concept-name">Direct Car Hotspots</span>
+      <span class="concept-inspo">Pins on C10 roof &amp; boot + drawer</span>
+    </button>
+    <button class="concept-tab" id="ctab-3" onclick="selectConcept(3)">
+      <span class="concept-num">Layout 03 · Split Tower</span>
+      <span class="concept-name">Vertical Silo + Key Fob</span>
+      <span class="concept-inspo">2-column battery tower &amp; rockers</span>
+    </button>
+    <button class="concept-tab" id="ctab-4" onclick="selectConcept(4)">
+      <span class="concept-num">Layout 04 · Swiss Ledger</span>
+      <span class="concept-name">Full-Width Type Rows</span>
+      <span class="concept-inspo">Zero-photo giant typographic stack</span>
+    </button>
+    <button class="concept-tab" id="ctab-5" onclick="selectConcept(5)">
+      <span class="concept-num">Layout 05 · Bento Grid</span>
+      <span class="concept-name">One-Screen 2×2 Tiles</span>
+      <span class="concept-inspo">Ring + stadium pill + mini charts</span>
+    </button>
+    <button class="concept-tab" id="ctab-all" onclick="toggleGridMode(true)">
+      <span class="concept-num">Overview Mode</span>
+      <span class="concept-name">See All 5 Together</span>
+      <span class="concept-inspo">Side-by-side structural comparison</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="workspace"></main>
+
+  <script src="./c10-images.js"></script>
+  <script>
+    const STORAGE_KEY = 'leapmotor-c10:v2-layouts';
+
+    const PAINT_META = {
+      jadeGreen: { label: 'Jade Green', swatch: '#3d5a52' },
+      canopyGrey: { label: 'Canopy Grey', swatch: '#525860' },
+      pearlWhite: { label: 'Pearl White', swatch: '#e8eaed' },
+      tundraGrey: { label: 'Tundra Grey', swatch: '#8b939c' },
+      metallicBlack: { label: 'Metallic Black', swatch: '#1c1f24' }
+    };
+
+    const LAYOUT_SPECS = {
+      1: {
+        title: 'Layout 01 · "The Thumb Dock" (Bottom-Heavy One-Handed Deck)',
+        tag: 'Ergonomic Bottom Reach',
+        summary: 'Separates "eyes-only" telemetry at the top from "thumb-only" buttons at the bottom. No stretching to the top of a 6.7" screen to toggle 90%/100% or unlock the car.',
+        anatomy: [
+          ['Top 52% (Visual Stage)', 'Giant circular Battery Arc (78%) framing the C10. Tap anywhere on the % arc to slide up the Charge History sheet.'],
+          ['Bottom 48% (Thumb Dock)', 'All interactive buttons are anchored at the bottom edge: a full-width 90% / 100% sliding capacity bar, a 70%-wide primary Lock/Unlock trigger, and a 30%-wide Boot sub-button tucked into the lower-right thumb corner.'],
+          ['Navigation Model', 'No traditional bottom tab bar (so buttons sit lower). Trips opens via a floating pill above the dock; Charge History opens by tapping the Battery %.']
+        ]
+      },
+      2: {
+        title: 'Layout 02 · "Spatial Car Hotspots" (Direct Manipulation Canvas)',
+        tag: 'Spatial Pin Controls',
+        summary: 'Inspired by Tesla & Lucid spatial cockpits: the C10 occupies the center stage and buttons are physically tethered to the parts of the car they control.',
+        anatomy: [
+          ['Pinned Top Bar', 'Edge-to-edge Battery Header bar right under the Dynamic Island: 78% on the left (tap for Charge History) + inline [90% | 100%] switch on the right.'],
+          ['Center Car Stage', 'Interactive hotspots pinned directly onto the C10: a primary Lock/Unlock badge over the cabin roof pillar, and the Boot sub-button pinned directly to the rear tailgate with a leader line.'],
+          ['Bottom Peek Sheet', 'An always-visible "Recent Trips" bottom sheet handle showing today\'s commute that expands upward into the full Trips log.']
+        ]
+      },
+      3: {
+        title: 'Layout 03 · "Split Tower & Key Fob" (2-Column Vertical Architecture)',
+        tag: '2-Column Hardware Split',
+        summary: 'Replaces horizontal stacked cards with a two-column vertical split: a tall vertical Battery Silo on the left and a physical smart-key-fob rocker stack on the right.',
+        anatomy: [
+          ['Left Column (42% width)', 'Full-height Vertical Battery Tower. Tap the 78% readout at the top for Charge History, or tap the physical horizontal detent lines (—100% MAX / —90% DAILY) right on the battery column to snap the charge cap.'],
+          ['Right Column (58% width)', 'Hardware key-fob rocker stack: a huge primary Lock/Unlock upper rocker physically joined to a recessed lower "Open Boot" sub-rocker, plus a mini C10 status window below.'],
+          ['Bottom Mode Bar', 'Clean 3-way segmented switcher (Fob Cockpit · Trips · Charges).']
+        ]
+      },
+      4: {
+        title: 'Layout 04 · "Swiss Typographic Ledger" (Polestar / TE Zero-Chrome Stack)',
+        tag: 'Full-Width Type Rows',
+        summary: 'Strips away car photos, gauges, and rounded cards on the home screen in favour of four edge-to-edge architectural rows divided by 1.5px rules.',
+        anatomy: [
+          ['Row 01 · Battery & Cap', 'Massive 76pt "78%" headline on the left (tap for Charge History) paired with two stacked square architectural switches ([90% DAILY] / [100% TRIP]) on the right.'],
+          ['Row 02 · Security Split', 'Edge-to-edge split row: left 68% is the primary LOCKED/UNLOCKED toggle block; right 32% is the vertically divided [BOOT] sub-cell.'],
+          ['Row 03 · Inline Trips Ledger', 'Instead of hiding Trips on a second tab, your latest drives are printed directly on the lower half of the home screen like a flight departures board, with a [FULL TRIP LOG →] footer.']
+        ]
+      },
+      5: {
+        title: 'Layout 05 · "Bento Control Center" (One-Screen 2×2 Modular Grid)',
+        tag: 'iOS 18 Bento Grid',
+        summary: 'Packs every key control and a live preview of Trips & Charges onto a single non-scrolling iOS Control-Center Bento grid.',
+        anatomy: [
+          ['Top Bento Pair', 'Left tile: Apple-Watch style circular Battery Ring (tap ring for Charge History). Right tile: Vertical 90% vs 100% capacity toggle + live kW rate.'],
+          ['Middle Stadium Capsule', 'A single unified pill bar spanning full width: left 72% toggles Lock/Unlock, while the right 28% is a recessed circular/pill Boot sub-button inside the same housing.'],
+          ['Bottom Bento Pair', 'Bottom-left tile is a live Trips mini-sparkline widget (tap to open Trips); bottom-right tile holds the C10 studio view and paint selector.']
+        ]
+      }
+    };
+
+    const TRIPS_DATA = [
+      { id: 't1', route: 'Lower Hutt → Wellington CBD', date: 'Today · 08:14 am', distanceKm: 18.4, duration: '24m', socDelta: '83% → 78%', energyKwh: 2.7, eff: 14.7, regenKwh: 0.8 },
+      { id: 't2', route: 'Wellington CBD → Petone', date: 'Yesterday · 05:32 pm', distanceKm: 14.2, duration: '19m', socDelta: '87% → 83%', energyKwh: 2.0, eff: 14.1, regenKwh: 0.6 },
+      { id: 't3', route: 'Belmont → Paekākāriki (TG)', date: 'Sun 25 Oct · 10:05 am', distanceKm: 64.8, duration: '52m', socDelta: '98% → 79%', energyKwh: 11.4, eff: 17.6, regenKwh: 3.1 },
+      { id: 't4', route: 'Eastbourne Coastal Loop', date: 'Sat 24 Oct · 02:15 pm', distanceKm: 27.5, duration: '38m', socDelta: '71% → 64%', energyKwh: 3.8, eff: 13.8, regenKwh: 1.2 }
+    ];
+
+    const CHARGES_DATA = [
+      { id: 'c1', location: 'Home Wallbox (11 kW AC)', date: 'Last Night · 11:00 pm', socSpan: '24% → 90%', capMode: '90% Daily Cap', kwhAdded: 46.1, peakKw: 11.0, costNzd: '$6.92' },
+      { id: 'c2', location: 'ChargeNet Kaiwharawhara DC', date: 'Fri 23 Oct · 06:10 pm', socSpan: '18% → 85%', capMode: '90% Daily Cap', kwhAdded: 46.8, peakKw: 84.5, costNzd: '$35.10' },
+      { id: 'c3', location: 'Home Wallbox (11 kW AC)', date: 'Tue 20 Oct · 09:30 pm', socSpan: '31% → 100%', capMode: '100% Trip Mode', kwhAdded: 48.2, peakKw: 11.0, costNzd: '$7.23' },
+      { id: 'c4', location: 'Home Wallbox (11 kW AC)', date: 'Sat 17 Oct · 11:00 pm', socSpan: '52% → 90%', capMode: '90% Daily Cap', kwhAdded: 26.5, peakKw: 10.9, costNzd: '$3.98' }
+    ];
+
+    const defaultState = {
+      concept: 1,
+      gridMode: false,
+      page: 'home', // 'home' | 'trips' | 'charges'
+      soc: 78,
+      chargeLimit: 90,
+      isCharging: false,
+      locked: true,
+      bootOpen: false,
+      nzdtFix: true,
+      paintColor: 'jadeGreen',
+      apiLogs: [
+        { time: '18:28:04', method: 'GET', call: 'client.get_vehicle_status("LFZ...C10") → soc=78%, locked=true, limit=90%' },
+        { time: '18:28:05', method: 'NZDT-FIX', call: 'get_charging_daily_detail(tz="GMT+12:00", end="+1d") [Clamped from NZDT GMT+13:00 → 200 OK]' }
+      ]
+    };
+
+    let state = loadState();
+    if (typeof state.nzdtFix !== 'boolean') state.nzdtFix = true;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function logApi(method, call) {
+      const t = new Date().toTimeString().slice(0, 8);
+      state.apiLogs.unshift({ time: t, method, call });
+      state.apiLogs = state.apiLogs.slice(0, 5);
+      saveState();
+    }
+
+    function selectConcept(num) {
+      state.concept = num;
+      state.gridMode = false;
+      saveState();
+      render();
+    }
+
+    function toggleGridMode(forceVal) {
+      state.gridMode = typeof forceVal === 'boolean' ? forceVal : !state.gridMode;
+      saveState();
+      render();
+    }
+
+    function toggleNzdtFix(event) {
+      if (event) event.stopPropagation();
+      state.nzdtFix = !state.nzdtFix;
+      if (state.nzdtFix) {
+        logApi('NZDT-FIX', 'Enabled NZDT UTC+13 → GMT+12:00 API clamp (+1d end_time padding; client renders Pacific/Auckland)');
+      } else {
+        logApi('ERR-500', 'Official App Bug Mode: Sent raw timezone="GMT+13:00" → Leapmotor API rejected offset > +12:00');
+      }
+      saveState();
+      render();
+    }
+
+    function setPage(pageName, event) {
+      if (event) event.stopPropagation();
+      state.page = pageName;
+      if (pageName === 'charges') {
+        if (state.nzdtFix) {
+          logApi('GET', 'client.get_charging_daily_detail(vin, timezone="GMT+12:00", end="+1d") [NZDT +13 Clamped → 200 OK]');
+        } else {
+          logApi('ERR-500', 'client.get_charging_daily_detail(vin, timezone="GMT+13:00") → FAILED (NZ DST offset > +12:00 rejected)');
+        }
+      } else if (pageName === 'trips') {
+        if (state.nzdtFix) {
+          logApi('GET', 'client.get_mileage_energy_history(vin, timezone="GMT+12:00", end="+1d") [NZDT +13 Clamped → 200 OK]');
+        } else {
+          logApi('ERR-500', 'client.get_mileage_energy_history(vin, timezone="GMT+13:00") → FAILED (NZ DST offset > +12:00 rejected)');
+        }
+      }
+      saveState();
+      render();
+    }
+
+    function setChargeLimit(limit, event) {
+      if (event) event.stopPropagation();
+      if (state.chargeLimit === limit) return;
+      state.chargeLimit = limit;
+      logApi('POST', `client.set_charge_limit("LFZ...C10", charge_limit_percent=${limit})`);
+      saveState();
+      render();
+    }
+
+    function toggleLock(event) {
+      if (event) event.stopPropagation();
+      state.locked = !state.locked;
+      const fn = state.locked ? 'lock_vehicle' : 'unlock_vehicle';
+      logApi('POST', `client.${fn}("LFZ...C10", operation_password="****") → ${state.locked ? 'LOCKED' : 'UNLOCKED'}`);
+      saveState();
+      render();
+    }
+
+    function toggleBoot(event) {
+      if (event) event.stopPropagation();
+      state.bootOpen = !state.bootOpen;
+      const fn = state.bootOpen ? 'open_trunk' : 'close_trunk';
+      logApi('POST', `client.${fn}("LFZ...C10", operation_password="****") → BOOT_${state.bootOpen ? 'OPEN' : 'CLOSED'}`);
+      saveState();
+      render();
+    }
+
+    function toggleSimCharging() {
+      state.isCharging = !state.isCharging;
+      logApi('EVENT', `telemetry.charging_state → ${state.isCharging ? 'CHARGING_AC_11KW' : 'PARKED_IDLE'}`);
+      saveState();
+      render();
+    }
+
+    function cyclePaint() {
+      const keys = Object.keys(PAINT_META);
+      const idx = keys.indexOf(state.paintColor || 'jadeGreen');
+      state.paintColor = keys[(idx + 1) % keys.length];
+      saveState();
+      render();
+    }
+
+    function getCarImg() {
+      const k = state.paintColor && PAINT_META[state.paintColor] ? state.paintColor : 'jadeGreen';
+      return (window.C10_IMAGES && window.C10_IMAGES[k]) || '';
+    }
+
+    /* =========================================================================
+       SHARED SUB-PAGES: CHARGE HISTORY (on tap %) & MY TRIPS
+       Includes NZ Daylight Saving (UTC+13 -> GMT+12) API Offset Clamp & Simulator
+       ========================================================================= */
+    function renderNzdtBanner(isLight) {
+      if (state.nzdtFix) {
+        return `
+          <div style="background:${isLight ? '#e8f5e9' : 'rgba(16,185,129,0.14)'};border:1.5px solid ${isLight ? '#16a34a' : 'rgba(16,185,129,0.4)'};border-radius:12px;padding:9px 11px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="font-size:12px;line-height:1.35;">
+              <strong style="color:${isLight ? '#15803d' : '#34d399'};">🇳🇿 NZDT (+13:00) API Fix Active</strong><br/>
+              <span style="opacity:0.85;">Sent <code>GMT+12:00</code> (+1d window) so Leapmotor's server responds; <code>start_ts</code> shown in NZDT.</span>
+            </div>
+            <button onclick="toggleNzdtFix(event)" style="background:rgba(0,0,0,0.25);color:inherit;border:1px solid rgba(128,128,128,0.3);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;white-space:nowrap;">
+              Test Bug
+            </button>
+          </div>
+        `;
+      }
+      return `
+        <div style="background:rgba(239,68,68,0.16);border:1.5px solid #ef4444;border-radius:14px;padding:14px;margin-bottom:12px;">
+          <div style="font-size:13px;font-weight:900;color:#f87171;">⚠️ Official App NZ Daylight Saving Bug Reproduced</div>
+          <div style="font-size:12px;line-height:1.45;margin-top:4px;opacity:0.9;">
+            Sent raw <code>timezone: "GMT+13:00"</code> (NZDT). Leapmotor's backend rejects offsets above <code>GMT+12:00</code> and fails to return past charging/trip records.
+          </div>
+          <button onclick="toggleNzdtFix(event)" style="margin-top:10px;width:100%;padding:9px;border-radius:10px;border:none;background:#10b981;color:#042f2e;font-size:12px;font-weight:900;">
+            ✓ Enable NZDT → GMT+12:00 API Clamp Fix
+          </button>
+        </div>
+      `;
+    }
+
+    function renderOverlaySubpage(conceptNum) {
+      const isLight = conceptNum === 4;
+      const bg = isLight ? '#f4f3ef' : '#0d1117';
+      const cardBg = isLight ? '#ffffff' : '#161c26';
+      const borderCol = isLight ? '#111111' : 'rgba(255,255,255,0.12)';
+      const textMain = isLight ? '#111111' : '#f8fafc';
+      const textMuted = isLight ? '#575652' : '#94a3b8';
+      const accent = isLight ? '#ff5500' : '#38bdf8';
+
+      if (state.page === 'charges') {
+        return `
+          <div style="flex:1;display:flex;flex-direction:column;background:${bg};color:${textMain};padding:12px 18px 18px;overflow-y:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:${accent};text-transform:uppercase;">⚡ Opened from Battery %</div>
+                <div style="font-size:22px;font-weight:900;letter-spacing:-0.02em;">Charge History</div>
+              </div>
+              <button onclick="setPage('home', event)" style="background:${cardBg};color:${textMain};border:1.5px solid ${borderCol};padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;">
+                ✕ Close
+              </button>
+            </div>
+
+            ${renderNzdtBanner(isLight)}
+
+            <!-- Live Capacity Switcher inside Charge History -->
+            <div style="background:${cardBg};border:1.5px solid ${borderCol};border-radius:16px;padding:14px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:${textMuted};">OCTOBER TOTAL</div>
+                  <div style="font-size:24px;font-weight:900;">${state.nzdtFix ? '167.6 kWh' : '— kWh'} <span style="font-size:13px;color:${accent};">${state.nzdtFix ? '($53.23 NZD)' : '(API Failed)'}</span></div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:${textMuted};">Now at ${state.soc}%</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;">
+                <button onclick="setChargeLimit(90, event)" style="padding:8px;border-radius:10px;border:1.5px solid ${state.chargeLimit===90 ? accent : borderCol};background:${state.chargeLimit===90 ? accent : 'transparent'};color:${state.chargeLimit===90 ? '#000' : textMain};font-size:12px;font-weight:800;">
+                  90% Daily Limit
+                </button>
+                <button onclick="setChargeLimit(100, event)" style="padding:8px;border-radius:10px;border:1.5px solid ${state.chargeLimit===100 ? accent : borderCol};background:${state.chargeLimit===100 ? accent : 'transparent'};color:${state.chargeLimit===100 ? '#000' : textMain};font-size:12px;font-weight:800;">
+                  100% Trip Limit
+                </button>
+              </div>
+            </div>
+
+            <!-- Sessions -->
+            ${state.nzdtFix ? `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${CHARGES_DATA.map(c => `
+                  <div style="background:${cardBg};border:1.5px solid ${borderCol};border-radius:14px;padding:12px;">
+                    <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;">
+                      <span>${c.location}</span>
+                      <span style="color:${accent};">+${c.kwhAdded} kWh</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:${textMuted};margin-top:4px;">
+                      <span>${c.date} (NZDT)</span>
+                      <strong>${c.socSpan}</strong>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:${textMuted};margin-top:6px;padding-top:6px;border-top:1px solid ${borderCol};">
+                      <span>Peak ${c.peakKw} kW · ${c.capMode}</span>
+                      <strong style="color:${textMain};">${c.costNzd}</strong>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;background:${bg};color:${textMain};padding:12px 18px 18px;overflow-y:auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:${accent};text-transform:uppercase;">🗺️ Telemetry Log</div>
+              <div style="font-size:22px;font-weight:900;letter-spacing:-0.02em;">My Trips</div>
+            </div>
+            <button onclick="setPage('home', event)" style="background:${cardBg};color:${textMain};border:1.5px solid ${borderCol};padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;">
+              ✕ Close
+            </button>
+          </div>
+
+          ${renderNzdtBanner(isLight)}
+
+          ${state.nzdtFix ? `
+            <div style="background:${cardBg};border:1.5px solid ${borderCol};border-radius:16px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;">
+              <div>
+                <div style="font-size:12px;color:${textMuted};font-weight:700;">7-DAY KM</div>
+                <div style="font-size:17px;font-weight:900;margin-top:2px;">124.9</div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:${textMuted};font-weight:700;">AVG EFF</div>
+                <div style="font-size:17px;font-weight:900;color:${accent};margin-top:2px;">15.1 kWh</div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:${textMuted};font-weight:700;">REGEN</div>
+                <div style="font-size:17px;font-weight:900;margin-top:2px;">+5.7 kWh</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${TRIPS_DATA.map(t => `
+                <div style="background:${cardBg};border:1.5px solid ${borderCol};border-radius:14px;padding:12px;">
+                  <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;">
+                    <span>${t.route}</span>
+                    <span style="color:${accent};">${t.distanceKm} km</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:${textMuted};margin-top:4px;">
+                    <span>${t.date} (${t.duration})</span>
+                    <strong>SoC ${t.socDelta}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:${textMuted};margin-top:6px;padding-top:6px;border-top:1px solid ${borderCol};">
+                    <span>⚡ ${t.eff} kWh/100km · Used ${t.energyKwh} kWh</span>
+                    <span>♻️ +${t.regenKwh} kWh</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CONCEPT 1: "THE THUMB DOCK" (Top Visual Stage + Bottom Hardware Dock)
+       ========================================================================= */
+    function renderConcept1() {
+      if (state.page !== 'home') return renderOverlaySubpage(1);
+      const rangeKm = Math.round(state.soc * 4.2);
+      const r = 104;
+      const circum = Math.PI * r;
+      const offset = circum - (state.soc / 100) * circum;
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#0b111e 0%,#07090e 100%);color:#f8fafc;">
+          <!-- TOP VISUAL STAGE (Eyes-Only + Tap % for Charge History) -->
+          <div style="padding:6px 18px 0;text-align:center;position:relative;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:800;color:#64748b;letter-spacing:0.06em;">LEAPMOTOR C10</span>
+              <button onclick="setPage('trips', event)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;">
+                🗺️ Trips (4) ↗
+              </button>
+            </div>
+
+            <!-- Giant Overhead Battery Halo + Tap % Trigger -->
+            <div onclick="setPage('charges', event)" style="cursor:pointer;position:relative;padding-top:4px;" title="Tap Battery % for Charge History">
+              <svg width="248" height="134" viewBox="0 0 248 134" style="display:block;margin:0 auto;">
+                <path d="M 20 122 A 104 104 0 0 1 228 122" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round" />
+                <path d="M 20 122 A 104 104 0 0 1 228 122" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"
+                      stroke-dasharray="${circum}" stroke-dashoffset="${offset}" />
+              </svg>
+              <div style="margin-top:-78px;">
+                <div style="font-size:56px;font-weight:900;letter-spacing:-0.04em;line-height:1;">
+                  ${state.soc}<span style="font-size:26px;color:#10b981;">%</span>
+                </div>
+                <div style="font-size:13px;font-weight:700;color:#94a3b8;margin-top:2px;">
+                  ${state.isCharging ? '⚡ 11.0 kW AC Charging' : `${rangeKm} km range`} · <span style="color:#38bdf8;text-decoration:underline;">Charge Log ↗</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- C10 Studio Render Below Halo -->
+            <div style="margin:6px -6px 0;position:relative;">
+              <img src="${getCarImg()}" alt="C10" style="width:100%;height:148px;object-fit:cover;object-position:center 58%;border-radius:16px;" />
+              <div style="position:absolute;bottom:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                <span style="background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px);">
+                  ${state.locked ? '🔒 Doors Locked' : '🔓 Doors Unlocked'}
+                </span>
+                <span style="background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px);">
+                  ${state.bootOpen ? '⚠️ Boot Open' : '🧳 Boot Shut'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM THUMB HARDWARE DOCK (All Interactive Controls in Thumb Reach) -->
+          <div style="background:#131926;border-top:1px solid rgba(255,255,255,0.12);border-radius:32px 32px 0 0;padding:16px 18px 24px;box-shadow:0 -16px 40px rgba(0,0,0,0.5);">
+            <div style="font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;display:flex;justify-content:space-between;">
+              <span>Thumb Control Deck</span>
+              <span style="color:#10b981;">Target: ${state.chargeLimit}% (${Math.round(state.chargeLimit*4.2)} km)</span>
+            </div>
+
+            <!-- Dock Row 1: Full-Width 90% / 100% Quick Capacity Rocker -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0b0f17;padding:5px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
+              <button onclick="setChargeLimit(90, event)" style="padding:12px 10px;border-radius:14px;border:none;background:${state.chargeLimit===90 ? '#10b981' : 'transparent'};color:${state.chargeLimit===90 ? '#032218' : '#94a3b8'};font-size:14px;font-weight:900;">
+                🔋 90% Daily
+              </button>
+              <button onclick="setChargeLimit(100, event)" style="padding:12px 10px;border-radius:14px;border:none;background:${state.chargeLimit===100 ? '#38bdf8' : 'transparent'};color:${state.chargeLimit===100 ? '#041e30' : '#94a3b8'};font-size:14px;font-weight:900;">
+                ⚡ 100% Trip
+              </button>
+            </div>
+
+            <!-- Dock Row 2: Giant Primary Lock Toggle (Left 68%) + Corner Boot Sub-Button (Right 32%) -->
+            <div style="display:grid;grid-template-columns:2.1fr 1fr;gap:10px;">
+              <button onclick="toggleLock(event)" style="height:96px;border-radius:22px;border:2px solid ${state.locked ? '#10b981' : '#f59e0b'};background:${state.locked ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.18)'};color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:${state.locked ? '#34d399' : '#fbbf24'};">
+                    ${state.locked ? 'Vehicle Locked' : 'Vehicle Unlocked'}
+                  </div>
+                  <div style="font-size:20px;font-weight:900;margin-top:3px;">
+                    Tap to ${state.locked ? 'Unlock' : 'Lock'}
+                  </div>
+                </div>
+                <span style="font-size:32px;">${state.locked ? '🔒' : '🔓'}</span>
+              </button>
+
+              <button onclick="toggleBoot(event)" style="height:96px;border-radius:22px;border:1.5px solid ${state.bootOpen ? '#f59e0b' : 'rgba(255,255,255,0.16)'};background:${state.bootOpen ? 'rgba(245,158,11,0.2)' : '#1c2436'};color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;">
+                <span style="font-size:24px;">🧳</span>
+                <div>
+                  <div style="font-size:13px;font-weight:900;">${state.bootOpen ? 'Close Boot' : 'Open Boot'}</div>
+                  <div style="font-size:12px;color:#94a3b8;">Sub-Action</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CONCEPT 2: "SPATIAL CAR HOTSPOTS" (Pinned Top Battery + Interactive Car Canvas + Bottom Drawer)
+       ========================================================================= */
+    function renderConcept2() {
+      if (state.page !== 'home') return renderOverlaySubpage(2);
+      const rangeKm = Math.round(state.soc * 4.2);
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#0c131f;color:#fff;">
+          <!-- 1. PINNED TOP EDGE-TO-EDGE BATTERY HEADER + INLINE 90/100 -->
+          <div style="background:#141e30;padding:12px 16px 14px;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div onclick="setPage('charges', event)" style="cursor:pointer;" title="Tap % for Charge History">
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <span style="font-size:44px;font-weight:900;letter-spacing:-0.04em;line-height:1;">${state.soc}%</span>
+                  <span style="font-size:15px;font-weight:700;color:#38bdf8;">${rangeKm} km</span>
+                </div>
+                <div style="font-size:12px;color:#94a3b8;font-weight:700;margin-top:3px;">
+                  Tap % for Charge History ↗
+                </div>
+              </div>
+
+              <!-- Compact Inline 90% / 100% Pill Switch -->
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span style="font-size:12px;font-weight:800;color:#94a3b8;">CHARGE LIMIT</span>
+                <div style="display:inline-flex;background:#090e17;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);">
+                  <button onclick="setChargeLimit(90, event)" style="border:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;background:${state.chargeLimit===90 ? '#22c55e' : 'transparent'};color:${state.chargeLimit===90 ? '#052e16' : '#94a3b8'};">90%</button>
+                  <button onclick="setChargeLimit(100, event)" style="border:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;background:${state.chargeLimit===100 ? '#38bdf8' : 'transparent'};color:${state.chargeLimit===100 ? '#082f49' : '#94a3b8'};">100%</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full-bleed battery progress bar with limit marker -->
+            <div style="margin-top:10px;height:8px;background:rgba(255,255,255,0.1);border-radius:999px;position:relative;overflow:hidden;">
+              <div style="width:${state.soc}%;height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8);"></div>
+              <div style="position:absolute;left:${state.chargeLimit}%;top:0;bottom:0;width:3px;background:#fff;"></div>
+            </div>
+          </div>
+
+          <!-- 2. CENTER INTERACTIVE SPATIAL CAR STAGE (Buttons Pinned Directly on the Car) -->
+          <div style="flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;background:radial-gradient(circle at 50% 50%, #1e293b 0%, #0c131f 75%);">
+            <div style="font-size:12px;font-weight:800;color:#64748b;text-align:center;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;">
+              Tap Vehicle Hotspots to Control
+            </div>
+
+            <div style="position:relative;margin:14px 0;">
+              <img src="${getCarImg()}" alt="Leapmotor C10 Spatial Canvas" style="width:100%;height:210px;object-fit:cover;object-position:center 55%;border-radius:22px;border:1px solid rgba(255,255,255,0.12);" />
+
+              <!-- SPATIAL PIN 1: Primary Lock/Unlock Floating Over Cabin Roof -->
+              <button onclick="toggleLock(event)"
+                style="position:absolute;top:14px;left:16px;padding:10px 16px;border-radius:999px;border:2px solid ${state.locked ? '#22c55e' : '#f59e0b'};background:rgba(15,23,42,0.92);color:#fff;backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;box-shadow:0 10px 25px rgba(0,0,0,0.5);">
+                <span style="font-size:20px;">${state.locked ? '🔒' : '🔓'}</span>
+                <div style="text-align:left;">
+                  <div style="font-size:13px;font-weight:900;">${state.locked ? 'Locked' : 'Unlocked'}</div>
+                  <div style="font-size:12px;color:#94a3b8;">Tap to ${state.locked ? 'Unlock' : 'Lock'}</div>
+                </div>
+              </button>
+
+              <!-- SPATIAL PIN 2: Sub-Button for Boot Tethered to Rear Tailgate -->
+              <button onclick="toggleBoot(event)"
+                style="position:absolute;bottom:14px;right:14px;padding:9px 14px;border-radius:999px;border:1.5px solid ${state.bootOpen ? '#f59e0b' : '#38bdf8'};background:rgba(15,23,42,0.92);color:#fff;backdrop-filter:blur(10px);display:flex;align-items:center;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,0.5);">
+                <span style="font-size:17px;">🧳</span>
+                <div style="text-align:left;">
+                  <div style="font-size:12px;font-weight:900;">${state.bootOpen ? 'Tailgate Open' : 'Open Boot'}</div>
+                  <div style="font-size:12px;color:#7dd3fc;">Rear Hatch Pin</div>
+                </div>
+              </button>
+            </div>
+
+            <div style="display:flex;justify-content:space-around;font-size:12px;color:#94a3b8;padding:4px 0;">
+              <span>🌡️ Cabin 19.5°C</span>
+              <span>🛞 36 PSI all tyres</span>
+              <span>📍 Lower Hutt</span>
+            </div>
+          </div>
+
+          <!-- 3. PULL-UP TRIPS PEEK SHEET AT BOTTOM -->
+          <div onclick="setPage('trips', event)" style="cursor:pointer;background:#162032;border-top:1px solid rgba(255,255,255,0.15);border-radius:26px 26px 0 0;padding:12px 18px 20px;">
+            <div style="width:38px;height:4px;background:rgba(255,255,255,0.25);border-radius:999px;margin:0 auto 10px;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;">🗺️ Recent Trips Drawer</span>
+              <span style="font-size:12px;font-weight:800;color:#38bdf8;">Expand All (4) ↑</span>
+            </div>
+            <div style="background:rgba(0,0,0,0.28);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+              <div>
+                <div style="font-weight:800;">Lower Hutt → Wellington CBD</div>
+                <div style="font-size:12px;color:#94a3b8;">Today 08:14 · 14.7 kWh/100km</div>
+              </div>
+              <strong style="color:#22c55e;">18.4 km</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CONCEPT 3: "SPLIT TOWER & KEY FOB" (2-Column Vertical Split Layout)
+       ========================================================================= */
+    function renderConcept3() {
+      if (state.page !== 'home') return renderOverlaySubpage(3);
+      const rangeKm = Math.round(state.soc * 4.2);
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#111615;color:#f3efe6;padding:8px 16px 18px;">
+          <!-- Top Mini Header -->
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:900;letter-spacing:0.04em;">C10 · SMART FOB VIEW</span>
+            <span style="font-size:12px;color:#9cb0a8;font-weight:700;">${state.isCharging ? '⚡ 11kW AC' : 'Parked'}</span>
+          </div>
+
+          <!-- MAIN 2-COLUMN VERTICAL SPLIT: Left = Battery Silo | Right = Key Fob Rocker Stack -->
+          <div style="flex:1;display:grid;grid-template-columns:1.05fr 1.35fr;gap:12px;margin:10px 0;">
+
+            <!-- LEFT COLUMN: Tall Vertical Battery Tower -->
+            <div onclick="setPage('charges', event)" style="background:#1a2421;border:1.5px solid rgba(255,255,255,0.12);border-radius:26px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#9cb0a8;text-transform:uppercase;">Battery Silo</div>
+                <div style="font-size:44px;font-weight:900;letter-spacing:-0.04em;line-height:1;margin-top:4px;">${state.soc}%</div>
+                <div style="font-size:13px;font-weight:700;color:#58c27d;margin-top:2px;">${rangeKm} km</div>
+                <div style="font-size:12px;color:#9cb0a8;margin-top:4px;text-decoration:underline;">Tap for Charges ↗</div>
+              </div>
+
+              <!-- Vertical Thermometer Bar with Direct 100% and 90% Tap Lines -->
+              <div style="flex:1;margin:14px 0;background:#0d1311;border-radius:18px;border:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;">
+                <div style="height:${state.soc}%;width:100%;background:linear-gradient(0deg,#2d7a4d,#58c27d);transition:height 0.25s ease;"></div>
+
+                <!-- 100% Cap Tap Line at Top -->
+                <button onclick="setChargeLimit(100, event)"
+                  style="position:absolute;top:6px;left:6px;right:6px;padding:6px 8px;border-radius:10px;border:1.5px solid ${state.chargeLimit===100 ? '#e5a93c' : 'rgba(255,255,255,0.2)'};background:${state.chargeLimit===100 ? '#e5a93c' : 'rgba(15,23,42,0.75)'};color:${state.chargeLimit===100 ? '#000' : '#fff'};font-size:12px;font-weight:900;text-align:center;">
+                  100% MAX
+                </button>
+
+                <!-- 90% Cap Tap Line at 10% from Top -->
+                <button onclick="setChargeLimit(90, event)"
+                  style="position:absolute;top:46px;left:6px;right:6px;padding:6px 8px;border-radius:10px;border:1.5px solid ${state.chargeLimit===90 ? '#58c27d' : 'rgba(255,255,255,0.2)'};background:${state.chargeLimit===90 ? '#58c27d' : 'rgba(15,23,42,0.75)'};color:${state.chargeLimit===90 ? '#052e16' : '#fff'};font-size:12px;font-weight:900;text-align:center;">
+                  90% DAILY
+                </button>
+              </div>
+
+              <div style="font-size:12px;font-weight:800;color:#9cb0a8;text-align:center;">
+                Cap set to ${state.chargeLimit}%
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Physical Smart-Key Fob Rocker Stack -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <!-- Joined Key-Fob Housing (Upper Lock Rocker + Lower Boot Sub-Rocker) -->
+              <div style="background:#1a2421;border:1.5px solid rgba(255,255,255,0.14);border-radius:26px;padding:8px;display:flex;flex-direction:column;gap:6px;flex:1;">
+                <button onclick="toggleLock(event)"
+                  style="flex:1.6;border-radius:20px;border:2px solid ${state.locked ? '#58c27d' : '#e5a93c'};background:${state.locked ? 'rgba(88,194,125,0.16)' : 'rgba(229,169,60,0.22)'};color:#f3efe6;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                    <span style="font-size:30px;">${state.locked ? '🔒' : '🔓'}</span>
+                    <span style="font-size:12px;font-weight:900;text-transform:uppercase;color:${state.locked ? '#58c27d' : '#e5a93c'};">
+                      ${state.locked ? 'Locked' : 'Unlocked'}
+                    </span>
+                  </div>
+                  <div>
+                    <div style="font-size:19px;font-weight:900;">${state.locked ? 'Unlock Car' : 'Lock Car'}</div>
+                    <div style="font-size:12px;color:#9cb0a8;margin-top:2px;">Primary Fob Button</div>
+                  </div>
+                </button>
+
+                <!-- Sub-Rocker physically nested underneath Lock -->
+                <button onclick="toggleBoot(event)"
+                  style="flex:0.95;border-radius:18px;border:1.5px solid ${state.bootOpen ? '#e5a93c' : 'rgba(255,255,255,0.12)'};background:${state.bootOpen ? 'rgba(229,169,60,0.2)' : '#24332e'};color:#f3efe6;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;text-align:left;">
+                  <div>
+                    <div style="font-size:12px;font-weight:800;color:#9cb0a8;">SUB-ROCKER</div>
+                    <div style="font-size:16px;font-weight:900;margin-top:2px;">${state.bootOpen ? 'Close Boot' : 'Open Boot'}</div>
+                  </div>
+                  <span style="font-size:24px;">🧳</span>
+                </button>
+              </div>
+
+              <!-- Mini C10 Tile in Right Column -->
+              <div style="background:#1a2421;border:1.5px solid rgba(255,255,255,0.12);border-radius:22px;padding:10px;text-align:center;">
+                <img src="${getCarImg()}" alt="C10" style="width:100%;height:96px;object-fit:cover;border-radius:14px;" />
+                <div style="font-size:12px;font-weight:700;color:#9cb0a8;margin-top:6px;">
+                  19.5°C · 36 PSI · 4,812 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Segmented Bar -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1a2421;padding:5px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);">
+            <button onclick="setPage('home', event)" style="padding:9px;border-radius:12px;border:none;background:#58c27d;color:#052e16;font-size:12px;font-weight:900;">Fob Home</button>
+            <button onclick="setPage('trips', event)" style="padding:9px;border-radius:12px;border:none;background:transparent;color:#f3efe6;font-size:12px;font-weight:800;">Trips (4)</button>
+            <button onclick="setPage('charges', event)" style="padding:9px;border-radius:12px;border:none;background:transparent;color:#f3efe6;font-size:12px;font-weight:800;">Charges</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CONCEPT 4: "SWISS TYPOGRAPHIC LEDGER" (Polestar / TE Zero-Photo Full-Width Rows)
+       ========================================================================= */
+    function renderConcept4() {
+      if (state.page !== 'home') return renderOverlaySubpage(4);
+      const rangeKm = Math.round(state.soc * 4.2);
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;background:#f4f3ef;color:#111111;">
+          <!-- Top Architectural Spec Header -->
+          <div style="padding:8px 18px;border-bottom:2px solid #111;display:flex;justify-content:space-between;font-size:12px;font-weight:900;letter-spacing:0.06em;">
+            <span>LEAPMOTOR C10 // BEV</span>
+            <span style="color:#ff5500;">${state.isCharging ? 'CHG · 11.0 KW' : 'STANDBY'}</span>
+          </div>
+
+          <!-- ROW 01: GIANT TYPOGRAPHIC BATTERY % + STACKED SQUARE 90/100 SWITCHES -->
+          <div style="display:grid;grid-template-columns:1.35fr 1fr;border-bottom:2px solid #111;">
+            <div onclick="setPage('charges', event)" style="padding:16px 18px;cursor:pointer;border-right:2px solid #111;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:900;letter-spacing:0.06em;color:#575652;">01 / TAP % FOR LOG ↗</div>
+              <div style="font-size:72px;font-weight:900;letter-spacing:-0.06em;line-height:0.9;margin:8px 0;">
+                ${state.soc}<span style="font-size:28px;color:#ff5500;">%</span>
+              </div>
+              <div style="font-size:13px;font-weight:900;">${rangeKm} KM EST.</div>
+            </div>
+
+            <!-- Right Stack of Row 01: Squared 90% and 100% Mode Blocks -->
+            <div style="display:grid;grid-template-rows:1fr 1fr;">
+              <button onclick="setChargeLimit(90, event)"
+                style="border:none;border-bottom:2px solid #111;background:${state.chargeLimit===90 ? '#111111' : '#f4f3ef'};color:${state.chargeLimit===90 ? '#ffffff' : '#111111'};padding:12px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-size:12px;font-weight:800;opacity:0.7;">DAILY MODE</span>
+                <span style="font-size:22px;font-weight:900;">90% CAP ${state.chargeLimit===90 ? '●' : ''}</span>
+              </button>
+              <button onclick="setChargeLimit(100, event)"
+                style="border:none;background:${state.chargeLimit===100 ? '#ff5500' : '#f4f3ef'};color:${state.chargeLimit===100 ? '#ffffff' : '#111111'};padding:12px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-size:12px;font-weight:800;opacity:0.8;">TRIP MODE</span>
+                <span style="font-size:22px;font-weight:900;">100% CAP ${state.chargeLimit===100 ? '●' : ''}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ROW 02: FULL-WIDTH ARCHITECTURAL LOCK ROW + RIGHT BOOT SUB-CELL -->
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;border-bottom:2px solid #111;min-height:132px;">
+            <button onclick="toggleLock(event)"
+              style="border:none;border-right:2px solid #111;background:${state.locked ? '#ffffff' : '#ff5500'};color:${state.locked ? '#111111' : '#ffffff'};padding:16px 18px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:900;letter-spacing:0.06em;">02 / SECURITY STATE</div>
+              <div>
+                <div style="font-size:28px;font-weight:900;letter-spacing:-0.03em;line-height:1;">
+                  ${state.locked ? 'LOCKED' : 'UNLOCKED'}
+                </div>
+                <div style="font-size:12px;font-weight:800;margin-top:6px;text-decoration:underline;">
+                  [ TAP TO ${state.locked ? 'UNLOCK' : 'LOCK'} ]
+                </div>
+              </div>
+            </button>
+
+            <button onclick="toggleBoot(event)"
+              style="border:none;background:${state.bootOpen ? '#111111' : '#eae8e1'};color:${state.bootOpen ? '#ffffff' : '#111111'};padding:16px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:900;letter-spacing:0.05em;">2B / SUB</div>
+              <div>
+                <div style="font-size:19px;font-weight:900;line-height:1.1;">
+                  ${state.bootOpen ? 'BOOT OPEN' : 'OPEN BOOT'}
+                </div>
+                <div style="font-size:12px;font-weight:800;margin-top:4px;opacity:0.75;">
+                  TAILGATE ↗
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- ROW 03: INLINE LIVE TRIPS LEDGER (No Need to Switch Tabs to See Trips) -->
+          <div style="flex:1;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#f4f3ef;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+                <span style="font-size:12px;font-weight:900;letter-spacing:0.06em;color:#575652;">03 / RECENT TRIPS LEDGER</span>
+                <button onclick="setPage('trips', event)" style="background:none;border:none;padding:0;font-size:12px;font-weight:900;color:#ff5500;text-decoration:underline;">
+                  ALL TRIPS (4) →
+                </button>
+              </div>
+
+              ${TRIPS_DATA.slice(0, 3).map(t => `
+                <div onclick="setPage('trips', event)" style="cursor:pointer;padding:9px 0;border-bottom:1px solid #d4d2c8;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;">
+                  <div>
+                    <div style="font-weight:900;">${t.route}</div>
+                    <div style="font-size:12px;color:#575652;font-family:var(--font-mono);">${t.date} · ${t.eff} kWh/100</div>
+                  </div>
+                  <strong style="font-family:var(--font-mono);font-size:13px;">${t.distanceKm} KM</strong>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;padding-top:8px;">
+              <span onclick="setPage('charges', event)" style="cursor:pointer;text-decoration:underline;">[ CHARGE HISTORY ]</span>
+              <span onclick="setPage('trips', event)" style="cursor:pointer;text-decoration:underline;">[ TRIP ANALYTICS ]</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CONCEPT 5: "BENTO CONTROL CENTER" (One-Screen 2x2 Modular iOS 18 Grid)
+       ========================================================================= */
+    function renderConcept5() {
+      if (state.page !== 'home') return renderOverlaySubpage(5);
+      const rangeKm = Math.round(state.soc * 4.2);
+      const r = 42;
+      const c = 2 * Math.PI * r;
+      const off = c - (state.soc / 100) * c;
+
+      return `
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:8px 16px 18px;background:radial-gradient(circle at 85% 10%, rgba(56,189,248,0.28), transparent 45%), linear-gradient(180deg,#0c192c 0%,#08101d 100%);color:#fff;font-family:var(--font-rounded);">
+
+          <!-- BENTO ROW 1 (2 Square Tiles): Left = Tap-Ring Battery | Right = 90/100 Vertical Stack -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <!-- Tile 1A: Circular Battery Ring (Tap for Charge History) -->
+            <div onclick="setPage('charges', event)" style="cursor:pointer;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;">
+              <div style="width:100%;display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#bae6fd;">
+                <span>BATTERY</span>
+                <span>LOG ↗</span>
+              </div>
+              <div style="position:relative;margin:4px 0;">
+                <svg width="104" height="104" viewBox="0 0 104 104">
+                  <circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" />
+                  <circle cx="52" cy="52" r="${r}" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"
+                          transform="rotate(-90 52 52)" stroke-dasharray="${c}" stroke-dashoffset="${off}" />
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <span style="font-size:28px;font-weight:900;line-height:1;">${state.soc}%</span>
+                  <span style="font-size:12px;color:#bae6fd;font-weight:700;">${rangeKm} km</span>
+                </div>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:#bae6fd;">Tap ring for Charges</div>
+            </div>
+
+            <!-- Tile 1B: Dedicated 90% vs 100% Quick Capacity Switch Tile -->
+            <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:26px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:800;color:#bae6fd;">CHARGE CAPACITY</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin:6px 0;">
+                <button onclick="setChargeLimit(90, event)"
+                  style="padding:11px 12px;border-radius:16px;border:1.5px solid ${state.chargeLimit===90 ? '#34d399' : 'rgba(255,255,255,0.15)'};background:${state.chargeLimit===90 ? '#34d399' : 'rgba(0,0,0,0.25)'};color:${state.chargeLimit===90 ? '#042f2e' : '#fff'};font-size:14px;font-weight:900;display:flex;justify-content:space-between;">
+                  <span>90% Daily</span>
+                  <span>378 km</span>
+                </button>
+                <button onclick="setChargeLimit(100, event)"
+                  style="padding:11px 12px;border-radius:16px;border:1.5px solid ${state.chargeLimit===100 ? '#38bdf8' : 'rgba(255,255,255,0.15)'};background:${state.chargeLimit===100 ? '#38bdf8' : 'rgba(0,0,0,0.25)'};color:${state.chargeLimit===100 ? '#082f49' : '#fff'};font-size:14px;font-weight:900;display:flex;justify-content:space-between;">
+                  <span>100% Trip</span>
+                  <span>420 km</span>
+                </button>
+              </div>
+              <div style="font-size:12px;color:#bae6fd;font-weight:700;">
+                ${state.isCharging ? '⚡ Charging @ 11 kW' : 'Cable unplugged'}
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO ROW 2: UNIFIED STADIUM CAPSULE (Primary Lock Pill + Recessed Boot Sub-Button) -->
+          <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,0.24);border-radius:999px;padding:7px;display:grid;grid-template-columns:1.85fr 1fr;gap:8px;align-items:center;">
+            <button onclick="toggleLock(event)"
+              style="height:74px;border-radius:999px;border:none;background:${state.locked ? '#34d399' : '#fbbf24'};color:#042f2e;padding:0 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;">
+              <div>
+                <div style="font-size:12px;font-weight:900;text-transform:uppercase;opacity:0.8;">
+                  ${state.locked ? 'Secured' : 'Unlocked'}
+                </div>
+                <div style="font-size:18px;font-weight:900;">
+                  ${state.locked ? 'Tap to Unlock' : 'Tap to Lock'}
+                </div>
+              </div>
+              <span style="font-size:26px;">${state.locked ? '🔒' : '🔓'}</span>
+            </button>
+
+            <button onclick="toggleBoot(event)"
+              style="height:74px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:${state.bootOpen ? '#fbbf24' : 'rgba(15,23,42,0.65)'};color:${state.bootOpen ? '#000' : '#fff'};padding:0 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <span style="font-size:20px;">🧳</span>
+              <span style="font-size:12px;font-weight:900;margin-top:2px;">${state.bootOpen ? 'Boot Open' : 'Open Boot'}</span>
+            </button>
+          </div>
+
+          <!-- BENTO ROW 3 (2 Bottom Tiles): Left = Trips Sparkline Widget | Right = C10 Live Miniature -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <!-- Tile 3A: Trips Mini-Chart Bento Tile -->
+            <div onclick="setPage('trips', event)" style="cursor:pointer;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:26px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#bae6fd;">
+                <span>MY TRIPS</span>
+                <span>OPEN ↗</span>
+              </div>
+              <div style="margin:8px 0;">
+                <div style="font-size:22px;font-weight:900;">18.4 km</div>
+                <div style="font-size:12px;color:#bae6fd;">Lower Hutt → CBD</div>
+              </div>
+              <!-- Mini bar chart of last 4 trips -->
+              <div style="display:flex;align-items:flex-end;gap:6px;height:42px;padding-top:4px;">
+                <div style="flex:1;height:45%;background:#38bdf8;border-radius:4px;"></div>
+                <div style="flex:1;height:35%;background:#38bdf8;border-radius:4px;"></div>
+                <div style="flex:1;height:100%;background:#34d399;border-radius:4px;"></div>
+                <div style="flex:1;height:62%;background:#38bdf8;border-radius:4px;"></div>
+              </div>
+              <div style="font-size:12px;color:#bae6fd;margin-top:6px;">Avg 15.1 kWh/100km</div>
+            </div>
+
+            <!-- Tile 3B: C10 Studio Photo Bento Tile -->
+            <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:26px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:800;color:#bae6fd;">C10 STATUS</div>
+              <img src="${getCarImg()}" alt="C10" style="width:100%;height:92px;object-fit:cover;border-radius:14px;margin:6px 0;" />
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                <span>19.5°C</span>
+                <span>36 PSI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Glass Pill Nav -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,0.1);padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);">
+            <button onclick="setPage('home', event)" style="padding:7px;border-radius:999px;border:none;background:#38bdf8;color:#082f49;font-size:12px;font-weight:900;">Bento</button>
+            <button onclick="setPage('trips', event)" style="padding:7px;border-radius:999px;border:none;background:transparent;color:#fff;font-size:12px;font-weight:800;">Trips</button>
+            <button onclick="setPage('charges', event)" style="padding:7px;border-radius:999px;border:none;background:transparent;color:#fff;font-size:12px;font-weight:800;">Charges</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConceptScreen(conceptNum) {
+      const savedConcept = state.concept;
+      state.concept = conceptNum;
+      let inner = '';
+      if (conceptNum === 1) inner = renderConcept1();
+      else if (conceptNum === 2) inner = renderConcept2();
+      else if (conceptNum === 3) inner = renderConcept3();
+      else if (conceptNum === 4) inner = renderConcept4();
+      else inner = renderConcept5();
+      state.concept = savedConcept;
+
+      const isLight = conceptNum === 4 && state.page === 'home';
+      const statusCol = isLight ? '#111111' : '#f8fafc';
+      const statusBg = conceptNum === 4 ? '#f4f3ef' : (conceptNum === 3 ? '#111615' : '#0b111e');
+
+      return `
+        <div class="iphone-shell">
+          <div class="iphone-screen" style="background:${statusBg};color:${statusCol};">
+            <div class="ios-statusbar" style="color:${statusCol};">
+              <span>17:56</span>
+              <div class="dynamic-island">
+                <span class="di-dot" style="background:${state.isCharging ? '#38bdf8' : (state.locked ? '#10b981' : '#f59e0b')};"></span>
+                <span>C10 · ${state.soc}%</span>
+              </div>
+              <span>5G 100%</span>
+            </div>
+            ${inner}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      // Top controls
+      for (let i = 1; i <= 5; i++) {
+        const t = document.getElementById(`ctab-${i}`);
+        if (t) t.classList.toggle('active', !state.gridMode && state.concept === i);
+      }
+      const allTab = document.getElementById('ctab-all');
+      if (allTab) allTab.classList.toggle('active', state.gridMode);
+
+      const gridBtn = document.getElementById('btn-grid-mode');
+      if (gridBtn) gridBtn.classList.toggle('active', state.gridMode);
+
+      const simBtn = document.getElementById('sim-charging-btn');
+      if (simBtn) simBtn.classList.toggle('active', state.isCharging);
+
+      const nzdtBtn = document.getElementById('sim-nzdt-btn');
+      const nzdtLbl = document.getElementById('sim-nzdt-label');
+      if (nzdtBtn && nzdtLbl) {
+        nzdtBtn.classList.toggle('active', state.nzdtFix);
+        nzdtLbl.textContent = state.nzdtFix ? 'ON (GMT+12 Clamp)' : 'OFF (Raw GMT+13 Bug)';
+      }
+
+      const paintLbl = document.getElementById('sim-paint-label');
+      if (paintLbl) paintLbl.textContent = (PAINT_META[state.paintColor || 'jadeGreen'] || PAINT_META.jadeGreen).label;
+
+      const ws = document.getElementById('main-workspace');
+      if (state.gridMode) {
+        ws.className = 'workspace all-grid-mode';
+        ws.innerHTML = `
+          <div class="all-concepts-grid">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:392px;padding:0 6px;">
+                  <strong style="font-size:14px;color:#fff;">${LAYOUT_SPECS[n].title.split('(')[0]}</strong>
+                  <button onclick="selectConcept(${n})" class="sim-pill">Focus Layout 0${n} →</button>
+                </div>
+                ${renderConceptScreen(n)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      ws.className = 'workspace';
+      const spec = LAYOUT_SPECS[state.concept];
+      ws.innerHTML = `
+        ${renderConceptScreen(state.concept)}
+
+        <aside class="info-panel">
+          <section class="panel-card">
+            <h2>
+              <span>${spec.title}</span>
+              <span class="studio-badge">${spec.tag}</span>
+            </h2>
+            <p>${spec.summary}</p>
+            <div class="layout-anatomy">
+              ${spec.anatomy.map(([label, desc]) => `
+                <div class="anatomy-item">
+                  <span class="anatomy-tag">${label}</span>
+                  <div>${desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="panel-card" style="border-color:rgba(16,185,129,0.35);">
+            <h2>
+              <span>🇳🇿 NZ Daylight Saving (UTC+13) Bug Fix</span>
+              <span class="studio-badge" style="background:rgba(16,185,129,0.2);color:#34d399;border-color:rgba(16,185,129,0.4);">Built Into API Layer</span>
+            </h2>
+            <p style="margin-bottom:8px;">
+              <strong>Why the official app breaks in NZ during DST:</strong> Endpoints like <code>get_charging_daily_detail</code> and <code>get_mileage_energy_history</code> require a <code>timezone</code> parameter (e.g. <code>"GMT+12:00"</code>). During NZ Daylight Saving Time (<strong>NZDT = UTC+13:00</strong>), the official app sends <code>"GMT+13:00"</code>, which fails Leapmotor's server-side validator (hardcoded to <code>[-12:00, +12:00]</code>) so the API fails to respond and past charging/trip history disappears.
+            </p>
+            <div class="layout-anatomy">
+              <div class="anatomy-item">
+                <span class="anatomy-tag">1 · Outbound Clamp</span>
+                <div>Our iOS HTTP interceptor clamps any outbound offset <code>&gt; +12:00</code> to <code>timezone: "GMT+12:00"</code> and pads <code>end_time</code> by <code>+1 day</code> so late-night NZDT sessions aren't cut off.</div>
+              </div>
+              <div class="anatomy-item">
+                <span class="anatomy-tag">2 · True NZDT Display</span>
+                <div>Because returned records carry UTC epoch timestamps (<code>start_ts</code>, <code>end_ts</code>), the app renders them locally using <code>TimeZone(identifier: "Pacific/Auckland")</code> (<code>UTC+13</code>) + caches every session in local SQLite/SwiftData.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>
+              <span>Live Leapmotor C10 API Dispatch Preview</span>
+              <span style="font-size:12px;color:#34d399;font-weight:700;">mTLS + NZDT Clamp</span>
+            </h2>
+            <p style="margin-bottom:8px;">Every button across all 5 structural layouts triggers the same underlying C10 API calls:</p>
+            <div class="api-console">
+              ${state.apiLogs.map(item => `
+                <div>
+                  <span style="color:#64748b;">[${item.time}]</span>
+                  <span style="color:${item.method.startsWith('ERR') ? '#f87171' : '#34d399'};font-weight:700;">${item.method}</span>
+                  <span>${item.call}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </aside>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
