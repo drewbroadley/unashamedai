@@ -236,7 +236,7 @@ struct HomeView: View {
 
     @ViewBuilder
     private var nearestCharger: some View {
-        if let best = model.chargers.first(where: { $0.bestKw >= 50 && $0.hasCCS2 }) ?? model.chargers.first {
+        if let best = model.chargers.first(where: { $0.bestKw >= 50 && $0.hasCCS2 }) ?? model.chargers.first(where: { !$0.isOutOfOrder }) {
             Button {
                 model.tab = .chargers
             } label: {

@@ -105,11 +105,18 @@ enum AppTab: Int, CaseIterable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    @Published var status: C10VehicleStatusResponse?
+    @Published var status: C10VehicleStatusResponse? {
+        didSet {
+            if oldValue?.location.lat != status?.location.lat || oldValue?.location.lon != status?.location.lon { measureChargers() }
+        }
+    }
     @Published var trips: C10TripsResponse?
     @Published var charges: C10ChargesResponse?
     @Published var chargers: [Charger] = []
     @Published var chargersError: String?
+    @Published var chargersUpdatedAt: Date?
+    @Published var chargersCheckedAt: Date?
+    private var allChargers: [Charger] = []
     @Published var message: String?
     @Published var busy = false
     @Published var quickClimateRunning = false
@@ -293,13 +300,30 @@ final class AppModel: ObservableObject {
     }
 
     func loadChargers() async {
-        let here = carCoordinate
         do {
-            chargers = try await EVRoam.fetch(lat: here.lat, lon: here.lon)
+            let latest = try await EVRoam.fetchAll()
+            allChargers = latest.chargers
+            chargersUpdatedAt = latest.updatedAt
+            chargersCheckedAt = Date()
             chargersError = nil
+            measureChargers()
         } catch {
-            chargersError = "Could not load EVRoam chargers: \(error.localizedDescription)"
+            // Leaving the screen or the app stops a check part-way. That isn't a problem to report.
+            if Task.isCancelled || (error as? URLError)?.code == .cancelled { return }
+            chargersError = chargers.isEmpty
+                ? "Couldn't load the charger list: \(error.localizedDescription)"
+                : "Couldn't check for updates, so this may be out of date: \(error.localizedDescription)"
         }
+    }
+
+    private func measureChargers() {
+        let here = carCoordinate
+        chargers = allChargers.map { charger in
+            var charger = charger
+            charger.distanceKm = EVRoam.distanceKm(here.lat, here.lon, charger.latitude, charger.longitude)
+            return charger
+        }
+        .sorted { $0.distanceKm < $1.distanceKm }
     }
 }
 
