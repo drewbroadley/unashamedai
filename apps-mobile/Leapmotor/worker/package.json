@@ -1,0 +1,24 @@
+{
+  "name": "leapmotor-c10-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "check": "wrangler types --include-env=false ./worker-runtime.d.ts && tsc --noEmit",
+    "test": "node --test test/unit.test.ts && node --test test/worker.test.ts",
+    "demo": "wrangler dev --var C10_DEMO:1",
+    "live": "node scripts/live.mjs",
+    "deploy": "node --env-file=.env node_modules/wrangler/bin/wrangler.js deploy",
+    "upload-secrets": "node --env-file=.env scripts/upload-secrets.mjs"
+  },
+  "dependencies": {
+    "node-forge": "1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/node-forge": "^1.3.14",
+    "typescript": "^7.1.2",
+    "wrangler": "4.177.0"
+  }
+}
