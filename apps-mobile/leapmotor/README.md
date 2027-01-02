@@ -121,7 +121,7 @@ The concept pages (`index.html`, `split-tower.html`, `split-tower-concepts.html`
 
 ## The Native iOS App (`C10.xcodeproj`)
 
-A SwiftUI app (iOS 17+, iPhone only) built from the greyscale "Direction A" designs: **Home** (battery card, top-down car drawing with doors, windows, boot, plug, tyre pressures, cabin temperature and a fast cool/heat-to-21° button), **Find a charger**, **Trips**, **Charge history** and **Settings**. Sources are in [`ios-app/`](ios-app/) and [`ios-client/`](ios-client/); [`ios-config/Info.plist`](ios-config/Info.plist) holds the network settings. No third-party packages.
+A SwiftUI app (iOS 17+, iPhone only) built from the greyscale "Direction A" designs: **Home** (battery card, top-down car drawing with doors, windows, boot, plug, tyre pressures, cabin temperature and a fast cool/heat-to-21° button), **Find a charger**, **Trips**, **Charge history** and **Settings**. Sources are in [`ios-app/`](ios-app/) and [`ios-client/`](ios-client/); [`ios-config/Info.plist`](ios-config/Info.plist) holds the network settings. The app icon is drawn in [`ios-config/icon.svg`](ios-config/icon.svg) and saved as a 1024 px PNG in `ios-app/Assets.xcassets`. No third-party packages.
 
 ### Build and install on your own iPhone (not for public distribution)
 ```bash
@@ -145,6 +145,6 @@ Then in the app's **Settings → Use the Python server**, enter your [c10 server
 ### Honest caveats
 - Over plain `http` on Wi-Fi, the API token and car data travel **unencrypted** across your local network. Fine for testing at home; use HTTPS (Tailscale, a Cloudflare Tunnel or a reverse proxy) for anything else.
 - Locking, closing the boot, charging and climate don't ask for Face ID; only unlocking and opening the boot do.
-- Per-door and per-window state is not wired through yet (the server only reports "a door is open"), and there is no app icon.
+- Per-door and per-window state is not wired through yet (the server only reports "a door is open").
 - The fast cool/heat button asks the car for 21° in quick mode; whether the car honours 21° rather than its own quick-mode preset is **not yet tested on a real C10**.
 - Charger data has connector, power and an out-of-order flag, but **no live bay availability and no prices**.
